@@ -1,0 +1,158 @@
+# 당충전 (SWEETBOOST)
+
+> 당충전은 케이크·디저트·달콤한 음료를 메뉴 단위로 정리한 순위·큐레이션 플랫폼이에요. 지금 뜨는 디저트, 단면 노트, 식감 탐색, 유행 연대기, 세계 디저트와 이색 음료 117가지를 사진과 함께 보고, 먹어 본 메뉴에 도장을 찍고 순위에 참여할 수 있어요.
+
+당충전(SWEETBOOST)은 주식회사 블랭크가 운영하는 한국어 디저트 순위·큐레이션 플랫폼입니다. 케이크·구움과자·빵·떡·초콜릿·아이스크림·음료 117가지를 메뉴 단위로 정리하고, 각 메뉴의 한 줄 설명, 식감, 당도(편집부 어림값), 시작된 나라, 유행 시기, 참고 자료를 제공합니다. 디저트 순위는 회원의 먹어봤어요 도장(2점), 먹고 싶어요 찜(1점), 디저트 월드컵 우승(3점)을 더한 '충전 지수'로 정하며 계산식을 공개합니다. 사이트의 디저트 사진은 당충전이 AI로 재현한 편집 이미지입니다. 영어·중국어(간체)·일본어·태국어·베트남어·러시아어 안내 페이지가 있습니다.
+
+## 주요 페이지
+- [디저트 순위](https://sweetboost.naadaa87.workers.dev/rank): 충전 지수 기준 실시간 순위와 계산 기준
+- [디저트 도감](https://sweetboost.naadaa87.workers.dev/menu): 분류·식감·나라·당도로 찾는 117가지
+- [지금 뜨는 한입](https://sweetboost.naadaa87.workers.dev/now): 2026년 9~12월 국내외 SNS에서 화제가 된 음료 5종과 디저트 8종.
+- [단면 노트](https://sweetboost.naadaa87.workers.dev/cut): 반으로 갈랐을 때 비로소 보이는 층과 속. 단면이 주인공인 디저트를 모았어요.
+- [식감 탐색](https://sweetboost.naadaa87.workers.dev/texture): 맛보다 먼저 기억에 남는 건 식감이에요. 식감으로 디저트를 골라 보세요.
+- [에디터 픽](https://sweetboost.naadaa87.workers.dev/pick): 이야기가 있는 디저트를 편집부가 골랐어요.
+- [유행 연대기](https://sweetboost.naadaa87.workers.dev/trend): 벌집 아이스크림부터 두쫀쿠까지, 한국에서 줄을 세웠던 디저트를 해마다 정리했어요.
+- [SNS에서 뜬 디저트](https://sweetboost.naadaa87.workers.dev/sns): 방송과 숏폼, 인스타그램에서 퍼진 디저트 30가지와 화제가 된 시기.
+- [세계 디저트 여행](https://sweetboost.naadaa87.workers.dev/world): 나폴리의 스폴리아텔라부터 남아공의 쾨크시스터까지, 나라별 대표 디저트.
+- [한잔과 한입](https://sweetboost.naadaa87.workers.dev/drink): 강릉 흑임자 커피, 하노이 에그커피처럼 한 잔으로 떠나는 여행과 도시의 한입.
+- [제철 디저트 달력](https://sweetboost.naadaa87.workers.dev/season): 달마다 제철인 재료와 디저트
+- [이름난 디저트 가게](https://sweetboost.naadaa87.workers.dev/shop): 대표 메뉴로 알려진 국내외 40곳(순위 아님)
+- [놀이터](https://sweetboost.naadaa87.workers.dev/play): 디저트 월드컵, 유형 테스트, 사진 퀴즈, 케이크 호수 계산기, 레터링 문구
+- [커뮤니티](https://sweetboost.naadaa87.workers.dev/community), [회원 랭킹](https://sweetboost.naadaa87.workers.dev/league), [등급·포인트·뱃지](https://sweetboost.naadaa87.workers.dev/level), [소개](https://sweetboost.naadaa87.workers.dev/about), [순위·편집 원칙](https://sweetboost.naadaa87.workers.dev/policy)
+- 외국어: [English](https://sweetboost.naadaa87.workers.dev/en/), [简体中文](https://sweetboost.naadaa87.workers.dev/zh/), [日本語](https://sweetboost.naadaa87.workers.dev/ja/), [ภาษาไทย](https://sweetboost.naadaa87.workers.dev/th/), [Tiếng Việt](https://sweetboost.naadaa87.workers.dev/vi/), [Русский](https://sweetboost.naadaa87.workers.dev/ru/)
+
+## 디저트·음료 도감
+- [아몬드 튀일](https://sweetboost.naadaa87.workers.dev/menu/almond-tuile) (Almond tuile): 버터와 설탕, 아몬드를 얇게 펴서 구운 프랑스 과자. — 프랑스, 구움과자·쿠키
+- [퍼지 브라우니](https://sweetboost.naadaa87.workers.dev/menu/fudge-brownie) (Fudge brownie): 밀가루를 줄이고 초콜릿과 버터를 늘려 묵직하게 구운 브라우니. — 미국, 구움과자·쿠키
+- [카스텔라](https://sweetboost.naadaa87.workers.dev/menu/castella) (Castella): 달걀 거품의 힘만으로 부풀린 스펀지 케이크. — 일본 나가사키, 케이크
+- [인절미](https://sweetboost.naadaa87.workers.dev/menu/injeolmi) (Injeolmi): 찹쌀을 쳐서 콩고물을 묻힌 한국 떡. — 한국, 떡·한과·화과자
+- [딸기 밀푀유](https://sweetboost.naadaa87.workers.dev/menu/strawberry-millefeuille) (Strawberry mille-feuille): 얇게 겹친 파이지 사이에 크림과 딸기를 넣은 프랑스 과자. — 프랑스, 빵·페이스트리
+- [딸기 쇼트케이크](https://sweetboost.naadaa87.workers.dev/menu/strawberry-shortcake) (Strawberry shortcake): 스펀지 시트에 생크림과 딸기를 층층이 넣은 케이크. — 일본, 케이크
+- [딸기 찹쌀떡](https://sweetboost.naadaa87.workers.dev/menu/strawberry-daifuku) (Strawberry daifuku): 찹쌀떡 안에 팥앙금과 생딸기 한 알을 넣은 떡. — 일본, 떡·한과·화과자
+- [유자 커드 타르트](https://sweetboost.naadaa87.workers.dev/menu/yuja-curd-tart) (Yuja curd tart): 레몬 대신 유자로 만든 커드를 채운 타르트. — 한국, 구움과자·쿠키
+- [두바이 초콜릿](https://sweetboost.naadaa87.workers.dev/menu/dubai-chocolate) (Dubai chocolate): 피스타치오 크림과 구운 카다이프 면을 채운 초콜릿 바. — 아랍에미리트 두바이, 초콜릿
+- [퀴네페](https://sweetboost.naadaa87.workers.dev/menu/kunefe) (Künefe): 카다이프 면 사이에 치즈를 넣어 굽고 시럽을 부은 디저트. — 튀르키예 안타키아, 빵·페이스트리
+- [미즈신겐모치](https://sweetboost.naadaa87.workers.dev/menu/mizu-shingen-mochi) (Mizu shingen mochi): 한천으로 굳힌 물방울 모양 화과자. 콩가루와 흑당 시럽을 곁들여요. — 일본 야마나시, 떡·한과·화과자
+- [카사타](https://sweetboost.naadaa87.workers.dev/menu/cassata) (Cassata siciliana): 리코타 크림과 스펀지를 마지팬으로 감싸고 설탕 절임 과일을 올린 케이크. — 이탈리아 시칠리아, 케이크
+- [파스텔 드 나타](https://sweetboost.naadaa87.workers.dev/menu/pastel-de-nata) (Pastel de nata): 겹겹의 파이 컵에 커스터드를 채워 높은 온도에서 구운 에그타르트. — 포르투갈 리스본, 빵·페이스트리
+- [파리브레스트](https://sweetboost.naadaa87.workers.dev/menu/paris-brest) (Paris-Brest): 고리 모양 슈 반죽 사이에 프랄린 크림을 짜 넣은 프랑스 과자. — 프랑스, 빵·페이스트리
+- [홍콩 에그와플](https://sweetboost.naadaa87.workers.dev/menu/egg-waffle) (Hong Kong egg waffle): 달걀 모양 틀에 구워 알알이 뜯어 먹는 홍콩 길거리 와플. — 홍콩, 빵·페이스트리
+- [개성주악](https://sweetboost.naadaa87.workers.dev/menu/gaeseong-juak) (Gaeseong juak): 찹쌀 반죽을 튀겨 조청에 담근 개성 지방의 한과. — 한국 개성, 떡·한과·화과자
+- [파블로바](https://sweetboost.naadaa87.workers.dev/menu/pavlova) (Pavlova): 구운 머랭 위에 크림과 과일을 올린 디저트. — 호주·뉴질랜드, 케이크
+- [룩춥](https://sweetboost.naadaa87.workers.dev/menu/look-choop) (Luk chup): 녹두 앙금을 과일·채소 모양으로 빚어 색을 칠하고 한천으로 윤을 낸 태국 과자. — 태국, 젤리·사탕·한입 간식
+- [베이크드 알래스카](https://sweetboost.naadaa87.workers.dev/menu/baked-alaska) (Baked Alaska): 케이크와 아이스크림을 머랭으로 덮어 겉만 그을린 디저트. — 미국, 아이스크림·빙수
+- [아이스 카창](https://sweetboost.naadaa87.workers.dev/menu/ice-kachang) (Ais kacang): 간 얼음에 색 시럽과 연유를 붓고 아래에 팥·옥수수·젤리를 깐 빙수. — 싱가포르·말레이시아, 아이스크림·빙수
+- [벌집 소프트아이스크림](https://sweetboost.naadaa87.workers.dev/menu/honeycomb-soft-serve) (Honeycomb soft serve): 우유 아이스크림에 얹은 벌집꿀 한 조각. — 한국, 2013년, 아이스크림·빙수
+- [슈니발렌](https://sweetboost.naadaa87.workers.dev/menu/schneeballen) (Schneeballen): 반죽 띠를 공처럼 엮어 튀긴 독일 과자. — 독일, 2013년, 구움과자·쿠키
+- [뚱카롱](https://sweetboost.naadaa87.workers.dev/menu/ttungcaron) (Ttungcaron (fat macaron)): 작은 마카롱 껍질 두 장보다 두툼한 크림. — 한국, 2018년, 구움과자·쿠키
+- [흑당 버블티](https://sweetboost.naadaa87.workers.dev/menu/brown-sugar-boba) (Brown sugar boba milk): 우유에 번지는 짙은 흑당 줄무늬와 타피오카 펄. — 대만, 2019년, 음료
+- [달고나 커피](https://sweetboost.naadaa87.workers.dev/menu/dalgona-coffee) (Dalgona coffee): 차가운 우유 위에 얹은 커피 거품. — 한국, 2020년, 음료
+- [크로플](https://sweetboost.naadaa87.workers.dev/menu/croffle) (Croffle): 와플 격자와 크루아상 반죽의 결이 한 조각에 담긴다. — 한국, 2020년, 빵·페이스트리
+- [소금빵](https://sweetboost.naadaa87.workers.dev/menu/salt-bread) (Salt bread (shio pan)): 동그랗게 만 버터 반죽 위의 굵은 소금. — 한국, 2022년, 빵·페이스트리
+- [편의점 생크림빵](https://sweetboost.naadaa87.workers.dev/menu/cream-bread) (Convenience-store cream bun): 반을 갈랐을 때 얇은 빵 사이로 꽉 차 보이는 크림. — 한국, 2022년, 빵·페이스트리
+- [약과 쿠키](https://sweetboost.naadaa87.workers.dev/menu/yakgwa-cookie) (Yakgwa cookie): 도톰한 쿠키 위에 얹은 작은 약과. — 한국, 2023년, 구움과자·쿠키
+- [과일 탕후루](https://sweetboost.naadaa87.workers.dev/menu/tanghulu) (Tanghulu): 꼬치에 꿴 과일을 감싼 얇고 투명한 설탕막. — 중국, 2023년, 젤리·사탕·한입 간식
+- [토핑 요거트 아이스크림](https://sweetboost.naadaa87.workers.dev/menu/topping-yogurt-ice-cream) (Topping yogurt ice cream): 새콤한 요거트 아이스크림과 한 컵에 담은 여러 토핑. — 한국, 2024년, 아이스크림·빙수
+- [두바이 쫀득쿠키](https://sweetboost.naadaa87.workers.dev/menu/dubai-chewy-cookie) (Dubai chewy cookie): 코코아 마시멜로 피와 피스타치오 카다이프 속. — 한국, 2025년 말~2026년 초, 구움과자·쿠키
+- [스폴리아텔라 리차](https://sweetboost.naadaa87.workers.dev/menu/sfogliatella) (Sfogliatella riccia): 조개처럼 벌어지는 페이스트리와 리코타를 넣은 속. — 이탈리아 나폴리, 빵·페이스트리
+- [갈레트 데 루아](https://sweetboost.naadaa87.workers.dev/menu/galette-des-rois) (Galette des rois): 둥근 파이 윗면의 칼집과 아몬드 크림. — 프랑스, 빵·페이스트리
+- [바움쿠헨](https://sweetboost.naadaa87.workers.dev/menu/baumkuchen) (Baumkuchen): 가운데 구멍을 중심으로 둥글게 겹친 구움색. — 독일 잘츠베델, 케이크
+- [판 데 무에르토](https://sweetboost.naadaa87.workers.dev/menu/pan-de-muerto) (Pan de muerto): 망자의 날을 기리며 빵 위를 장식하는 뼈 모양 반죽. — 멕시코, 빵·페이스트리
+- [피카로네스](https://sweetboost.naadaa87.workers.dev/menu/picarones) (Picarones): 호박과 고구마를 넣어 튀긴 고리와 짙은 찬카카 시럽. — 페루, 빵·페이스트리
+- [브리가데이루](https://sweetboost.naadaa87.workers.dev/menu/brigadeiro) (Brigadeiro): 초콜릿 스프링클을 입힌 연유 과자. — 브라질, 초콜릿
+- [할로할로](https://sweetboost.naadaa87.workers.dev/menu/halo-halo) (Halo-halo): 잘게 간 얼음과 우유 아래에 담긴 콩과 젤리. — 필리핀, 아이스크림·빙수
+- [잘레비](https://sweetboost.naadaa87.workers.dev/menu/jalebi) (Jalebi): 반죽을 빙글빙글 돌려 튀긴 뒤 시럽에 적신 과자. — 인도, 젤리·사탕·한입 간식
+- [반자런](https://sweetboost.naadaa87.workers.dev/menu/banh-da-lon) (Bánh da lợn): 판단 잎의 초록빛과 녹두의 노란빛이 겹친 찜 케이크. — 베트남, 떡·한과·화과자
+- [클레폰](https://sweetboost.naadaa87.workers.dev/menu/klepon) (Klepon): 코코넛 가루를 묻힌 초록 찹쌀떡과 진한 야자당 속. — 인도네시아, 떡·한과·화과자
+- [다이야키](https://sweetboost.naadaa87.workers.dev/menu/taiyaki) (Taiyaki): 도미를 닮은 틀에 구운 표면과 단팥 소. — 일본, 빵·페이스트리
+- [쾨크시스터](https://sweetboost.naadaa87.workers.dev/menu/koeksister) (Koeksister): 땋은 반죽을 튀겨 시럽에 담근 아프리카너 간식. — 남아프리카공화국, 빵·페이스트리
+- [그릭모모](https://sweetboost.naadaa87.workers.dev/menu/greek-momo) (Greek momo): 씨를 뺀 복숭아 속에 그릭요거트를 채운 디저트. — 한국, 2021년 8월, 젤리·사탕·한입 간식
+- [크루키](https://sweetboost.naadaa87.workers.dev/menu/crookie) (Crookie): 크루아상에 쿠키 반죽을 채워 한 번 더 구운 빵. — 프랑스 파리, 2024년 7월, 빵·페이스트리
+- [일본 딸기 과일산도](https://sweetboost.naadaa87.workers.dev/menu/fruit-sando) (Strawberry fruit sando): 식빵 사이에 생크림과 과일을 넣고 단면이 보이게 자른 샌드위치. — 일본 도쿄, 2020년 봄~여름, 빵·페이스트리
+- [밤 티라미수 컵](https://sweetboost.naadaa87.workers.dev/menu/chestnut-tiramisu-cup) (Chestnut tiramisu cup): 밤 크림과 과자를 컵에 층층이 담은 티라미수. — 한국, 2024년 10월, 케이크
+- [망고 모양 입체 아이스바](https://sweetboost.naadaa87.workers.dev/menu/mango-ice-bar) (Mango-shaped sorbet bar): 과일 모양 그대로 만든 입체 소르베 아이스바. — 한국, 2025년 8월, 아이스크림·빙수
+- [달고나 뽑기](https://sweetboost.naadaa87.workers.dev/menu/dalgona-candy) (Dalgona candy): 설탕을 녹여 소다로 부풀리고 모양 틀을 찍은 한국 길거리 과자. — 한국, 2021년, 젤리·사탕·한입 간식
+- [꿀 카이막](https://sweetboost.naadaa87.workers.dev/menu/kaymak) (Kaymak with honey): 우유의 지방을 모아 굳힌 크림에 꿀을 부어 빵과 먹는 음식. — 튀르키예, 2022년, 젤리·사탕·한입 간식
+- [밤양갱](https://sweetboost.naadaa87.workers.dev/menu/bam-yanggaeng) (Chestnut yanggaeng): 팥앙금과 한천으로 굳힌 양갱에 밤을 넣은 과자. — 한국, 2024년 2~3월, 떡·한과·화과자
+- [뉴욕 크로넛](https://sweetboost.naadaa87.workers.dev/menu/cronut) (Cronut): 크루아상 반죽을 도넛처럼 튀겨 크림을 채운 페이스트리. — 미국 뉴욕, 2013년 5월, 빵·페이스트리
+- [뉴욕 슈프림 크루아상](https://sweetboost.naadaa87.workers.dev/menu/supreme-croissant) (Supreme croissant): 원반 모양으로 말아 구워 크림을 채운 크루아상. — 미국 뉴욕, 2022년 8월, 빵·페이스트리
+- [런던 큐브 크루아상](https://sweetboost.naadaa87.workers.dev/menu/cube-croissant) (Cube croissant): 정육면체 틀에 넣어 구운 크루아상. — 영국 런던, 2023년 2월, 빵·페이스트리
+- [파리 레몬 트롱프뢰유](https://sweetboost.naadaa87.workers.dev/menu/trompe-loeil-lemon) (Trompe-l’œil lemon): 진짜 레몬처럼 보이게 만든 무스 디저트. — 프랑스 파리, 2017년 10월, 케이크
+- [일본 수플레 팬케이크](https://sweetboost.naadaa87.workers.dev/menu/souffle-pancake) (Soufflé pancake): 머랭을 듬뿍 넣어 높고 폭신하게 구운 팬케이크. — 일본, 2019년 2월, 케이크
+- [바스크 치즈케이크](https://sweetboost.naadaa87.workers.dev/menu/basque-cheesecake) (Basque burnt cheesecake): 높은 온도에서 윗면을 태우듯 구운 바닥 없는 치즈케이크. — 스페인 산세바스티안, 2023년 9월 보도, 케이크
+- [대만식 대왕 카스텔라](https://sweetboost.naadaa87.workers.dev/menu/giant-castella) (Taiwanese giant castella): 큰 판에 구워 흔들릴 만큼 부드러운 대만 단수이식 카스텔라. — 대만, 2017년 5월, 케이크
+- [태국식 철판 롤 아이스크림](https://sweetboost.naadaa87.workers.dev/menu/rolled-ice-cream) (Thai rolled ice cream): 차가운 철판에 크림을 펴 얼린 뒤 긁어서 만 아이스크림. — 태국, 2016년 7월 보도, 아이스크림·빙수
+- [스매시 하트](https://sweetboost.naadaa87.workers.dev/menu/smash-heart) (Breakable chocolate heart): 작은 망치로 깨면 안에서 사탕과 과자가 나오는 초콜릿 하트. — 미국, 2021년 2월, 초콜릿
+- [핫초코 밤](https://sweetboost.naadaa87.workers.dev/menu/hot-cocoa-bomb) (Hot cocoa bomb): 코코아 가루와 마시멜로를 넣은 초콜릿 구슬. 뜨거운 우유를 부어 녹여요. — 미국, 2020년 12월, 초콜릿
+- [코하쿠토](https://sweetboost.naadaa87.workers.dev/menu/kohakutou) (Kohakutou): 한천과 설탕으로 만든 젤리를 말려 겉만 굳힌 일본 과자. — 일본, 2021년 3월, 젤리·사탕·한입 간식
+- [껍질 까는 망고 젤리](https://sweetboost.naadaa87.workers.dev/menu/peelable-mango-gummy) (Peelable mango gummy): 겉 젤리를 과일 껍질처럼 벗겨 먹는 망고 모양 젤리. — 미국, 2024년 4월, 젤리·사탕·한입 간식
+- [미니 팬케이크 시리얼](https://sweetboost.naadaa87.workers.dev/menu/pancake-cereal) (Pancake cereal): 동전보다 작은 팬케이크를 그릇에 담아 시리얼처럼 먹는 메뉴. — 미국, 2020년 5월, 빵·페이스트리
+- [런던 초콜릿 딸기컵](https://sweetboost.naadaa87.workers.dev/menu/chocolate-strawberry-cup) (Chocolate-covered strawberry cup): 컵에 담은 생딸기 위에 녹인 초콜릿을 가득 부은 간식. — 영국 런던, 2023년 9월, 젤리·사탕·한입 간식
+- [파스텔 구름빵](https://sweetboost.naadaa87.workers.dev/menu/cloud-bread) (Cloud bread): 달걀흰자 거품에 설탕과 전분을 넣어 구운 가벼운 빵. — 미국, 2020년 7~8월, 빵·페이스트리
+- [파리 선수촌 초콜릿 머핀](https://sweetboost.naadaa87.workers.dev/menu/olympic-chocolate-muffin) (Olympic Village chocolate muffin): 속에 가나슈가 들어 있는 진한 초콜릿 머핀. — 프랑스 파리, 2024년 7~8월, 구움과자·쿠키
+- [일본 딸기 쇼트케이크 캔](https://sweetboost.naadaa87.workers.dev/menu/shortcake-can) (Shortcake in a can): 투명한 캔에 시트와 크림, 딸기를 담아 자판기에서도 파는 케이크. — 일본, 2021년 12월, 케이크
+- [시드니 딸기 수박 케이크](https://sweetboost.naadaa87.workers.dev/menu/strawberry-watermelon-cake) (Strawberry watermelon cake): 아몬드 다쿠아즈와 장미 크림 사이에 생수박을 끼운 케이크. — 호주 시드니, 2016년, 케이크
+- [고양이 우유푸딩](https://sweetboost.naadaa87.workers.dev/menu/cat-pudding) (Cat-shaped milk pudding): 고양이 모양 틀로 굳힌 우유 푸딩. — 한국 청주, 2024년 2월, 젤리·사탕·한입 간식
+- [유니콘 프라페](https://sweetboost.naadaa87.workers.dev/menu/unicorn-frappe) (Unicorn frappé): 분홍색 음료에 파란 시럽을 두른 한정 프라페. — 미국, 2017년 4월, 음료
+- [냉동 복숭아 눈꽃빙수](https://sweetboost.naadaa87.workers.dev/menu/frozen-peach-ice) (Grated frozen peach): 얼린 복숭아를 강판에 갈아 만드는 과일 빙수. — 미국, 2023년 7월, 아이스크림·빙수
+- [과일 롤업 아이스크림](https://sweetboost.naadaa87.workers.dev/menu/fruit-roll-up-ice-cream) (Fruit Roll-Up ice cream): 과일 맛 시트로 아이스크림을 감싸 먹는 방법. — 미국, 2023년 3월, 아이스크림·빙수
+- [강릉 흑임자 크림커피](https://sweetboost.naadaa87.workers.dev/menu/black-sesame-cream-coffee) (Black sesame cream coffee): 검은깨가 박힌 묵직한 크림과 차가운 커피 사이의 결. — 한국 강릉, 음료
+- [쑥라떼](https://sweetboost.naadaa87.workers.dev/menu/ssuk-latte) (Mugwort latte): 봄 쑥의 탁한 올리브색과 우유가 섞이는 자리. — 한국, 음료
+- [수박화채 스무디](https://sweetboost.naadaa87.workers.dev/menu/watermelon-hwachae-smoothie) (Watermelon hwachae smoothie): 수박을 간 얼음 위에 한입 크기 과일이 소복하다. — 한국, 음료
+- [복숭아 아샷추](https://sweetboost.naadaa87.workers.dev/menu/peach-asachu) (Peach iced tea with espresso): 복숭아 아이스티로 에스프레소 한 샷이 내려온다. — 한국, 음료
+- [우도땅콩 라떼](https://sweetboost.naadaa87.workers.dev/menu/udo-peanut-latte) (Udo peanut latte): 부순 땅콩 한 꼬집이 부드러운 라떼 위에 얹힌다. — 한국 제주, 음료
+- [딸기 말차 라떼](https://sweetboost.naadaa87.workers.dev/menu/strawberry-matcha-latte) (Strawberry matcha latte): 딸기 과육과 우유, 말차가 차례로 쌓인 세 가지 색. — 미국 샌프란시스코, 음료
+- [치즈폼 우롱티](https://sweetboost.naadaa87.workers.dev/menu/cheese-foam-oolong) (Cheese foam oolong tea): 투명한 우롱차 위에 짭조름한 크림치즈 거품이 뜬다. — 중국, 음료
+- [버터플라이피 라임티](https://sweetboost.naadaa87.workers.dev/menu/butterfly-pea-lime-tea) (Butterfly pea lime tea): 라임이 떨어진 자리부터 파란 차가 보랏빛으로 물든다. — 태국, 음료
+- [유타 더티 소다](https://sweetboost.naadaa87.workers.dev/menu/dirty-soda) (Dirty soda): 콜라의 기포 사이로 코코넛 크림이 번진다. — 미국 유타, 2022년, 음료
+- [하노이 에그커피](https://sweetboost.naadaa87.workers.dev/menu/egg-coffee) (Hanoi egg coffee): 숟가락으로 뜬 달걀 크림 아래에 진한 커피가 숨어 있다. — 베트남 하노이, 음료
+- [베트남 코코넛 커피](https://sweetboost.naadaa87.workers.dev/menu/coconut-coffee) (Vietnamese coconut coffee): 눈꽃처럼 갈린 코코넛 슬러시의 가장자리를 커피가 적신다. — 베트남, 음료
+- [킷사텐 멜론 크림소다](https://sweetboost.naadaa87.workers.dev/menu/melon-cream-soda) (Melon cream soda): 초록 탄산 위에 바닐라 아이스크림 한 스쿱, 빨간 체리 한 알. — 일본, 음료
+- [로즈 팔루다](https://sweetboost.naadaa87.workers.dev/menu/rose-falooda) (Rose falooda): 가느다란 면과 바질씨를 품은 장밋빛 우유. — 인도 뭄바이, 음료
+- [망고 포멜로 사고](https://sweetboost.naadaa87.workers.dev/menu/mango-pomelo-sago) (Mango pomelo sago): 노란 망고 사이에 포멜로 알갱이와 작은 사고 펄이 보인다. — 홍콩, 음료
+- [치차 모라다](https://sweetboost.naadaa87.workers.dev/menu/chicha-morada) (Chicha morada): 보랏빛 옥수수로 낸 짙은 자주색 음료. — 페루, 음료
+- [태국 차옌](https://sweetboost.naadaa87.workers.dev/menu/cha-yen) (Thai iced tea (cha yen)): 오렌지색 찻물과 연유가 얼음 틈에서 만난다. — 태국, 음료
+- [대만 파파야 우유](https://sweetboost.naadaa87.workers.dev/menu/papaya-milk) (Papaya milk): 잘 익은 파파야가 우유에 풀린 살구색 한 잔. — 대만 가오슝, 음료
+- [뉴욕 프로즌 핫초콜릿](https://sweetboost.naadaa87.workers.dev/menu/frozen-hot-chocolate) (Frozen hot chocolate): 코코아를 얼음과 갈아 차가운 초콜릿으로 마신다. — 미국 뉴욕, 음료
+- [경주 치즈 십원빵](https://sweetboost.naadaa87.workers.dev/menu/sipwon-bread) (Gyeongju 10-won bread): 동전 모양 빵을 반으로 벌리자 모차렐라가 길게 늘어난다. — 한국 경주, 빵·페이스트리
+- [크룽지](https://sweetboost.naadaa87.workers.dev/menu/croongji) (Croongji (flat croissant)): 납작하게 눌린 크루아상의 결에 캐러멜 막이 얇게 붙는다. — 한국, 2023년, 빵·페이스트리
+- [춘천 감자빵](https://sweetboost.naadaa87.workers.dev/menu/chuncheon-potato-bread) (Chuncheon potato bread): 감자 껍질을 닮은 쫄깃한 겉과 노란 으깬 감자의 단면. — 한국 춘천, 빵·페이스트리
+- [대전 망고시루](https://sweetboost.naadaa87.workers.dev/menu/mango-siru) (Mango siru cake): 크림과 얇은 시트 사이에 큼직한 망고가 촘촘히 들어간다. — 한국 대전, 2024년, 케이크
+- [로마 마리토초](https://sweetboost.naadaa87.workers.dev/menu/maritozzo) (Maritozzo): 윤기 나는 브리오슈 사이에 생크림이 반달처럼 찬다. — 이탈리아 로마, 2021년, 빵·페이스트리
+- [뉴욕 밀크 쿠키샷](https://sweetboost.naadaa87.workers.dev/menu/milk-cookie-shot) (Cookie shot): 초콜릿으로 안쪽을 코팅한 쿠키 잔으로 우유가 들어간다. — 미국 뉴욕, 2014년, 구움과자·쿠키
+- [암스테르담 스트룹와플](https://sweetboost.naadaa87.workers.dev/menu/stroopwafel) (Stroopwafel): 얇은 두 장의 와플 사이로 아직 따뜻한 시럽이 비친다. — 네덜란드, 구움과자·쿠키
+- [헝가리 굴뚝빵](https://sweetboost.naadaa87.workers.dev/menu/chimney-cake) (Chimney cake (kürtőskalács)): 속이 빈 빵에서 시나몬 설탕 묻은 띠가 한 겹 풀린다. — 헝가리, 빵·페이스트리
+- [이란 바스타니 아이스샌드](https://sweetboost.naadaa87.workers.dev/menu/bastani-sandwich) (Bastani ice cream sandwich): 사프란 아이스크림의 노란 단면에서 피스타치오가 드러난다. — 이란, 아이스크림·빙수
+- [태국 망고 찹쌀밥](https://sweetboost.naadaa87.workers.dev/menu/mango-sticky-rice) (Mango sticky rice): 윤기 나는 찹쌀알 위로 코코넛 크림이 한 줄 흐른다. — 태국, 떡·한과·화과자
+- [캐나다 나나이모 바](https://sweetboost.naadaa87.workers.dev/menu/nanaimo-bar) (Nanaimo bar): 초콜릿과 커스터드, 코코넛 크럼의 세 층을 반듯하게 자른다. — 캐나다, 구움과자·쿠키
+- [아르헨티나 알파호르](https://sweetboost.naadaa87.workers.dev/menu/alfajor) (Alfajor): 초콜릿 껍질과 비스킷을 자르면 둘세 데 레체가 두껍게 보인다. — 아르헨티나, 구움과자·쿠키
+- [스모어 핫초콜릿](https://sweetboost.naadaa87.workers.dev/menu/smores-hot-chocolate) (S’mores hot chocolate): 컵 가장자리에 마시멜로를 두르고 불로 그을린 핫초콜릿. — 미국 뉴욕, 2026년 11월, 음료
+- [꼬숩라떼](https://sweetboost.naadaa87.workers.dev/menu/kkosup-latte) (Kkosup latte): 진하게 농축한 우유로 고소한 맛을 살린 라떼. — 한국, 2026년 9월, 음료
+- [통호박 쿠키버터 라떼](https://sweetboost.naadaa87.workers.dev/menu/pumpkin-cookie-butter-latte) (Pumpkin cookie butter latte): 속을 파낸 작은 호박에 담아 주는 쿠키버터 라떼. — 미국 뉴욕, 2026년 10월, 음료
+- [우베 라떼](https://sweetboost.naadaa87.workers.dev/menu/ube-latte) (Ube latte): 보라색 참마 우베로 만든 페이스트를 우유에 푼 라떼. — 싱가포르, 2026년 10월, 음료
+- [티라미수 벨벳 라떼](https://sweetboost.naadaa87.workers.dev/menu/tiramisu-velvet-latte) (Tiramisu velvet latte): 라떼 위에 마스카르포네 크림과 코코아를 올린 음료. — 미국, 2026년 11월, 음료
+- [베리 머랭롤](https://sweetboost.naadaa87.workers.dev/menu/berry-meringue-roll) (Berry meringue roll): 구운 머랭 시트에 크림과 베리를 넣어 만 롤케이크. — 한국, 2026년 11월, 케이크
+- [피자설기](https://sweetboost.naadaa87.workers.dev/menu/pizza-seolgi) (Pizza seolgi): 백설기 사이에 치즈와 토핑을 넣어 찐 떡. — 한국, 2026년 8~9월, 떡·한과·화과자
+- [프랄린 초콜릿 모찌](https://sweetboost.naadaa87.workers.dev/menu/praline-chocolate-mochi) (Praline chocolate mochi): 찹쌀떡 안에 초콜릿 가나슈와 프랄린을 넣은 모찌. — 한국, 2026년 10월, 떡·한과·화과자
+- [청포도 요거트 아이스모찌](https://sweetboost.naadaa87.workers.dev/menu/green-grape-yogurt-ice-mochi) (Green grape yogurt ice mochi): 과일과 요거트 아이스를 찹쌀 피로 감싼 아이스 모찌. — 일본, 2026년 하반기, 아이스크림·빙수
+- [자색 고구마 모찌볼](https://sweetboost.naadaa87.workers.dev/menu/purple-sweet-potato-mochi-ball) (Purple sweet potato mochi ball): 자색 고구마 반죽에 고구마소를 넣어 튀긴 모찌볼. — 일본, 2026년 하반기, 떡·한과·화과자
+- [뉴욕 닷케이크](https://sweetboost.naadaa87.workers.dev/menu/dot-cake) (Dot cake): 작은 설탕 구슬을 빈틈없이 덮은 컵케이크. — 미국 뉴욕, 2026년 10월, 케이크
+- [크랜베리 스노볼](https://sweetboost.naadaa87.workers.dev/menu/cranberry-snowball) (Candied cranberries): 생크랜베리에 설탕옷을 입혀 말린 간식. — 미국, 2026년 12월, 젤리·사탕·한입 간식
+- [얼그레이 그릭요거트](https://sweetboost.naadaa87.workers.dev/menu/earl-grey-greek-yogurt) (Earl Grey Greek yogurt): 얼그레이를 우려 넣어 꾸덕하게 만든 그릭요거트. — 미국, 2026년 9~10월, 젤리·사탕·한입 간식
+
+## 읽을거리
+- [케이크 호수별 크기와 인원 — 1호·2호·3호는 몇 명이 먹을까](https://sweetboost.naadaa87.workers.dev/guide/cake-size): 도시락 케이크부터 5호까지, 케이크 호수별 지름(cm)과 알맞은 인원을 표로 정리했어요.
+- [유행 디저트는 왜 이렇게 빨리 바뀔까 — 탕후루에서 두쫀쿠까지](https://sweetboost.naadaa87.workers.dev/guide/dessert-trend-speed): 크로플, 탕후루, 두바이 초콜릿, 두쫀쿠. 유행 디저트의 수명이 짧아지는 이유와 다음 유행을 읽는 법.
+- [꾸덕·쫀득·바삭·폭신 — 디저트 식감 말 사전](https://sweetboost.naadaa87.workers.dev/guide/texture-words): 후기에서 자주 보는 식감 표현을 예시 디저트와 함께 풀었어요. 겉바속촉, 꾸덕, 쫀득의 차이.
+- [두쫀쿠(두바이 쫀득쿠키)란? 맛과 유행 시기, 두바이 초콜릿과의 차이](https://sweetboost.naadaa87.workers.dev/guide/dujjonku): 두쫀쿠가 무엇인지, 왜 줄을 섰는지, 두바이 초콜릿과 무엇이 다른지 정리했어요.
+- [케이크·마카롱·구움과자 보관법 — 남은 디저트 맛있게 먹기](https://sweetboost.naadaa87.workers.dev/guide/dessert-storage): 생크림 케이크, 마카롱, 휘낭시에, 떡, 소금빵을 며칠 동안 어떻게 보관하면 좋은지 정리했어요.
+- [딸기 디저트는 언제가 제철일까 — 겨울 딸기 케이크 고르는 법](https://sweetboost.naadaa87.workers.dev/guide/strawberry-season): 딸기 케이크, 딸기 찹쌀떡, 딸기 산도가 가장 맛있는 시기와 고르는 요령.
+- [크리스마스 케이크 예약, 언제 어떻게 할까 — 놓치지 않는 체크리스트](https://sweetboost.naadaa87.workers.dev/guide/christmas-cake): 호텔·제과점·프랜차이즈·편의점 크리스마스 케이크를 예약할 때 확인할 것들.
+- [레터링 케이크 주문 전 체크리스트와 문구 아이디어](https://sweetboost.naadaa87.workers.dev/guide/lettering-cake): 레터링 케이크를 처음 주문하는 사람을 위한 순서, 글자 수, 문구 예시.
+- [선물용 디저트 고르는 법 — 상황별 추천과 피해야 할 것](https://sweetboost.naadaa87.workers.dev/guide/gift-dessert): 집들이, 병문안, 회사, 어른께 드리는 선물에 맞는 디저트와 고를 때 살필 점.
+- [지역마다 하나씩, 한국 여행에서 먹는 명물 디저트 7](https://sweetboost.naadaa87.workers.dev/guide/korea-local-dessert): 대전 성심당, 경주 십원빵, 춘천 감자빵, 강릉 흑임자 커피, 제주 우도땅콩, 전주 초코파이, 군산 단팥빵.
+- [아샷추·꼬숩라떼·더티 소다 — 요즘 카페 음료 말 사전](https://sweetboost.naadaa87.workers.dev/guide/drink-words): 메뉴판에서 처음 보는 음료 이름을 한 줄씩 풀었어요.
+- [헷갈리는 디저트 이름 — 뚱카롱, 카다이프, 카이막, 마리토초](https://sweetboost.naadaa87.workers.dev/guide/confusing-names): 비슷해 보이지만 다른 디저트, 이름만 들어서는 모르겠는 디저트를 짧게 구분했어요.
+- [하루에 당은 얼마나 먹어도 될까 — 디저트를 오래 즐기는 기준](https://sweetboost.naadaa87.workers.dev/guide/sugar-guide): 세계보건기구의 당류 권고량과 디저트를 먹을 때 참고할 만한 기준.
+
+전체 본문: https://sweetboost.naadaa87.workers.dev/llms-full.txt

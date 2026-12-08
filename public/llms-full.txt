@@ -1,0 +1,964 @@
+# 당충전 (SWEETBOOST) — 도감과 읽을거리 전체
+
+당충전은 케이크·디저트·달콤한 음료를 메뉴 단위로 정리한 순위·큐레이션 플랫폼이에요. 지금 뜨는 디저트, 단면 노트, 식감 탐색, 유행 연대기, 세계 디저트와 이색 음료 117가지를 사진과 함께 보고, 먹어 본 메뉴에 도장을 찍고 순위에 참여할 수 있어요.
+
+사진은 당충전이 AI로 재현한 편집 이미지이며, 당도는 편집부가 일반적인 레시피를 기준으로 어림한 값(1 담백 ~ 5 아주 달다)입니다.
+
+## 아몬드 튀일 (Almond tuile)
+주소: https://sweetboost.naadaa87.workers.dev/menu/almond-tuile
+분류 구움과자·쿠키 · 식감 바삭 · 당도 3/5 · 프랑스
+
+버터와 설탕, 아몬드를 얇게 펴서 구운 프랑스 과자. 기와(튀일)처럼 휘어진 모양에서 이름이 왔어요. 구멍이 숭숭 뚫릴 만큼 얇게 구워 한입에 부서지고, 구운 아몬드 향이 길게 남아요. 습기에 약해서 밀폐해 두고 빨리 먹는 게 좋아요.
+
+## 퍼지 브라우니 (Fudge brownie)
+주소: https://sweetboost.naadaa87.workers.dev/menu/fudge-brownie
+분류 구움과자·쿠키 · 식감 꾸덕 · 당도 5/5 · 미국
+
+밀가루를 줄이고 초콜릿과 버터를 늘려 묵직하게 구운 브라우니. 윗면은 종이처럼 얇게 갈라지고 속은 덜 익은 듯 촉촉해요. 케이크 같은 브라우니와 달리 이에 붙는 진한 질감이 특징이라, 차갑게 식히면 더 꾸덕해져요.
+
+## 카스텔라 (Castella)
+주소: https://sweetboost.naadaa87.workers.dev/menu/castella
+분류 케이크 · 식감 폭신 · 당도 3/5 · 일본 나가사키
+
+달걀 거품의 힘만으로 부풀린 스펀지 케이크. 포르투갈에서 건너온 과자가 일본 나가사키에서 지금의 모습이 됐다고 알려져 있어요. 기포가 고르고 촘촘해서 눌러도 천천히 되돌아오고, 바닥에 굵은 설탕이 씹히는 방식도 있어요.
+
+## 인절미 (Injeolmi) — 다른 이름: 콩고물 떡
+주소: https://sweetboost.naadaa87.workers.dev/menu/injeolmi
+분류 떡·한과·화과자 · 식감 쫀득 · 당도 2/5 · 한국
+
+찹쌀을 쳐서 콩고물을 묻힌 한국 떡. 갓 만든 인절미는 길게 늘어나고, 볶은 콩가루가 고소함을 더해요. 달지 않아서 꿀이나 조청을 곁들이기도 하고, 빙수·토스트·라떼의 재료로도 자주 쓰여요.
+
+## 딸기 밀푀유 (Strawberry mille-feuille) — 다른 이름: 밀푀유
+주소: https://sweetboost.naadaa87.workers.dev/menu/strawberry-millefeuille
+분류 빵·페이스트리 · 식감 겹겹·바삭·부드러움 · 당도 3/5 · 프랑스
+
+얇게 겹친 파이지 사이에 크림과 딸기를 넣은 프랑스 과자. 밀푀유는 ‘천 장의 잎’이라는 뜻이에요. 눕혀서 칼로 자르면 결이 덜 부서지고, 겨울 딸기철에는 커스터드 대신 가벼운 크림과 생딸기를 넣은 버전이 많이 나와요.
+
+## 딸기 쇼트케이크 (Strawberry shortcake) — 다른 이름: 딸기 생크림 케이크
+주소: https://sweetboost.naadaa87.workers.dev/menu/strawberry-shortcake
+분류 케이크 · 식감 폭신·부드러움 · 당도 3/5 · 일본
+
+스펀지 시트에 생크림과 딸기를 층층이 넣은 케이크. 한국에서 ‘딸기 생크림 케이크’로 부르는 형태는 일본식 쇼트케이크에 가까워요. 조각으로 잘랐을 때 딸기 단면이 가운데 줄지어 보이면 잘 만든 케이크로 쳐요. 크리스마스와 딸기철에 가장 많이 팔려요.
+
+## 딸기 찹쌀떡 (Strawberry daifuku) — 다른 이름: 이치고 다이후쿠, 딸기 모찌
+주소: https://sweetboost.naadaa87.workers.dev/menu/strawberry-daifuku
+분류 떡·한과·화과자 · 식감 쫀득 · 당도 3/5 · 일본
+
+찹쌀떡 안에 팥앙금과 생딸기 한 알을 넣은 떡. 일본의 이치고 다이후쿠가 원형이에요. 실로 자르면 단면이 깔끔하고, 딸기의 물기 때문에 만든 날 먹는 게 가장 좋아요. 팥 대신 흰 앙금이나 크림을 넣기도 해요.
+
+## 유자 커드 타르트 (Yuja curd tart) — 다른 이름: 유자 타르트
+주소: https://sweetboost.naadaa87.workers.dev/menu/yuja-curd-tart
+분류 구움과자·쿠키 · 식감 부드러움·바삭 · 당도 3/5 · 한국
+
+레몬 대신 유자로 만든 커드를 채운 타르트. 유자는 11~12월이 제철이에요. 즙과 껍질을 함께 써서 만든 커드는 레몬보다 향이 꽃처럼 퍼지고 쓴맛이 살짝 남아요. 버터가 많은 타르트지와 만나면 신맛이 둥글어져요.
+
+## 두바이 초콜릿 (Dubai chocolate) — 다른 이름: 두바이 피스타치오 초콜릿, 카다이프 초콜릿
+주소: https://sweetboost.naadaa87.workers.dev/menu/dubai-chocolate
+분류 초콜릿 · 식감 바삭·꾸덕 · 당도 5/5 · 아랍에미리트 두바이
+
+피스타치오 크림과 구운 카다이프 면을 채운 초콜릿 바. 두바이의 한 디저트 가게에서 만든 초콜릿이 SNS 영상으로 알려지면서 2024년 세계적으로 유행했어요. 얇은 면 반죽인 카다이프를 버터에 볶아 넣어, 진한 크림 속에서 바삭한 소리가 나요.
+
+## 퀴네페 (Künefe) — 다른 이름: 쿠나파, 크나페
+주소: https://sweetboost.naadaa87.workers.dev/menu/kunefe
+분류 빵·페이스트리 · 식감 바삭·쫀득 · 당도 5/5 · 튀르키예 안타키아
+
+카다이프 면 사이에 치즈를 넣어 굽고 시럽을 부은 디저트. 튀르키예 남부 안타키아(하타이)가 유명해요. 구리 팬에서 겉을 바삭하게 구운 뒤 뜨거운 시럽을 붓고 피스타치오를 올려요. 두바이 초콜릿 속 카다이프가 원래 쓰이던 자리예요.
+
+## 미즈신겐모치 (Mizu shingen mochi) — 다른 이름: 물방울떡, 레인드롭 케이크
+주소: https://sweetboost.naadaa87.workers.dev/menu/mizu-shingen-mochi
+분류 떡·한과·화과자 · 식감 탱글 · 당도 2/5 · 일본 야마나시
+
+한천으로 굳힌 물방울 모양 화과자. 콩가루와 흑당 시럽을 곁들여요. ‘물방울 떡’, 영어로는 레인드롭 케이크로 알려졌어요. 실온에 두면 금세 형태가 무너져서 만든 자리에서 먹어야 해요. 자체의 맛은 거의 없고 콩가루와 시럽이 맛을 맡아요.
+
+## 카사타 (Cassata siciliana)
+주소: https://sweetboost.naadaa87.workers.dev/menu/cassata
+분류 케이크 · 식감 부드러움 · 당도 5/5 · 이탈리아 시칠리아
+
+리코타 크림과 스펀지를 마지팬으로 감싸고 설탕 절임 과일을 올린 케이크. 시칠리아의 축제 케이크예요. 연두색 마지팬 띠와 색색의 과일 절임 덕분에 겉모습이 화려하고, 속은 초콜릿 칩이 박힌 리코타 크림이에요. 아주 달아서 작게 잘라 먹어요.
+
+## 파스텔 드 나타 (Pastel de nata) — 다른 이름: 포르투갈 에그타르트, 나타
+주소: https://sweetboost.naadaa87.workers.dev/menu/pastel-de-nata
+분류 빵·페이스트리 · 식감 바삭·부드러움·겹겹 · 당도 3/5 · 포르투갈 리스본
+
+겹겹의 파이 컵에 커스터드를 채워 높은 온도에서 구운 에그타르트. 리스본 벨렝 지구의 수도원 과자에서 시작됐다고 전해져요. 윗면이 군데군데 까맣게 그을리는 게 정상이고, 시나몬 가루를 뿌려 따뜻할 때 먹어요. 마카오·홍콩식 에그타르트의 뿌리이기도 해요.
+
+## 파리브레스트 (Paris-Brest)
+주소: https://sweetboost.naadaa87.workers.dev/menu/paris-brest
+분류 빵·페이스트리 · 식감 부드러움·바삭 · 당도 4/5 · 프랑스
+
+고리 모양 슈 반죽 사이에 프랄린 크림을 짜 넣은 프랑스 과자. 파리와 브레스트를 오가는 자전거 경주를 기념해 바퀴 모양으로 만들었다고 알려져 있어요. 구운 헤이즐넛과 아몬드로 만든 프랄린 크림이 고소하고 진해요.
+
+## 홍콩 에그와플 (Hong Kong egg waffle) — 다른 이름: 가이단자이, 버블 와플
+주소: https://sweetboost.naadaa87.workers.dev/menu/egg-waffle
+분류 빵·페이스트리 · 식감 바삭·폭신 · 당도 3/5 · 홍콩
+
+달걀 모양 틀에 구워 알알이 뜯어 먹는 홍콩 길거리 와플. 광둥어로 가이단자이라고 불러요. 알 부분은 속이 반쯤 비어 폭신하고, 알을 잇는 얇은 부분은 과자처럼 바삭해요. 종이봉투에 담아 걸으며 뜯어 먹는 게 정석이에요.
+
+## 개성주악 (Gaeseong juak) — 다른 이름: 주악, 우메기
+주소: https://sweetboost.naadaa87.workers.dev/menu/gaeseong-juak
+분류 떡·한과·화과자 · 식감 쫀득·바삭 · 당도 4/5 · 한국 개성
+
+찹쌀 반죽을 튀겨 조청에 담근 개성 지방의 한과. 겉은 얇게 바삭하고 속은 쫀득해요. 약과와 함께 ‘할매니얼’ 유행을 타고 2022년 무렵부터 전문점이 늘었어요. 위에 대추나 잣, 과일을 올린 현대식 주악도 많아요.
+
+## 파블로바 (Pavlova)
+주소: https://sweetboost.naadaa87.workers.dev/menu/pavlova
+분류 케이크 · 식감 바삭·폭신 · 당도 4/5 · 호주·뉴질랜드
+
+구운 머랭 위에 크림과 과일을 올린 디저트. 러시아 발레리나 안나 파블로바의 이름을 땄고, 호주와 뉴질랜드가 서로 원조를 주장해요. 패션프루트와 키위의 신맛이 머랭의 단맛을 잡아 줘요.
+
+## 룩춥 (Luk chup) — 다른 이름: 룩춥, 태국 미니어처 과자
+주소: https://sweetboost.naadaa87.workers.dev/menu/look-choop
+분류 젤리·사탕·한입 간식 · 식감 부드러움 · 당도 4/5 · 태국
+
+녹두 앙금을 과일·채소 모양으로 빚어 색을 칠하고 한천으로 윤을 낸 태국 과자. 엄지손가락만 한 크기로 망고스틴, 고추, 귤 모양을 만들어요. 겉은 한천 막이 반짝이고 속은 코코넛 밀크가 들어간 부드러운 녹두 소예요.
+
+## 베이크드 알래스카 (Baked Alaska)
+주소: https://sweetboost.naadaa87.workers.dev/menu/baked-alaska
+분류 아이스크림·빙수 · 식감 시원·폭신 · 당도 4/5 · 미국
+
+케이크와 아이스크림을 머랭으로 덮어 겉만 그을린 디저트. 머랭의 공기층이 열을 막아 줘서 겉은 뜨겁고 속은 차가워요. 자르면 그을린 머랭, 아이스크림, 시트가 층으로 보여요. 상에 올린 뒤 불을 붙이는 연출로도 유명해요.
+
+## 아이스 카창 (Ais kacang) — 다른 이름: 아이스 카장, ABC 빙수
+주소: https://sweetboost.naadaa87.workers.dev/menu/ice-kachang
+분류 아이스크림·빙수 · 식감 시원 · 당도 4/5 · 싱가포르·말레이시아
+
+간 얼음에 색 시럽과 연유를 붓고 아래에 팥·옥수수·젤리를 깐 빙수. 카창은 말레이어로 콩이에요. 호커센터에서 파는 대표 디저트로, 위에서부터 파 내려가며 바닥의 재료를 찾아 먹어요. 한국 팥빙수와 닮았지만 시럽 색이 훨씬 화려해요.
+
+## 벌집 소프트아이스크림 (Honeycomb soft serve)
+주소: https://sweetboost.naadaa87.workers.dev/menu/honeycomb-soft-serve
+분류 아이스크림·빙수 · 식감 시원·부드러움 · 당도 4/5 · 한국 · 화제 시기 2013년
+
+우유 아이스크림에 얹은 벌집꿀 한 조각. 2013년 무렵 벌집꿀을 올린 소프트아이스크림 전문점이 빠르게 늘었어요. 진한 우유 맛 위에서 벌집이 씹히는 식감이 새로웠고, 이후 수많은 ‘토핑 아이스크림’ 유행의 앞머리가 됐어요.
+참고 자료: 식품외식경제 https://www.foodbank.co.kr/news/articleView.html?idxno=65185
+
+## 슈니발렌 (Schneeballen) — 다른 이름: 망치 과자
+주소: https://sweetboost.naadaa87.workers.dev/menu/schneeballen
+분류 구움과자·쿠키 · 식감 바삭 · 당도 3/5 · 독일 · 화제 시기 2013년
+
+반죽 띠를 공처럼 엮어 튀긴 독일 과자. 독일 로텐부르크의 전통 과자가 2013년 한국에서 ‘망치로 깨 먹는 과자’로 유행했어요. 단단해서 나무 망치로 부숴 조각을 나눠 먹었고, 백화점 매장마다 줄이 생겼어요.
+참고 자료: 식품외식경제 https://www.foodbank.co.kr/news/articleView.html?idxno=65185
+
+## 뚱카롱 (Ttungcaron (fat macaron)) — 다른 이름: 뚱뚱이 마카롱, 한국식 마카롱
+주소: https://sweetboost.naadaa87.workers.dev/menu/ttungcaron
+분류 구움과자·쿠키 · 식감 쫀득·부드러움 · 당도 5/5 · 한국 · 화제 시기 2018년
+
+작은 마카롱 껍질 두 장보다 두툼한 크림. ‘뚱뚱한 마카롱’을 줄인 말이에요. 2018년 무렵 한국의 개인 디저트 가게들이 크림을 껍질보다 두껍게 넣고 과일·과자를 끼워 넣으며 퍼졌어요. 해외에서는 한국식 마카롱으로 따로 소개돼요.
+참고 자료: CJ푸드빌자료 https://www.newswire.co.kr/newsRead.php?no=878093
+
+## 흑당 버블티 (Brown sugar boba milk) — 다른 이름: 흑당 밀크티, 타이거 슈가
+주소: https://sweetboost.naadaa87.workers.dev/menu/brown-sugar-boba
+분류 음료 · 식감 쫀득 · 당도 5/5 · 대만 · 화제 시기 2019년
+
+우유에 번지는 짙은 흑당 줄무늬와 타피오카 펄. 대만에서 건너온 흑당 버블티 브랜드들이 2019년 한국에 매장을 내면서 긴 줄이 생겼어요. 컵 안쪽에 흘러내리는 흑당 무늬가 인증샷의 주인공이었어요.
+참고 자료: 코리아중앙데일리 https://www.koreajoongangdaily.com/business/latest-tea-trend-leads-to-big-lines-many-posts/10983988
+
+## 달고나 커피 (Dalgona coffee)
+주소: https://sweetboost.naadaa87.workers.dev/menu/dalgona-coffee
+분류 음료 · 식감 부드러움 · 당도 4/5 · 한국 · 화제 시기 2020년
+
+차가운 우유 위에 얹은 커피 거품. 인스턴트커피와 설탕, 뜨거운 물을 같은 양으로 넣고 수백 번 저어 만든 거품을 우유에 올려요. 2020년 집에 머무는 시간이 길어지며 ‘400번 젓기’ 챌린지로 세계에 퍼졌어요.
+참고 자료: 코리아헤럴드 https://www.koreaherald.com/article/2297272
+
+## 크로플 (Croffle)
+주소: https://sweetboost.naadaa87.workers.dev/menu/croffle
+분류 빵·페이스트리 · 식감 바삭·겹겹 · 당도 3/5 · 한국 · 화제 시기 2020년
+
+와플 격자와 크루아상 반죽의 결이 한 조각에 담긴다. 크루아상 생지를 와플 기계에 눌러 구운 메뉴예요. 2020년 카페마다 메뉴에 올랐고, 아이스크림·브라운 치즈 같은 토핑과 함께 팔렸어요. 겉의 설탕이 캐러멜처럼 굳어 바삭해요.
+참고 자료: 식품외식경제 https://www.foodbank.co.kr/news/articleView.html?idxno=65185
+
+## 소금빵 (Salt bread (shio pan)) — 다른 이름: 시오빵
+주소: https://sweetboost.naadaa87.workers.dev/menu/salt-bread
+분류 빵·페이스트리 · 식감 바삭·폭신 · 당도 1/5 · 한국 · 화제 시기 2022년
+
+동그랗게 만 버터 반죽 위의 굵은 소금. 일본의 시오빵에서 온 빵이에요. 안에 넣은 버터가 구워지며 녹아 바닥은 튀긴 듯 바삭하고 속에는 동굴 같은 구멍이 생겨요. 2022년 무렵부터 오픈런 메뉴가 됐고 지금은 기본 빵으로 자리 잡았어요.
+참고 자료: 조선일보 https://www.chosun.com/national/weekend/2022/04/09/4U6OPHF5F5F25AGRCTM7PZRA5U/
+
+## 편의점 생크림빵 (Convenience-store cream bun) — 다른 이름: 반갈샷, 연세우유 크림빵
+주소: https://sweetboost.naadaa87.workers.dev/menu/cream-bread
+분류 빵·페이스트리 · 식감 부드러움·폭신 · 당도 4/5 · 한국 · 화제 시기 2022년
+
+반을 갈랐을 때 얇은 빵 사이로 꽉 차 보이는 크림. 2022년 편의점 크림빵이 ‘반갈샷’(반으로 갈라 찍은 사진)으로 화제가 됐어요. 크림이 빵 무게의 대부분을 차지한다는 점을 내세웠고, 품절과 재입고 알림이 이어졌어요.
+참고 자료: 한국일보 https://www.hankookilbo.com/news/article/A2022101316070003156
+
+## 약과 쿠키 (Yakgwa cookie) — 다른 이름: 약과, 약케팅
+주소: https://sweetboost.naadaa87.workers.dev/menu/yakgwa-cookie
+분류 구움과자·쿠키 · 식감 쫀득·꾸덕 · 당도 5/5 · 한국 · 화제 시기 2023년
+
+도톰한 쿠키 위에 얹은 작은 약과. 전통 과자 약과가 ‘할매니얼’ 유행으로 다시 인기를 얻으면서 2023년 쿠키·마들렌·아이스크림에 약과를 올린 메뉴가 쏟아졌어요. 약과를 사려고 온라인 예매처럼 기다리는 ‘약케팅’이라는 말도 생겼어요.
+참고 자료: 연합뉴스 https://www.yna.co.kr/view/AKR20230418028200003
+
+## 과일 탕후루 (Tanghulu)
+주소: https://sweetboost.naadaa87.workers.dev/menu/tanghulu
+분류 젤리·사탕·한입 간식 · 식감 바삭 · 당도 5/5 · 중국 · 화제 시기 2023년
+
+꼬치에 꿴 과일을 감싼 얇고 투명한 설탕막. 중국 북방의 길거리 간식이 2023년 한국 10대를 중심으로 크게 유행했어요. 전문점이 급격히 늘었다가 이듬해 빠르게 줄어, 유행의 속도를 이야기할 때 가장 자주 나오는 사례가 됐어요.
+참고 자료: 코리아헤럴드 https://www.koreaherald.com/article/3220895
+
+## 토핑 요거트 아이스크림 (Topping yogurt ice cream) — 다른 이름: 요아정, 요거트 아이스크림
+주소: https://sweetboost.naadaa87.workers.dev/menu/topping-yogurt-ice-cream
+분류 아이스크림·빙수 · 식감 시원·부드러움 · 당도 3/5 · 한국 · 화제 시기 2024년
+
+새콤한 요거트 아이스크림과 한 컵에 담은 여러 토핑. 2024년 배달 앱에서 요거트 아이스크림에 벌집꿀, 과일, 초콜릿 셸 같은 토핑을 골라 담는 주문이 유행했어요. 줄여서 ‘요아정’이라고 불렀고, 자기만의 조합을 공유하는 글이 많았어요.
+참고 자료: 코리아타임스 https://www.koreatimes.co.kr/lifestyle/trends/20240719/dubai-chocolate-yogurt-ice-cream-and-crookies-set-new-dessert-trend-in-korea
+
+## 두바이 쫀득쿠키 (Dubai chewy cookie) — 다른 이름: 두쫀쿠, 두바이 쫀득 쿠키
+주소: https://sweetboost.naadaa87.workers.dev/menu/dubai-chewy-cookie
+분류 구움과자·쿠키 · 식감 쫀득·바삭 · 당도 5/5 · 한국 · 화제 시기 2025년 말~2026년 초
+
+코코아 마시멜로 피와 피스타치오 카다이프 속. 두바이 초콜릿의 속 재료를 마시멜로 반죽으로 감싼 한국식 디저트예요. 2025년 말부터 2026년 초까지 줄을 세웠고 줄여서 ‘두쫀쿠’라고 불렀어요. 판매처와 재고를 알려 주는 지도까지 나왔어요.
+참고 자료: 코리아타임스 https://www.koreatimes.co.kr/lifestyle/travel-food/20260123/honey-butter-chip-tanghulu-dujjonku-rise-and-fall-of-koreas-viral-food-trends
+
+## 스폴리아텔라 리차 (Sfogliatella riccia) — 다른 이름: 스폴리아텔레
+주소: https://sweetboost.naadaa87.workers.dev/menu/sfogliatella
+분류 빵·페이스트리 · 식감 바삭·겹겹 · 당도 3/5 · 이탈리아 나폴리
+
+조개처럼 벌어지는 페이스트리와 리코타를 넣은 속. 수십 겹의 얇은 반죽이 조개껍데기처럼 펼쳐져요. 속에는 리코타와 세몰리나, 오렌지 절임이 들어가요. 나폴리에서는 아침에 커피와 함께 따뜻하게 먹어요.
+참고 자료: 감베로 로소 https://www.gamberorossointernational.com/news/where-to-buy-the-best-sfogliatelle-in-naples/
+
+## 갈레트 데 루아 (Galette des rois) — 다른 이름: 왕의 파이, 갈레트 데 루아
+주소: https://sweetboost.naadaa87.workers.dev/menu/galette-des-rois
+분류 빵·페이스트리 · 식감 겹겹·바삭 · 당도 3/5 · 프랑스
+
+둥근 파이 윗면의 칼집과 아몬드 크림. 1월 주현절에 먹는 파이예요. 속에 작은 도자기 인형(페브)을 하나 숨겨 두고, 자기 조각에서 페브가 나온 사람이 그날의 왕이 돼요. 그래서 종이 왕관이 함께 와요.
+참고 자료: 프랑스 관광청 https://www.france.fr/en/article/galettes-des-rois-royal-dessert/
+
+## 바움쿠헨 (Baumkuchen) — 다른 이름: 나무 케이크
+주소: https://sweetboost.naadaa87.workers.dev/menu/baumkuchen
+분류 케이크 · 식감 폭신·겹겹 · 당도 3/5 · 독일 잘츠베델
+
+가운데 구멍을 중심으로 둥글게 겹친 구움색. 돌아가는 봉에 반죽을 얇게 바르고 굽기를 수십 번 되풀이해서 만들어요. 한 겹 구울 때마다 생긴 갈색 선이 나이테가 돼요. 일본에서는 장수와 번영을 뜻하는 선물로 사랑받아요.
+참고 자료: 유럽연합 관보 https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52021XC0707(02)
+
+## 판 데 무에르토 (Pan de muerto) — 다른 이름: 죽은 자의 빵
+주소: https://sweetboost.naadaa87.workers.dev/menu/pan-de-muerto
+분류 빵·페이스트리 · 식감 폭신 · 당도 3/5 · 멕시코
+
+망자의 날을 기리며 빵 위를 장식하는 뼈 모양 반죽. 11월 초 ‘망자의 날’에 제단에 올리고 가족과 나눠 먹는 빵이에요. 오렌지꽃 향이 나는 부드러운 반죽 위에 뼈를 본뜬 장식을 얹고 설탕을 뿌려요.
+참고 자료: 워싱턴포스트 https://www.washingtonpost.com/food/2020/10/26/pan-de-muerto-recipe/
+
+## 피카로네스 (Picarones)
+주소: https://sweetboost.naadaa87.workers.dev/menu/picarones
+분류 빵·페이스트리 · 식감 바삭·쫀득 · 당도 4/5 · 페루
+
+호박과 고구마를 넣어 튀긴 고리와 짙은 찬카카 시럽. 반죽에 호박과 고구마가 들어가 색이 주황빛이에요. 손으로 고리를 만들어 바로 튀기기 때문에 모양이 제각각이고, 정제하지 않은 설탕으로 끓인 찬카카 시럽을 부어 먹어요.
+참고 자료: 페루 관광청 https://www.peru.travel/stories/picarones-preparation-and-history-of-this-traditional-peruvian-dessert
+
+## 브리가데이루 (Brigadeiro)
+주소: https://sweetboost.naadaa87.workers.dev/menu/brigadeiro
+분류 초콜릿 · 식감 꾸덕·쫀득 · 당도 5/5 · 브라질
+
+초콜릿 스프링클을 입힌 연유 과자. 연유와 코코아, 버터를 졸여 식힌 뒤 손으로 굴려 스프링클을 묻혀요. 브라질 생일 파티에 빠지지 않는 간식이고, 캐러멜과 초콜릿 트러플의 중간 같은 질감이에요.
+참고 자료: 네슬레 브라질 레시피 https://www.receitasnestle.com.br/receitas/brigadeiro
+
+## 할로할로 (Halo-halo) — 다른 이름: 필리핀 빙수
+주소: https://sweetboost.naadaa87.workers.dev/menu/halo-halo
+분류 아이스크림·빙수 · 식감 시원 · 당도 4/5 · 필리핀
+
+잘게 간 얼음과 우유 아래에 담긴 콩과 젤리. 할로할로는 타갈로그어로 ‘섞고 섞다’예요. 긴 잔에 콩 조림, 젤리, 과일을 깔고 얼음과 연유를 올린 뒤 보라색 우베 아이스크림이나 푸딩을 얹어요.
+참고 자료: 주이탈리아 필리핀 대사관 https://romepe.dfa.gov.ph/images/FoodGuide/FROM_HOME_TO_ROME_Filipino_Food.pdf#page=15
+
+## 잘레비 (Jalebi) — 다른 이름: 젤라비
+주소: https://sweetboost.naadaa87.workers.dev/menu/jalebi
+분류 젤리·사탕·한입 간식 · 식감 바삭 · 당도 5/5 · 인도
+
+반죽을 빙글빙글 돌려 튀긴 뒤 시럽에 적신 과자. 발효한 반죽을 기름 위에 소용돌이 모양으로 짜서 튀기고 사프란 시럽에 담가요. 겉은 얇게 바삭하고 깨물면 속에서 시럽이 나와요. 축제와 결혼식의 단골 과자예요.
+참고 자료: 인도 산림교육국 자료집 https://dfe.gov.in/uploads/documents/flavours_of_the_indian_food_coimbatore.pdf#page=128
+
+## 반자런 (Bánh da lợn) — 다른 이름: 반 자 런, 베트남 층층 떡
+주소: https://sweetboost.naadaa87.workers.dev/menu/banh-da-lon
+분류 떡·한과·화과자 · 식감 쫀득·탱글 · 당도 3/5 · 베트남
+
+판단 잎의 초록빛과 녹두의 노란빛이 겹친 찜 케이크. 타피오카 전분과 쌀가루, 코코넛 밀크로 만든 반죽을 한 층씩 부어 가며 쪄요. 층마다 쫀득하게 떨어져서 한 겹씩 벗겨 먹는 재미가 있어요.
+참고 자료: 베트남 관광정보 https://www.vietnamtourism.org.vn/vietnam-cuisine/pig-skin-cake-banh-da-lon.html
+
+## 클레폰 (Klepon) — 다른 이름: 끌레뽄
+주소: https://sweetboost.naadaa87.workers.dev/menu/klepon
+분류 떡·한과·화과자 · 식감 쫀득 · 당도 4/5 · 인도네시아
+
+코코넛 가루를 묻힌 초록 찹쌀떡과 진한 야자당 속. 판단으로 색을 낸 찹쌀 경단 안에 야자당 덩어리를 넣고 삶아요. 깨물면 녹은 야자당이 터져 나오니 한입에 넣는 게 요령이에요.
+참고 자료: 인도네시아 관광청 https://www.indonesia.travel/us/en/travel-ideas/gastronomy/cari-takjil-buka-puasa-6-kudapan-khas-indonesia-ini-mudah-dicoba
+
+## 다이야키 (Taiyaki) — 다른 이름: 붕어빵, 타이야키
+주소: https://sweetboost.naadaa87.workers.dev/menu/taiyaki
+분류 빵·페이스트리 · 식감 바삭·폭신 · 당도 3/5 · 일본
+
+도미를 닮은 틀에 구운 표면과 단팥 소. 한국 붕어빵의 사촌이에요. 도미(다이) 모양 틀에 반죽과 단팥을 넣어 굽고, 한 마리씩 굽는 방식과 여러 마리를 한꺼번에 굽는 방식으로 나뉘어요.
+참고 자료: 일본 정부 홍보지 https://www.gov-online.go.jp/eng/publicity/book/hlj/html/202305/202305_08_en.html
+
+## 쾨크시스터 (Koeksister)
+주소: https://sweetboost.naadaa87.workers.dev/menu/koeksister
+분류 빵·페이스트리 · 식감 바삭 · 당도 5/5 · 남아프리카공화국
+
+땋은 반죽을 튀겨 시럽에 담근 아프리카너 간식. 머리를 땋듯 꼰 반죽을 튀기자마자 차가운 시럽에 넣어요. 온도 차이 덕분에 시럽이 속까지 스며들고 겉은 끈적하게 반짝여요.
+참고 자료: 남아프리카공화국 관광청 https://www.southafrica.net/uk/en/travel/category/meet-your-south-africa/food-drink
+
+## 그릭모모 (Greek momo) — 다른 이름: 그릭 복숭아
+주소: https://sweetboost.naadaa87.workers.dev/menu/greek-momo
+분류 젤리·사탕·한입 간식 · 식감 부드러움 · 당도 2/5 · 한국 · 화제 시기 2021년 8월
+
+씨를 뺀 복숭아 속에 그릭요거트를 채운 디저트. MBC ‘나 혼자 산다’에서 박나래가 복숭아에 그릭요거트를 채우는 법을 소개하면서 알려졌어요. 모모는 일본어로 복숭아예요.
+참고 자료: iMBC 방송 https://enews.imbc.com/News/RetrieveNewsInfo/322786
+
+## 크루키 (Crookie)
+주소: https://sweetboost.naadaa87.workers.dev/menu/crookie
+분류 빵·페이스트리 · 식감 바삭·꾸덕 · 당도 5/5 · 프랑스 파리 · 화제 시기 2024년 7월
+
+크루아상에 쿠키 반죽을 채워 한 번 더 구운 빵. 파리에서 시작해 틱톡에서 인기를 얻은 크루키가 2024년 국내 커피 체인 메뉴에 올랐어요. 겉은 크루아상의 결, 속은 덜 익은 듯한 쿠키 반죽이에요.
+참고 자료: 머니투데이 https://www.mt.co.kr/living/2024/07/10/2024071016342386929
+
+## 일본 딸기 과일산도 (Strawberry fruit sando) — 다른 이름: 후르츠산도, 과일 샌드위치
+주소: https://sweetboost.naadaa87.workers.dev/menu/fruit-sando
+분류 빵·페이스트리 · 식감 폭신·부드러움 · 당도 3/5 · 일본 도쿄 · 화제 시기 2020년 봄~여름
+
+식빵 사이에 생크림과 과일을 넣고 단면이 보이게 자른 샌드위치. 도쿄 나카메구로 다이와의 과일산도 후기와 매장 앞 줄 사진이 SNS에 올라오며 알려졌어요. 과일을 어떤 방향으로 놓느냐에 따라 단면의 무늬가 달라져요.
+참고 자료: 나카메디아 현장 https://nakamedia.jp/daiwa-nakameguro/
+
+## 밤 티라미수 컵 (Chestnut tiramisu cup)
+주소: https://sweetboost.naadaa87.workers.dev/menu/chestnut-tiramisu-cup
+분류 케이크 · 식감 부드러움 · 당도 4/5 · 한국 · 화제 시기 2024년 10월
+
+밤 크림과 과자를 컵에 층층이 담은 티라미수. 넷플릭스 ‘흑백요리사’ 편의점 경연에 나온 밤 티라미수를 CU가 컵 디저트로 출시했어요. 출시 직후 예약 판매가 빠르게 끝났어요.
+참고 자료: CU 공식자료 https://origin.bgf.co.kr/bgflive/view/?categoryId=1&id=1276
+
+## 망고 모양 입체 아이스바 (Mango-shaped sorbet bar)
+주소: https://sweetboost.naadaa87.workers.dev/menu/mango-ice-bar
+분류 아이스크림·빙수 · 식감 시원 · 당도 3/5 · 한국 · 화제 시기 2025년 8월
+
+과일 모양 그대로 만든 입체 소르베 아이스바. 과일을 닮은 소르베가 SNS에서 화제를 모았고, 국내 편의점에 망고 등 여러 맛이 들어왔어요. 겉의 얇은 코팅이 껍질처럼 보여요.
+참고 자료: 코리아중앙데일리 https://www.koreajoongangdaily.com/business/korean-convenience-stores-cash-in-on-viral-fruit-sorbet-craze-with-copycats/12007203
+
+## 달고나 뽑기 (Dalgona candy) — 다른 이름: 뽑기, 달고나
+주소: https://sweetboost.naadaa87.workers.dev/menu/dalgona-candy
+분류 젤리·사탕·한입 간식 · 식감 바삭 · 당도 5/5 · 한국 · 화제 시기 2021년
+
+설탕을 녹여 소다로 부풀리고 모양 틀을 찍은 한국 길거리 과자. ‘오징어 게임’ 이후 달고나 뽑기 영상이 세계로 퍼졌고, 틱톡이 2021년의 인기 챌린지로 소개했어요. 모양을 깨뜨리지 않고 떼어 내는 게 규칙이에요.
+참고 자료: 틱톡 공식 연말 결산 https://newsroom.tiktok.com/year-on-tiktok-2021-kr?lang=ko-KR
+
+## 꿀 카이막 (Kaymak with honey)
+주소: https://sweetboost.naadaa87.workers.dev/menu/kaymak
+분류 젤리·사탕·한입 간식 · 식감 부드러움·꾸덕 · 당도 4/5 · 튀르키예 · 화제 시기 2022년
+
+우유의 지방을 모아 굳힌 크림에 꿀을 부어 빵과 먹는 음식. 튀르키예 아침 식사에 나오는 카이막을 소개한 방송 영상이 유튜브에서 다시 퍼지고, 국내 인스타그램에도 인증샷이 늘었어요. 버터보다 가볍고 생크림보다 진해요.
+참고 자료: 캐릿 트렌드 결산 https://www.careet.net/962
+
+## 밤양갱 (Chestnut yanggaeng) — 다른 이름: 양갱
+주소: https://sweetboost.naadaa87.workers.dev/menu/bam-yanggaeng
+분류 떡·한과·화과자 · 식감 탱글·꾸덕 · 당도 4/5 · 한국 · 화제 시기 2024년 2~3월
+
+팥앙금과 한천으로 굳힌 양갱에 밤을 넣은 과자. 비비의 노래 ‘밤양갱’이 흥행한 뒤 대형마트의 양갱 매출이 늘었고 협업 상품도 나왔어요. 달고 단단한 양갱이 새삼 젊은 간식이 됐어요.
+참고 자료: 연합뉴스 https://www.yna.co.kr/amp/view/AKR20240318142900030
+
+## 뉴욕 크로넛 (Cronut)
+주소: https://sweetboost.naadaa87.workers.dev/menu/cronut
+분류 빵·페이스트리 · 식감 겹겹·바삭 · 당도 4/5 · 미국 뉴욕 · 화제 시기 2013년 5월
+
+크루아상 반죽을 도넛처럼 튀겨 크림을 채운 페이스트리. 2013년 5월 뉴욕에서 첫선을 보이자마자 언론과 SNS가 잇달아 소개했고, 새벽부터 줄이 생겼어요. 이후 수많은 ‘합성 디저트’의 시작으로 꼽혀요.
+참고 자료: 미국마케팅협회 인터뷰 https://www.ama.org/marketing-news/the-business-of-baked-goods/
+
+## 뉴욕 슈프림 크루아상 (Supreme croissant) — 다른 이름: 원형 크루아상, 뉴욕롤
+주소: https://sweetboost.naadaa87.workers.dev/menu/supreme-croissant
+분류 빵·페이스트리 · 식감 겹겹·부드러움 · 당도 4/5 · 미국 뉴욕 · 화제 시기 2022년 8월
+
+원반 모양으로 말아 구워 크림을 채운 크루아상. 뉴욕 라파예트의 둥근 크림 크루아상이 SNS에서 인기를 끌었어요. 옆에서 보면 결이 소용돌이처럼 감겨 있어요.
+참고 자료: CBS 뉴욕 https://www.cbsnews.com/newyork/news/the-supreme-lafayette-grand-cafe-and-bakery/
+
+## 런던 큐브 크루아상 (Cube croissant)
+주소: https://sweetboost.naadaa87.workers.dev/menu/cube-croissant
+분류 빵·페이스트리 · 식감 겹겹·바삭 · 당도 3/5 · 영국 런던 · 화제 시기 2023년 2월
+
+정육면체 틀에 넣어 구운 크루아상. 런던 르 델리 로부숑의 정육면체 크루아상이 틱톡 영상에 등장하며 알려졌어요. 자르면 사방으로 결이 가득 차 있어요.
+참고 자료: Matador Network https://matadornetwork.com/watch/cube-croissants/
+
+## 파리 레몬 트롱프뢰유 (Trompe-l’œil lemon) — 다른 이름: 과일 모양 디저트, 눈속임 디저트
+주소: https://sweetboost.naadaa87.workers.dev/menu/trompe-loeil-lemon
+분류 케이크 · 식감 부드러움 · 당도 3/5 · 프랑스 파리 · 화제 시기 2017년 10월
+
+진짜 레몬처럼 보이게 만든 무스 디저트. 파리 파티시에 세드리크 그롤레의 과일을 닮은 디저트가 인스타그램에서 주목받았어요. 트롱프뢰유는 ‘눈속임’이라는 뜻이고, 껍질처럼 보이는 얇은 초콜릿 안에 무스와 콩포트가 들어 있어요.
+참고 자료: Vogue 셰프 취재 https://www.vogue.com/article/cedric-grolet-fruit-pastries-instagram
+
+## 일본 수플레 팬케이크 (Soufflé pancake)
+주소: https://sweetboost.naadaa87.workers.dev/menu/souffle-pancake
+분류 케이크 · 식감 폭신·탱글 · 당도 3/5 · 일본 · 화제 시기 2019년 2월
+
+머랭을 듬뿍 넣어 높고 폭신하게 구운 팬케이크. 일본식 수플레 팬케이크가 접시 위에서 흔들리는 영상이 인스타그램에 퍼졌어요. 낮은 온도에서 뚜껑을 덮고 천천히 구워서 주문 뒤 20분쯤 걸려요.
+참고 자료: Eater https://www.eater.com/2019/2/22/18236540/souffle-pancakes-instagram-trend
+
+## 바스크 치즈케이크 (Basque burnt cheesecake) — 다른 이름: 바스크 번트 치즈케이크, 바치케
+주소: https://sweetboost.naadaa87.workers.dev/menu/basque-cheesecake
+분류 케이크 · 식감 부드러움·꾸덕 · 당도 4/5 · 스페인 산세바스티안 · 화제 시기 2023년 9월 보도
+
+높은 온도에서 윗면을 태우듯 구운 바닥 없는 치즈케이크. 산세바스티안의 한 바에서 시작한 치즈케이크가 해외로 퍼졌어요. 겉은 캐러멜처럼 쌉쌀하고 가운데는 크림처럼 흐를 만큼 부드러워요. 한국에서는 2019년 무렵 카페마다 등장했어요.
+참고 자료: 내셔널지오그래픽 https://www.nationalgeographic.com/travel/article/what-is-basque-burnt-cheesecake-where-to-eat-san-sebastian
+
+## 대만식 대왕 카스텔라 (Taiwanese giant castella) — 다른 이름: 대왕 카스테라
+주소: https://sweetboost.naadaa87.workers.dev/menu/giant-castella
+분류 케이크 · 식감 폭신·탱글 · 당도 2/5 · 대만 · 화제 시기 2017년 5월
+
+큰 판에 구워 흔들릴 만큼 부드러운 대만 단수이식 카스텔라. 갓 구운 큰 카스텔라를 자르는 영상이 페이스북과 인스타그램에서 돌았고, 매장 앞에 긴 줄이 생겼어요. 한국에서도 2017년 전후 크게 유행했다가 빠르게 식었어요.
+참고 자료: Miss Tam Chiak 매장 취재 https://www.misstamchiak.com/le-castella/
+
+## 태국식 철판 롤 아이스크림 (Thai rolled ice cream) — 다른 이름: 롤 아이스크림, 철판 아이스크림
+주소: https://sweetboost.naadaa87.workers.dev/menu/rolled-ice-cream
+분류 아이스크림·빙수 · 식감 시원 · 당도 4/5 · 태국 · 화제 시기 2016년 7월 보도
+
+차가운 철판에 크림을 펴 얼린 뒤 긁어서 만 아이스크림. 차가운 철판 위에서 아이스크림을 만드는 과정이 영상으로 퍼졌어요. 재료를 다지고 얇게 펴서 마는 과정 자체가 볼거리예요.
+참고 자료: Eater 뉴욕 https://ny.eater.com/2016/7/8/12132558/10below-lower-east-side
+
+## 스매시 하트 (Breakable chocolate heart) — 다른 이름: 브레이커블 하트
+주소: https://sweetboost.naadaa87.workers.dev/menu/smash-heart
+분류 초콜릿 · 식감 바삭 · 당도 5/5 · 미국 · 화제 시기 2021년 2월
+
+작은 망치로 깨면 안에서 사탕과 과자가 나오는 초콜릿 하트. 미국 지역방송이 작은 망치로 깨는 대형 초콜릿 하트를 온라인에서 화제가 된 선물로 소개했어요. 밸런타인데이 선물로 인기를 얻었어요.
+참고 자료: ABC Localish 방송 https://6abc.com/videoClip/10218010/
+
+## 핫초코 밤 (Hot cocoa bomb) — 다른 이름: 핫초코 봄
+주소: https://sweetboost.naadaa87.workers.dev/menu/hot-cocoa-bomb
+분류 초콜릿 · 식감 부드러움 · 당도 5/5 · 미국 · 화제 시기 2020년 12월
+
+코코아 가루와 마시멜로를 넣은 초콜릿 구슬. 뜨거운 우유를 부어 녹여요. 뜨거운 우유를 부으면 초콜릿 구슬이 열리며 마시멜로가 떠오르는 영상이 틱톡에서 퍼져, 미국 연말 선물로 주목받았어요.
+참고 자료: 워싱턴포스트 https://www.washingtonpost.com/food/2020/12/21/cocoa-bombs/
+
+## 코하쿠토 (Kohakutou) — 다른 이름: 보석 젤리, 호박당
+주소: https://sweetboost.naadaa87.workers.dev/menu/kohakutou
+분류 젤리·사탕·한입 간식 · 식감 바삭·탱글 · 당도 5/5 · 일본 · 화제 시기 2021년 3월
+
+한천과 설탕으로 만든 젤리를 말려 겉만 굳힌 일본 과자. 보석 모양 코하쿠토의 설탕 껍질을 씹는 소리를 담은 ASMR 영상이 유튜브에 올라오며 알려졌어요. 며칠 말리면 겉에 설탕 결정이 생겨 바삭해져요.
+참고 자료: 유튜브 ASMR 원본 영상 https://www.youtube.com/watch?v=Euj41j13kyE
+
+## 껍질 까는 망고 젤리 (Peelable mango gummy) — 다른 이름: 필러블 젤리
+주소: https://sweetboost.naadaa87.workers.dev/menu/peelable-mango-gummy
+분류 젤리·사탕·한입 간식 · 식감 쫀득·탱글 · 당도 4/5 · 미국 · 화제 시기 2024년 4월
+
+겉 젤리를 과일 껍질처럼 벗겨 먹는 망고 모양 젤리. 미국 드러그스토어의 젤리를 진짜 망고처럼 벗겨 먹는 틱톡 리뷰가 화제를 모았어요. 벗긴 껍질도 먹을 수 있어요.
+참고 자료: Fast Company https://www.fastcompany.com/91115196/walgreens-nice-brand-peelable-mango-gummies-tiktok-trend
+
+## 미니 팬케이크 시리얼 (Pancake cereal)
+주소: https://sweetboost.naadaa87.workers.dev/menu/pancake-cereal
+분류 빵·페이스트리 · 식감 폭신 · 당도 3/5 · 미국 · 화제 시기 2020년 5월
+
+동전보다 작은 팬케이크를 그릇에 담아 시리얼처럼 먹는 메뉴. 작은 팬케이크를 한 그릇에 담아 먹는 방법이 2020년 틱톡 해시태그로 퍼졌어요. 시럽과 버터를 올려 숟가락으로 떠먹어요.
+참고 자료: VICE https://www.vice.com/en/article/pancake-cereal-tiktok-trend-viral/
+
+## 런던 초콜릿 딸기컵 (Chocolate-covered strawberry cup) — 다른 이름: 버러 마켓 딸기
+주소: https://sweetboost.naadaa87.workers.dev/menu/chocolate-strawberry-cup
+분류 젤리·사탕·한입 간식 · 식감 부드러움 · 당도 4/5 · 영국 런던 · 화제 시기 2023년 9월
+
+컵에 담은 생딸기 위에 녹인 초콜릿을 가득 부은 간식. 런던 버러 마켓의 과일 상점에서 파는 딸기컵이 틱톡 현장 영상으로 퍼졌어요. 이후 여러 나라 시장과 팝업에서 비슷한 메뉴가 나왔어요.
+참고 자료: Medill Reports 현장 취재 https://news.medill.northwestern.edu/chicago/a-chocolate-covered-controversy-london-borough-market-dealer-turnips-gets-sales-boost-from-unlikely-source/
+
+## 파스텔 구름빵 (Cloud bread)
+주소: https://sweetboost.naadaa87.workers.dev/menu/cloud-bread
+분류 빵·페이스트리 · 식감 폭신 · 당도 3/5 · 미국 · 화제 시기 2020년 7~8월
+
+달걀흰자 거품에 설탕과 전분을 넣어 구운 가벼운 빵. 달걀흰자를 거품 내 구운 빵을 손으로 벌려 속을 보여 주는 영상이 틱톡에서 유행했어요. 색소를 넣어 파스텔빛으로 만드는 게 인기였어요.
+참고 자료: Eater https://www.eater.com/2020/8/11/21362486/what-is-cloud-bread-new-dalgona-coffee-tiktok-viral-food-trend
+
+## 파리 선수촌 초콜릿 머핀 (Olympic Village chocolate muffin) — 다른 이름: 올림픽 머핀
+주소: https://sweetboost.naadaa87.workers.dev/menu/olympic-chocolate-muffin
+분류 구움과자·쿠키 · 식감 꾸덕 · 당도 5/5 · 프랑스 파리 · 화제 시기 2024년 7~8월
+
+속에 가나슈가 들어 있는 진한 초콜릿 머핀. 파리 올림픽에 출전한 수영 선수 헨리크 크리스티안센이 선수촌 초콜릿 머핀을 소개한 틱톡 연작이 화제가 됐어요. 그는 ‘머핀 맨’이라는 별명을 얻었어요.
+참고 자료: People https://people.com/olympics-muffin-man-henrik-christiansen-cannot-stop-eating-viral-chocolate-muffins-8686236
+
+## 일본 딸기 쇼트케이크 캔 (Shortcake in a can) — 다른 이름: 케이크 캔, 캔 케이크
+주소: https://sweetboost.naadaa87.workers.dev/menu/shortcake-can
+분류 케이크 · 식감 폭신·부드러움 · 당도 3/5 · 일본 · 화제 시기 2021년 12월
+
+투명한 캔에 시트와 크림, 딸기를 담아 자판기에서도 파는 케이크. 투명한 캔에 딸기 단면이 보이는 쇼트케이크가 일본 SNS에서 화제를 모았어요. 숟가락으로 떠먹고, 들고 다니기 쉬워요.
+참고 자료: 마이도나뉴스 https://maidonanews.jp/article/14498153
+
+## 시드니 딸기 수박 케이크 (Strawberry watermelon cake)
+주소: https://sweetboost.naadaa87.workers.dev/menu/strawberry-watermelon-cake
+분류 케이크 · 식감 부드러움 · 당도 3/5 · 호주 시드니 · 화제 시기 2016년
+
+아몬드 다쿠아즈와 장미 크림 사이에 생수박을 끼운 케이크. 시드니 블랙스타 페이스트리의 수박 케이크가 인스타그램에서 인기를 얻었어요. 위에는 딸기와 피스타치오, 말린 장미 꽃잎을 올려요.
+참고 자료: 미쉐린 가이드 셰프 인터뷰 https://guide.michelin.com/en/article/people/5-questions-with-pastry-chef-eddie-stewart-on-instagram-worthy-desserts
+
+## 고양이 우유푸딩 (Cat-shaped milk pudding) — 다른 이름: 고양이 푸딩
+주소: https://sweetboost.naadaa87.workers.dev/menu/cat-pudding
+분류 젤리·사탕·한입 간식 · 식감 탱글 · 당도 3/5 · 한국 청주 · 화제 시기 2024년 2월
+
+고양이 모양 틀로 굳힌 우유 푸딩. 청주의 한 카페에서 만든 고양이 모양 푸딩이 접시에서 흔들리는 영상이 SNS에 퍼졌어요. 숟가락을 대기 미안하다는 반응이 많았어요.
+참고 자료: 머니투데이 https://www.mt.co.kr/living/2024/02/21/2024022109380278796
+
+## 유니콘 프라페 (Unicorn frappé)
+주소: https://sweetboost.naadaa87.workers.dev/menu/unicorn-frappe
+분류 음료 · 식감 시원·부드러움 · 당도 5/5 · 미국 · 화제 시기 2017년 4월
+
+분홍색 음료에 파란 시럽을 두른 한정 프라페. 스타벅스가 한정 출시한 분홍빛 유니콘 프라푸치노 사진이 인스타그램 해시태그에 모였어요. 저으면 색과 맛이 바뀌는 게 특징이었어요.
+참고 자료: 가디언 https://www.theguardian.com/business/2017/apr/21/unicorn-frappuccino-starbucks-instagram-selfie-social-media
+
+## 냉동 복숭아 눈꽃빙수 (Grated frozen peach) — 다른 이름: 과일 빙수 핵
+주소: https://sweetboost.naadaa87.workers.dev/menu/frozen-peach-ice
+분류 아이스크림·빙수 · 식감 시원 · 당도 2/5 · 미국 · 화제 시기 2023년 7월
+
+얼린 복숭아를 강판에 갈아 만드는 과일 빙수. 인스타그램에서 얼린 과일을 강판에 가는 방법이 소개돼 호응을 얻었어요. 설탕 없이 과일만으로 만들 수 있어요.
+참고 자료: ABC News 레시피 취재 https://abcnews.com/GMA/Food/viral-frozen-fruit-shaved-ice-hack-easiest-dessert/story?id=101337902
+
+## 과일 롤업 아이스크림 (Fruit Roll-Up ice cream)
+주소: https://sweetboost.naadaa87.workers.dev/menu/fruit-roll-up-ice-cream
+분류 아이스크림·빙수 · 식감 시원·바삭 · 당도 4/5 · 미국 · 화제 시기 2023년 3월
+
+과일 맛 시트로 아이스크림을 감싸 먹는 방법. 틱톡 이용자가 올린, 과일 시트로 아이스크림을 감싸 먹는 영상이 인기를 끌었어요. 차가워진 시트가 얇은 사탕처럼 굳어 깨져요.
+참고 자료: Hunker https://www.hunker.com/13777107/viral-fruit-roll-up-ice-cream-combination/
+
+## 강릉 흑임자 크림커피 (Black sesame cream coffee) — 다른 이름: 흑임자 라떼, 툇마루 커피
+주소: https://sweetboost.naadaa87.workers.dev/menu/black-sesame-cream-coffee
+분류 음료 · 식감 부드러움 · 당도 3/5 · 한국 강릉
+
+검은깨가 박힌 묵직한 크림과 차가운 커피 사이의 결. 강릉의 카페에서 시작해 지역 명물이 된 메뉴예요. 고소한 흑임자 크림을 먼저 맛보고, 아래의 커피와 함께 마시면 맛이 바뀌어요. 젓지 않고 마시는 걸 권해요.
+참고 자료: 한국경제 https://www.hankyung.com/article/202502079627i
+
+## 쑥라떼 (Mugwort latte)
+주소: https://sweetboost.naadaa87.workers.dev/menu/ssuk-latte
+분류 음료 · 식감 부드러움 · 당도 3/5 · 한국
+
+봄 쑥의 탁한 올리브색과 우유가 섞이는 자리. 쑥 가루나 쑥 페이스트를 우유에 풀어 만들어요. 말차보다 풀 향이 순하고 고소해서 떡, 팥과 잘 어울려요. 봄철 한정 메뉴로 자주 나와요.
+참고 자료: 한국관광공사 https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=32a540b8-7ca7-46a9-955b-84b3c4223d5b
+
+## 수박화채 스무디 (Watermelon hwachae smoothie) — 다른 이름: 수박 주스, 화채
+주소: https://sweetboost.naadaa87.workers.dev/menu/watermelon-hwachae-smoothie
+분류 음료 · 식감 시원 · 당도 3/5 · 한국
+
+수박을 간 얼음 위에 한입 크기 과일이 소복하다. 여름 화채를 음료로 옮긴 메뉴예요. 수박 스무디 위에 과일 조각과 젤리를 올려서 마시다가 떠먹어요. 카페의 여름 시즌 메뉴로 해마다 돌아와요.
+참고 자료: 이투데이 https://www.etoday.co.kr/news/view/2264865
+
+## 복숭아 아샷추 (Peach iced tea with espresso) — 다른 이름: 아샷추
+주소: https://sweetboost.naadaa87.workers.dev/menu/peach-asachu
+분류 음료 · 식감 시원 · 당도 3/5 · 한국
+
+복숭아 아이스티로 에스프레소 한 샷이 내려온다. ‘아이스티에 샷 추가’를 줄인 말이에요. 달콤한 복숭아 아이스티에 에스프레소의 쓴맛이 겹쳐 묘하게 잘 맞는다는 후기가 퍼졌고, 커피 체인들이 정식 메뉴로 내놨어요.
+참고 자료: 파이낸셜뉴스 https://www.fnnews.com/news/202407120949194014
+
+## 우도땅콩 라떼 (Udo peanut latte) — 다른 이름: 땅콩 라떼
+주소: https://sweetboost.naadaa87.workers.dev/menu/udo-peanut-latte
+분류 음료 · 식감 부드러움 · 당도 3/5 · 한국 제주
+
+부순 땅콩 한 꼬집이 부드러운 라떼 위에 얹힌다. 제주 우도의 특산물인 작은 땅콩으로 만든 크림을 올린 라떼예요. 우도 땅콩 아이스크림과 함께 섬에 들어가면 꼭 먹는 메뉴로 꼽혀요.
+참고 자료: 제주관광공사 https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000020064
+
+## 딸기 말차 라떼 (Strawberry matcha latte)
+주소: https://sweetboost.naadaa87.workers.dev/menu/strawberry-matcha-latte
+분류 음료 · 식감 부드러움 · 당도 3/5 · 미국 샌프란시스코
+
+딸기 과육과 우유, 말차가 차례로 쌓인 세 가지 색. 딸기 퓌레, 우유, 말차를 순서대로 부어 층을 만드는 음료예요. 샌프란시스코의 보바 가게 메뉴로 유명해졌고, 지금은 세계 어디서나 보여요.
+참고 자료: Boba Guys https://www.bobaguys.com/menu/
+
+## 치즈폼 우롱티 (Cheese foam oolong tea) — 다른 이름: 치즈티, 나이가이차
+주소: https://sweetboost.naadaa87.workers.dev/menu/cheese-foam-oolong
+분류 음료 · 식감 부드러움 · 당도 2/5 · 중국
+
+투명한 우롱차 위에 짭조름한 크림치즈 거품이 뜬다. 차 위에 크림치즈 거품을 올리는 방식은 중국의 차 브랜드가 널리 알렸어요. 빨대 없이 컵을 기울여 거품과 차를 함께 마셔요.
+참고 자료: Invest Hong Kong https://www.investhk.gov.hk/media/fn5nu5fy/202001-heytea-en.pdf
+
+## 버터플라이피 라임티 (Butterfly pea lime tea) — 다른 이름: 안찬, 나비완두콩 차
+주소: https://sweetboost.naadaa87.workers.dev/menu/butterfly-pea-lime-tea
+분류 음료 · 식감 시원 · 당도 2/5 · 태국
+
+라임이 떨어진 자리부터 파란 차가 보랏빛으로 물든다. 나비완두꽃을 우린 파란 차는 산을 만나면 보라색으로 변해요. 태국에서 안찬이라고 부르고, 라임과 꿀을 넣어 차갑게 마셔요.
+참고 자료: Mothership https://mothership.sg/2017/05/tuk-tuk-cha-now-selling-colour-changing-butterfly-pea-gradient-drink-too/
+
+## 유타 더티 소다 (Dirty soda)
+주소: https://sweetboost.naadaa87.workers.dev/menu/dirty-soda
+분류 음료 · 식감 시원·부드러움 · 당도 5/5 · 미국 유타 · 화제 시기 2022년
+
+콜라의 기포 사이로 코코넛 크림이 번진다. 탄산음료에 크림과 시럽, 라임을 섞는 미국 유타의 음료 문화예요. 드라이브스루 전문점이 늘면서 틱톡으로 퍼졌어요.
+참고 자료: ABC News https://abcnews.com/GMA/Food/dirty-soda-beverage-popular-tiktok/story?id=84491697
+
+## 하노이 에그커피 (Hanoi egg coffee) — 다른 이름: 까페 쯩, 에그 커피
+주소: https://sweetboost.naadaa87.workers.dev/menu/egg-coffee
+분류 음료 · 식감 부드러움 · 당도 4/5 · 베트남 하노이
+
+숟가락으로 뜬 달걀 크림 아래에 진한 커피가 숨어 있다. 달걀노른자와 연유를 거품 내 진한 로부스타 커피 위에 올려요. 우유가 귀하던 시절 하노이에서 만들어졌다고 전해지고, 티라미수 같은 맛이 나요.
+참고 자료: 베트남 관광청 https://vietnam.travel/things-to-do/5-fantastic-vietnamese-coffees
+
+## 베트남 코코넛 커피 (Vietnamese coconut coffee) — 다른 이름: 코코넛 스무디 커피, 콩카페
+주소: https://sweetboost.naadaa87.workers.dev/menu/coconut-coffee
+분류 음료 · 식감 시원·부드러움 · 당도 4/5 · 베트남
+
+눈꽃처럼 갈린 코코넛 슬러시의 가장자리를 커피가 적신다. 코코넛 밀크와 연유를 얼음과 갈아 진한 커피에 올려요. 한국에서는 다낭·하노이 여행 후기로 유명해져 카페 메뉴가 됐어요.
+참고 자료: 베트남 관광청 https://vietnam.travel/things-to-do/5-fantastic-vietnamese-coffees
+
+## 킷사텐 멜론 크림소다 (Melon cream soda) — 다른 이름: 크림소다, 메론소다
+주소: https://sweetboost.naadaa87.workers.dev/menu/melon-cream-soda
+분류 음료 · 식감 시원·부드러움 · 당도 4/5 · 일본
+
+초록 탄산 위에 바닐라 아이스크림 한 스쿱, 빨간 체리 한 알. 일본의 옛날식 찻집 킷사텐을 대표하는 음료예요. 쇼와 시대 분위기를 찾는 레트로 유행과 함께 다시 주목받았어요.
+참고 자료: Web Japan https://web-japan.org/trends/11_culture/pop202302_retro-culture.html
+
+## 로즈 팔루다 (Rose falooda) — 다른 이름: 팔루다
+주소: https://sweetboost.naadaa87.workers.dev/menu/rose-falooda
+분류 음료 · 식감 부드러움·탱글 · 당도 5/5 · 인도 뭄바이
+
+가느다란 면과 바질씨를 품은 장밋빛 우유. 장미 시럽을 탄 우유에 가는 국수, 바질씨, 젤리를 넣고 아이스크림을 올려요. 음료와 디저트의 경계에 있는 메뉴예요.
+참고 자료: The Guardian https://www.theguardian.com/food/2022/jul/29/falooda-indian-dessert-drink-recipe-ravneet-gill
+
+## 망고 포멜로 사고 (Mango pomelo sago) — 다른 이름: 양지감로, 망고 사고
+주소: https://sweetboost.naadaa87.workers.dev/menu/mango-pomelo-sago
+분류 음료 · 식감 부드러움·탱글 · 당도 3/5 · 홍콩
+
+노란 망고 사이에 포멜로 알갱이와 작은 사고 펄이 보인다. 홍콩식 디저트로, 광둥어 이름은 양지감로예요. 망고 퓌레와 코코넛 밀크에 사고 펄과 포멜로 과육을 넣어 차갑게 먹어요.
+참고 자료: Financial Times https://www.ft.com/content/3b8a3169-f6d6-475e-8b9d-9569b62d568d
+
+## 치차 모라다 (Chicha morada)
+주소: https://sweetboost.naadaa87.workers.dev/menu/chicha-morada
+분류 음료 · 식감 시원 · 당도 3/5 · 페루
+
+보랏빛 옥수수로 낸 짙은 자주색 음료. 보라색 옥수수를 파인애플 껍질, 시나몬, 정향과 함께 끓여 식힌 뒤 라임과 설탕으로 맛을 내요. 페루의 식당에서 물처럼 흔히 나와요.
+참고 자료: 페루 관광청 https://www.peru.travel/es/inspirate/cuales-son-las-bebidas-naturales-peruanas-mas-tradicionales
+
+## 태국 차옌 (Thai iced tea (cha yen)) — 다른 이름: 타이 밀크티, 차옌
+주소: https://sweetboost.naadaa87.workers.dev/menu/cha-yen
+분류 음료 · 식감 시원·부드러움 · 당도 5/5 · 태국
+
+오렌지색 찻물과 연유가 얼음 틈에서 만난다. 진하게 우린 홍차에 연유와 무가당 연유를 넣은 태국식 밀크티예요. 특유의 주황색과 향신료 향이 있고 아주 달아요.
+참고 자료: 태국 정부홍보처 https://thailand.prd.go.th/en/content/category/detail/id/48/iid/161628
+
+## 대만 파파야 우유 (Papaya milk) — 다른 이름: 무과뉴나이
+주소: https://sweetboost.naadaa87.workers.dev/menu/papaya-milk
+분류 음료 · 식감 부드러움 · 당도 3/5 · 대만 가오슝
+
+잘 익은 파파야가 우유에 풀린 살구색 한 잔. 대만 야시장과 과일 가게의 단골 메뉴예요. 가오슝에 오래된 전문점이 있고, 편의점 음료로도 나와요.
+참고 자료: 대만 관광서 https://eng.taiwan.net.tw/att/0024060/04_0024060.pdf
+
+## 뉴욕 프로즌 핫초콜릿 (Frozen hot chocolate)
+주소: https://sweetboost.naadaa87.workers.dev/menu/frozen-hot-chocolate
+분류 음료 · 식감 시원·부드러움 · 당도 5/5 · 미국 뉴욕
+
+코코아를 얼음과 갈아 차가운 초콜릿으로 마신다. 뉴욕의 한 디저트 카페가 대표 메뉴로 팔아 온 음료예요. 큰 유리잔에 휘핑크림과 초콜릿 조각을 듬뿍 올려 나와요.
+참고 자료: Serendipity 3 https://serendipity3.com/about/
+
+## 경주 치즈 십원빵 (Gyeongju 10-won bread) — 다른 이름: 십원빵, 10원빵, 10엔빵
+주소: https://sweetboost.naadaa87.workers.dev/menu/sipwon-bread
+분류 빵·페이스트리 · 식감 쫀득·폭신 · 당도 2/5 · 한국 경주
+
+동전 모양 빵을 반으로 벌리자 모차렐라가 길게 늘어난다. 경주 황리단길에서 시작한 십 원 동전 모양 빵이에요. 화폐 도안을 쓴 것을 두고 한국은행과 논의가 있었을 만큼 화제가 됐고, 일본에서는 10엔빵으로 퍼졌어요.
+참고 자료: The Korea Times https://www.koreatimes.co.kr/economy/20230622/bok-wants-10-won-bread-to-stop-looking-like-money
+
+## 크룽지 (Croongji (flat croissant)) — 다른 이름: 납작 크루아상
+주소: https://sweetboost.naadaa87.workers.dev/menu/croongji
+분류 빵·페이스트리 · 식감 바삭 · 당도 4/5 · 한국 · 화제 시기 2023년
+
+납작하게 눌린 크루아상의 결에 캐러멜 막이 얇게 붙는다. 크루아상과 누룽지를 합친 말이에요. 크루아상을 눌러 가며 구워 과자처럼 바삭하게 만들고, 겉에 설탕을 입혀요. 2023년 카페와 편의점 상품으로 퍼졌어요.
+참고 자료: 매일경제 https://www.mk.co.kr/news/business/10713667
+
+## 춘천 감자빵 (Chuncheon potato bread) — 다른 이름: 감자빵
+주소: https://sweetboost.naadaa87.workers.dev/menu/chuncheon-potato-bread
+분류 빵·페이스트리 · 식감 쫀득 · 당도 2/5 · 한국 춘천
+
+감자 껍질을 닮은 쫄깃한 겉과 노란 으깬 감자의 단면. 쌀가루 반죽 안에 으깬 감자를 채우고 겉에 흑임자와 콩가루를 묻혀 흙 묻은 감자처럼 만들어요. 춘천의 카페에서 시작해 지역 대표 기념품이 됐어요.
+참고 자료: 춘천시 https://www.chuncheon.go.kr/tour/destination/all-tour/detail/?tourId=316
+
+## 대전 망고시루 (Mango siru cake) — 다른 이름: 망고시루, 딸기시루, 성심당 케이크
+주소: https://sweetboost.naadaa87.workers.dev/menu/mango-siru
+분류 케이크 · 식감 부드러움·폭신 · 당도 3/5 · 한국 대전 · 화제 시기 2024년
+
+크림과 얇은 시트 사이에 큼직한 망고가 촘촘히 들어간다. 대전 성심당의 시루 케이크 시리즈 가운데 망고 버전이에요. 겨울의 딸기시루에 이어 2024년 여름에 나와 새벽 줄과 구매 수량 제한으로 화제가 됐어요.
+참고 자료: YTN https://www.ytn.co.kr/_ln/0102_202406071419055100
+
+## 로마 마리토초 (Maritozzo) — 다른 이름: 마리토쪼
+주소: https://sweetboost.naadaa87.workers.dev/menu/maritozzo
+분류 빵·페이스트리 · 식감 폭신·부드러움 · 당도 3/5 · 이탈리아 로마 · 화제 시기 2021년
+
+윤기 나는 브리오슈 사이에 생크림이 반달처럼 찬다. 로마의 아침 빵이에요. 2021년 일본에서 크게 유행했고 한국 카페와 편의점으로도 이어졌어요. 크림 면을 평평하게 깎고 과일을 붙이는 방식이 인기였어요.
+참고 자료: CCC Marketing https://www.ccc.co.jp/en/news/press/20211224_002764.html
+
+## 뉴욕 밀크 쿠키샷 (Cookie shot) — 다른 이름: 쿠키 샷
+주소: https://sweetboost.naadaa87.workers.dev/menu/milk-cookie-shot
+분류 구움과자·쿠키 · 식감 바삭 · 당도 4/5 · 미국 뉴욕 · 화제 시기 2014년
+
+초콜릿으로 안쪽을 코팅한 쿠키 잔으로 우유가 들어간다. 크로넛을 만든 파티시에가 2014년에 선보였어요. 초코칩 쿠키를 잔 모양으로 굽고 안쪽에 초콜릿을 발라 우유가 새지 않게 해요. 우유를 마신 뒤 잔을 먹어요.
+참고 자료: ABC News https://abcnews.com/Lifestyle/cookie-milk-shot-sale-friday/story?id=22882075
+
+## 암스테르담 스트룹와플 (Stroopwafel) — 다른 이름: 스트룹와펠
+주소: https://sweetboost.naadaa87.workers.dev/menu/stroopwafel
+분류 구움과자·쿠키 · 식감 바삭·쫀득 · 당도 4/5 · 네덜란드
+
+얇은 두 장의 와플 사이로 아직 따뜻한 시럽이 비친다. 얇은 와플 두 장 사이에 캐러멜 시럽을 바른 네덜란드 과자예요. 커피 잔 위에 뚜껑처럼 올려 두면 김에 시럽이 녹아요. 시장에서는 갓 구운 큰 와플을 팔아요.
+참고 자료: NL Times https://nltimes.nl/2024/02/02/shop-heart-amsterdam-selling-stroopwafels-tourists-eu13-piece
+
+## 헝가리 굴뚝빵 (Chimney cake (kürtőskalács)) — 다른 이름: 퀴르퇴슈칼라치, 트르델니크
+주소: https://sweetboost.naadaa87.workers.dev/menu/chimney-cake
+분류 빵·페이스트리 · 식감 바삭·폭신 · 당도 3/5 · 헝가리
+
+속이 빈 빵에서 시나몬 설탕 묻은 띠가 한 겹 풀린다. 반죽 띠를 봉에 감아 설탕을 묻히고 숯불에 돌려 가며 구워요. 겉은 캐러멜처럼 바삭하고 속은 폭신해요. 헝가리어 이름은 퀴르퇴슈칼라치예요.
+참고 자료: Visit Hungary https://visithungary.com/documents/b/bf/bfc/bfc5f9b9601c3024150bc8e099fd5ef6857f994.pdf
+
+## 이란 바스타니 아이스샌드 (Bastani ice cream sandwich) — 다른 이름: 바스타니 손나티
+주소: https://sweetboost.naadaa87.workers.dev/menu/bastani-sandwich
+분류 아이스크림·빙수 · 식감 시원·쫀득 · 당도 4/5 · 이란
+
+사프란 아이스크림의 노란 단면에서 피스타치오가 드러난다. 사프란과 장미수를 넣은 이란식 아이스크림을 얇은 웨이퍼 두 장 사이에 끼워 먹어요. 살렙이 들어가 쫀득하게 늘어나는 질감이 있어요.
+참고 자료: Saveur https://www.saveur.com/recipes/bastani-sonnati-ice-cream-sandwiches/
+
+## 태국 망고 찹쌀밥 (Mango sticky rice) — 다른 이름: 카오니아오 마무앙, 망고 스티키 라이스
+주소: https://sweetboost.naadaa87.workers.dev/menu/mango-sticky-rice
+분류 떡·한과·화과자 · 식감 쫀득·부드러움 · 당도 4/5 · 태국
+
+윤기 나는 찹쌀알 위로 코코넛 크림이 한 줄 흐른다. 코코넛 밀크에 절인 찹쌀밥을 잘 익은 망고와 함께 먹어요. 2022년 태국 래퍼가 해외 무대에서 먹는 장면이 화제가 되며 다시 주목받았어요.
+참고 자료: Reuters https://kfgo.com/2022/04/21/thai-rapper-millis-mango-sticky-rice-munching-boosts-beloved-dessert/
+
+## 캐나다 나나이모 바 (Nanaimo bar)
+주소: https://sweetboost.naadaa87.workers.dev/menu/nanaimo-bar
+분류 구움과자·쿠키 · 식감 꾸덕·부드러움 · 당도 5/5 · 캐나다
+
+초콜릿과 커스터드, 코코넛 크럼의 세 층을 반듯하게 자른다. 브리티시컬럼비아주 나나이모의 이름을 딴 과자예요. 굽지 않고 층을 쌓아 차갑게 굳혀요. 아주 달고 진해서 작게 잘라 먹어요.
+참고 자료: Tourism Nanaimo https://tourismnanaimo.com/plan/itineraries/the-myth-the-legend-the-nanaimo-bar/
+
+## 아르헨티나 알파호르 (Alfajor)
+주소: https://sweetboost.naadaa87.workers.dev/menu/alfajor
+분류 구움과자·쿠키 · 식감 꾸덕·부드러움 · 당도 5/5 · 아르헨티나
+
+초콜릿 껍질과 비스킷을 자르면 둘세 데 레체가 두껍게 보인다. 부드러운 비스킷 두 장 사이에 우유를 졸인 캐러멜인 둘세 데 레체를 넣어요. 초콜릿을 입히거나 코코넛을 굴린 것 등 종류가 많고, 아르헨티나의 국민 간식이에요.
+참고 자료: 부에노스아이레스 관광청 https://turismo.buenosaires.gob.ar/en/article/alfajor-nation%E2%80%99s-passion
+
+## 스모어 핫초콜릿 (S’mores hot chocolate)
+주소: https://sweetboost.naadaa87.workers.dev/menu/smores-hot-chocolate
+분류 음료 · 식감 부드러움 · 당도 5/5 · 미국 뉴욕 · 화제 시기 2026년 11월
+
+컵 가장자리에 마시멜로를 두르고 불로 그을린 핫초콜릿. 틱톡에서 알려진 뉴욕의 핫초콜릿이 2026년 11월 홈 키트 출시로 다시 소개됐어요. 컵을 돌려 가며 마시멜로를 뜯어 먹어요.
+참고 자료: Delish https://www.delish.com/food-news/a74456240/glace-hot-chocolate-nationwide-availability/
+
+## 꼬숩라떼 (Kkosup latte)
+주소: https://sweetboost.naadaa87.workers.dev/menu/kkosup-latte
+분류 음료 · 식감 부드러움 · 당도 2/5 · 한국 · 화제 시기 2026년 9월
+
+진하게 농축한 우유로 고소한 맛을 살린 라떼. 2026년 가을 SNS에서 진한 우유 맛을 내는 레시피와 카페별 꼬숩라떼 비교가 퍼졌어요. ‘꼬숩다’는 ‘고소하다’의 사투리예요.
+참고 자료: 뉴시스 https://www.newsis.com/view/NISX20260919_0003796517
+
+## 통호박 쿠키버터 라떼 (Pumpkin cookie butter latte)
+주소: https://sweetboost.naadaa87.workers.dev/menu/pumpkin-cookie-butter-latte
+분류 음료 · 식감 부드러움 · 당도 4/5 · 미국 뉴욕 · 화제 시기 2026년 10월
+
+속을 파낸 작은 호박에 담아 주는 쿠키버터 라떼. 뉴욕 퀸스의 카페가 작은 통호박에 라떼를 담는 모습이 영상으로 공유되고 현장 대기로 이어졌어요.
+참고 자료: New York Post https://nypost.com/2026/10/24/us-news/queens-coffee-shop-goes-viral-for-serving-pumpkin-spice-lattes-in-real-pumpkins/
+
+## 우베 라떼 (Ube latte)
+주소: https://sweetboost.naadaa87.workers.dev/menu/ube-latte
+분류 음료 · 식감 부드러움 · 당도 3/5 · 싱가포르 · 화제 시기 2026년 10월
+
+보라색 참마 우베로 만든 페이스트를 우유에 푼 라떼. 우베는 필리핀의 보라색 참마예요. 2026년 가을 싱가포르 현지 보도가 인스타그램의 우베 열풍과 보라색 우베 라떼를 파는 카페들을 취재했어요. ‘새로운 말차’라고도 불려요.
+참고 자료: The Straits Times https://www.straitstimes.com/life/food/the-new-matcha-ube-takes-root-in-singapore
+
+## 티라미수 벨벳 라떼 (Tiramisu velvet latte)
+주소: https://sweetboost.naadaa87.workers.dev/menu/tiramisu-velvet-latte
+분류 음료 · 식감 부드러움 · 당도 4/5 · 미국 · 화제 시기 2026년 11월
+
+라떼 위에 마스카르포네 크림과 코코아를 올린 음료. 2026년 11월 여러 틱톡 계정이 크림과 코코아를 올린 티라미수 라떼를 집에서 재현했어요.
+참고 자료: MakeTrends https://maketrends.ai/trends/tiramisu-latte?lang=en
+
+## 베리 머랭롤 (Berry meringue roll) — 다른 이름: 머랭롤, 머랭 롤케이크
+주소: https://sweetboost.naadaa87.workers.dev/menu/berry-meringue-roll
+분류 케이크 · 식감 바삭·폭신·부드러움 · 당도 4/5 · 한국 · 화제 시기 2026년 11월
+
+구운 머랭 시트에 크림과 베리를 넣어 만 롤케이크. 머랭 시트를 자를 때 나는 소리를 담은 ASMR 영상이 퍼졌고, 2026년 11월 서울 매장의 대기도 보도됐어요.
+참고 자료: 한국경제 https://www.hankyung.com/article/2026112476411
+
+## 피자설기 (Pizza seolgi)
+주소: https://sweetboost.naadaa87.workers.dev/menu/pizza-seolgi
+분류 떡·한과·화과자 · 식감 쫀득·폭신 · 당도 1/5 · 한국 · 화제 시기 2026년 8~9월
+
+백설기 사이에 치즈와 토핑을 넣어 찐 떡. 2026년 8~9월 화제가 된 메뉴로, 백설기 사이에서 치즈가 늘어나는 장면이 SNS에서 공유됐어요.
+참고 자료: 한국경제 https://www.hankyung.com/article/2026112476411
+
+## 프랄린 초콜릿 모찌 (Praline chocolate mochi) — 다른 이름: 초콜릿 모찌
+주소: https://sweetboost.naadaa87.workers.dev/menu/praline-chocolate-mochi
+분류 떡·한과·화과자 · 식감 쫀득 · 당도 4/5 · 한국 · 화제 시기 2026년 10월
+
+찹쌀떡 안에 초콜릿 가나슈와 프랄린을 넣은 모찌. 2026년 가을 서울 잠실의 초콜릿 브랜드 매장에서 파는 모찌의 새벽 대기 현황과 구매 후기가 인스타그램에 공유됐어요. 사진은 프랄린 버전을 재구성했어요.
+참고 자료: 데일리팝 https://www.dailypop.kr/news/articleView.html?idxno=103450
+
+## 청포도 요거트 아이스모찌 (Green grape yogurt ice mochi)
+주소: https://sweetboost.naadaa87.workers.dev/menu/green-grape-yogurt-ice-mochi
+분류 아이스크림·빙수 · 식감 쫀득·시원 · 당도 3/5 · 일본 · 화제 시기 2026년 하반기
+
+과일과 요거트 아이스를 찹쌀 피로 감싼 아이스 모찌. 일본의 2026년 하반기 10~20대 유행 조사에서 과일과 요거트 아이스를 감싼 모찌가 미식 부문 1위에 올랐어요. 사진은 청포도 버전이에요.
+참고 자료: Trepo 하반기 조사 https://prtimes.jp/main/html/rd/p/000000062.000082823.html
+
+## 자색 고구마 모찌볼 (Purple sweet potato mochi ball)
+주소: https://sweetboost.naadaa87.workers.dev/menu/purple-sweet-potato-mochi-ball
+분류 떡·한과·화과자 · 식감 쫀득·바삭 · 당도 3/5 · 일본 · 화제 시기 2026년 하반기
+
+자색 고구마 반죽에 고구마소를 넣어 튀긴 모찌볼. 일본의 2026년 하반기 유행 조사에서 미식 부문 2위에 올랐어요. 인스타그램 먹방으로 퍼졌고 가을에 일시 품절도 있었어요.
+참고 자료: Trepo 하반기 조사 https://prtimes.jp/main/html/rd/p/000000062.000082823.html
+
+## 뉴욕 닷케이크 (Dot cake)
+주소: https://sweetboost.naadaa87.workers.dev/menu/dot-cake
+분류 케이크 · 식감 바삭·폭신 · 당도 5/5 · 미국 뉴욕 · 화제 시기 2026년 10월
+
+작은 설탕 구슬을 빈틈없이 덮은 컵케이크. 2026년 봄 틱톡 시식 영상으로 퍼졌던 컵케이크가 10월 미국 창고형 마트에 등장해 다시 화제에 올랐어요.
+참고 자료: Delish https://www.delish.com/food-news/a74149376/dot-cakes-costco-dessert/
+
+## 크랜베리 스노볼 (Candied cranberries) — 다른 이름: 설탕 크랜베리
+주소: https://sweetboost.naadaa87.workers.dev/menu/cranberry-snowball
+분류 젤리·사탕·한입 간식 · 식감 바삭 · 당도 4/5 · 미국 · 화제 시기 2026년 12월
+
+생크랜베리에 설탕옷을 입혀 말린 간식. 인스타그램에서 공유된 설탕옷 크랜베리 레시피를 2026년 12월 미국 요리 매체가 직접 만들어 바삭한 식감을 소개했어요.
+참고 자료: Allrecipes https://www.allrecipes.com/viral-candied-cranberries-12274459
+
+## 얼그레이 그릭요거트 (Earl Grey Greek yogurt)
+주소: https://sweetboost.naadaa87.workers.dev/menu/earl-grey-greek-yogurt
+분류 젤리·사탕·한입 간식 · 식감 꾸덕·부드러움 · 당도 2/5 · 미국 · 화제 시기 2026년 9~10월
+
+얼그레이를 우려 넣어 꾸덕하게 만든 그릭요거트. 2026년 9~10월 틱톡에서 얼그레이와 요거트만으로 만드는 레시피가 퍼졌어요. 차를 우린 꾸덕한 요거트를 차갑게 담아 먹어요.
+참고 자료: Food & Wine https://www.foodandwine.com/earl-grey-yogurt-trend-12201352
+
+## 읽을거리
+### 케이크 호수별 크기와 인원 — 1호·2호·3호는 몇 명이 먹을까
+주소: https://sweetboost.naadaa87.workers.dev/guide/cake-size
+국내 제과점에서 1호는 지름 약 15cm로 3~4명, 2호는 약 18cm로 5~6명, 3호는 약 21cm로 7~9명이 먹기 좋아요. 호수가 하나 오를 때마다 지름이 3cm쯤 커져요. 가게마다 기준이 조금씩 다르니 주문할 때 지름을 확인하세요.
+- 호수는 지름 3cm 단위: 케이크 호수는 원래 길이 단위에서 온 말이에요. 한 호수가 오를 때마다 지름이 약 3cm 커져요. 한국 제과점은 보통 지름 15cm를 1호로 부르고, 일본은 같은 크기를 5호라고 불러요. 일본 가게나 직구 상품을 볼 때는 호수 대신 cm를 보세요.
+- 인원은 넉넉하게 잡지 않아도 돼요: 식사 뒤에 먹는 케이크는 한 사람이 한 조각이면 충분해요. 어른 네 명이 식사 뒤에 먹는다면 1호, 아이가 있거나 케이크가 주인공인 자리라면 2호를 고르면 돼요. 무스나 치즈케이크처럼 진한 케이크는 같은 호수라도 더 많은 인원이 나눠 먹을 수 있어요. 반대로 과일이 많이 들어간 생크림 케이크는 가볍게 들어가서 금방 없어져요.
+- 높이도 함께 물어보세요: 요즘은 지름은 작고 키가 큰 케이크가 많아요. 같은 미니 사이즈라도 높이가 5cm인 것과 10cm인 것은 양이 두 배 차이 나요. 주문 제작이라면 지름과 높이를 함께 물어보는 게 정확해요.
+- Q. 2호 케이크는 몇 cm인가요? A. 보통 지름 18cm 안팎이에요. 5~6명이 한 조각씩 먹기 좋아요.
+- Q. 도시락 케이크는 몇 명이 먹나요? A. 지름 10cm쯤이라 한두 명이 먹기 좋아요. 모양보다 메시지를 전하려고 주문하는 경우가 많아요.
+- Q. 10명이 먹으려면 몇 호가 필요한가요? A. 식사 뒤 한 조각씩이라면 3호(약 21cm)나 4호(약 24cm)를 고르세요. 4호 이상은 예약 주문인 가게가 많아요.
+
+### 유행 디저트는 왜 이렇게 빨리 바뀔까 — 탕후루에서 두쫀쿠까지
+주소: https://sweetboost.naadaa87.workers.dev/guide/dessert-trend-speed
+디저트 유행은 SNS 영상으로 퍼지고, 가게가 빠르게 따라 만들면서 희소성이 사라지면 식어요. 검색량이 정점에서 절반으로 줄기까지 크로플은 163일이 걸렸지만 탕후루는 54일, 두바이 초콜릿은 13일, 두쫀쿠는 17일이었다는 분석(연합뉴스)이 있어요.
+- 퍼지는 속도가 곧 식는 속도: 영상 하나로 전국에 알려지면 며칠 안에 수많은 가게가 같은 메뉴를 내놓아요. 어디서나 살 수 있게 되면 ‘지금 아니면 못 먹는 것’이라는 이유가 사라지고 관심이 다음 메뉴로 넘어가요.
+- 요즘 유행의 공통점은 식감: 최근 유행한 디저트는 한입에 두 가지 식감이 나요. 두쫀쿠는 쫀득한 피와 바삭한 카다이프, 크룽지는 납작하게 눌러 과자처럼 만든 크루아상, 탕후루는 얇은 설탕막과 과즙이에요. 깨물 때 나는 소리가 영상에 잘 담기는 것도 이유예요.
+- 남는 메뉴와 사라지는 메뉴: 소금빵과 크로플처럼 만들기 쉽고 매일 먹어도 부담 없는 메뉴는 유행이 지나도 기본 메뉴로 남았어요. 반면 전문점 형태로 급하게 늘어난 메뉴는 유행이 꺾일 때 가게도 함께 줄었어요.
+- Q. 지금 유행하는 디저트는 무엇인가요? A. 당충전의 ‘지금 뜨는 한입’ 코너에서 2026년 가을·겨울에 화제가 된 메뉴 13가지를 볼 수 있어요.
+- Q. 두쫀쿠 유행은 언제였나요? A. 2025년 말에 시작해 2026년 초에 정점을 찍었어요.
+
+### 꾸덕·쫀득·바삭·폭신 — 디저트 식감 말 사전
+주소: https://sweetboost.naadaa87.workers.dev/guide/texture-words
+꾸덕은 수분이 적고 진해서 입에 묵직하게 붙는 식감(퍼지 브라우니, 그릭요거트), 쫀득은 늘어났다 되돌아오는 식감(인절미, 모찌), 바삭은 깨물 때 소리가 나는 식감(튀일, 탕후루), 폭신은 공기를 머금어 가볍게 눌리는 식감(카스텔라, 수플레 팬케이크)이에요.
+- 꾸덕과 쫀득은 다르다: 꾸덕한 디저트는 숟가락이 천천히 들어가고 입천장에 붙어요. 지방과 당이 많고 수분이 적을 때 나는 식감이에요. 쫀득한 디저트는 씹으면 늘어났다가 되돌아와요. 찹쌀이나 타피오카 전분, 마시멜로가 만드는 식감이에요.
+- 겉바속촉은 온도와 시간이 만든다: 겉은 바삭하고 속은 촉촉한 상태는 대부분 갓 구웠을 때만 유지돼요. 소금빵, 크로플, 까눌레가 대표적이에요. 포장해 오면 수분이 겉으로 옮겨 가 눅눅해지니, 오븐이나 에어프라이어에 잠깐 데우면 돌아와요.
+- 식감으로 고르는 법: 단맛에 금방 질리는 사람은 바삭하거나 시원한 디저트를, 든든한 만족을 원하는 사람은 꾸덕한 디저트를 고르면 실패가 적어요. 당충전 도감에서는 식감으로 메뉴를 걸러 볼 수 있어요.
+- Q. 꾸덕하다는 무슨 뜻인가요? A. 물기가 적고 되직해서 입에 묵직하게 붙는 느낌이에요. 퍼지 브라우니나 그릭요거트를 말할 때 써요.
+- Q. 겉바속촉이 뭐예요? A. ‘겉은 바삭, 속은 촉촉’을 줄인 말이에요.
+
+### 두쫀쿠(두바이 쫀득쿠키)란? 맛과 유행 시기, 두바이 초콜릿과의 차이
+주소: https://sweetboost.naadaa87.workers.dev/guide/dujjonku
+두쫀쿠는 ‘두바이 쫀득쿠키’를 줄인 말로, 피스타치오 크림과 바삭한 카다이프 면을 코코아 마시멜로 반죽으로 감싼 한국식 디저트예요. 2025년 말부터 2026년 초까지 크게 유행했어요. 두바이 초콜릿의 속 재료를 쓰지만 두바이에서 온 과자는 아니에요.
+- 이름과 달리 한국에서 만든 디저트: 2024년 유행한 두바이 초콜릿의 속(피스타치오 크림과 카다이프)을 가져와, 초콜릿 대신 마시멜로를 녹여 만든 말랑한 피로 감쌌어요. 겉에는 코코아 가루를 묻혀요.
+- 맛과 식감: 겉은 떡처럼 쫀득하고 속은 과자처럼 바삭해요. 피스타치오의 고소함이 진하고 꽤 달아서, 쓴 커피나 우유와 잘 맞아요. 차갑게 먹으면 피가 단단해지고 실온에 두면 말랑해져요.
+- 카다이프가 뭔가요: 밀가루 반죽을 실처럼 가늘게 뽑은 중동의 면이에요. 튀르키예의 퀴네페 같은 전통 디저트에 쓰이고, 버터에 볶으면 아주 바삭해져요.
+- Q. 두쫀쿠는 쿠키인가요? A. 이름은 쿠키지만 굽지 않아요. 마시멜로 반죽으로 속을 감싼 과자에 가까워요.
+- Q. 두바이 초콜릿과 뭐가 다른가요? A. 속 재료는 같고 겉이 달라요. 두바이 초콜릿은 초콜릿 껍질, 두쫀쿠는 쫀득한 마시멜로 피예요.
+
+### 케이크·마카롱·구움과자 보관법 — 남은 디저트 맛있게 먹기
+주소: https://sweetboost.naadaa87.workers.dev/guide/dessert-storage
+생크림 케이크는 냉장해서 되도록 이튿날까지, 마카롱과 구움과자는 밀폐해서 냉동하면 오래 두고 먹을 수 있어요. 떡은 굳기 전에 한 번 먹을 만큼 나눠 냉동하세요. 가게가 안내한 기한이 있으면 그 기한이 우선이에요.
+- 생크림·과일 케이크: 냉장 보관하고 가능한 한 빨리 드세요. 과일에서 물이 나오면 시트가 젖고 크림이 냄새를 흡수해요. 상자째 넣기보다 밀폐 용기에 옮기면 덜 말라요.
+- 마카롱·휘낭시에·쿠키: 하루 이틀 안에 먹을 것은 서늘한 곳에 밀폐해 두고, 더 오래 둘 것은 냉동하세요. 마카롱은 냉동했다가 냉장실에서 천천히 녹이면 식감이 잘 돌아와요. 휘낭시에와 마들렌은 먹기 전에 살짝 데우면 버터 향이 살아나요.
+- 빵과 떡: 소금빵, 크루아상 같은 빵은 실온에서 하루를 넘기면 냉동이 나아요. 냉장실은 빵을 가장 빨리 굳게 해요. 떡도 마찬가지로 냉장하지 말고 냉동했다가 실온에서 녹이거나 살짝 쪄 주세요.
+- Q. 케이크를 냉동해도 되나요? A. 치즈케이크, 파운드케이크, 브라우니는 냉동에 강해요. 생과일이 들어간 케이크는 녹을 때 물이 생겨 권하지 않아요.
+- Q. 눅눅해진 소금빵은 어떻게 하나요? A. 에어프라이어나 오븐에 2~3분 데우면 겉이 다시 바삭해져요.
+
+### 딸기 디저트는 언제가 제철일까 — 겨울 딸기 케이크 고르는 법
+주소: https://sweetboost.naadaa87.workers.dev/guide/strawberry-season
+국내 딸기는 12월부터 이듬해 4월까지 나오고, 기온이 낮아 천천히 익는 1~2월에 가장 달아요. 그래서 딸기 케이크와 딸기 뷔페, 시루 케이크 같은 한정 메뉴가 겨울에 몰려요.
+- 왜 겨울이 딸기철이 됐을까: 예전에는 봄 과일이었지만 하우스 재배가 자리 잡으면서 출하가 겨울로 당겨졌어요. 날이 추우면 딸기가 천천히 익으면서 당을 더 많이 모아요.
+- 딸기 디저트 고르는 요령: 생딸기를 쓰는 디저트는 만든 날 먹는 게 가장 좋아요. 단면을 볼 수 있다면 딸기가 가운데까지 붉은지 보세요. 딸기 찹쌀떡과 과일산도는 특히 시간이 지나면 물이 생겨요.
+- 딸기 다음은: 봄에는 쑥과 벚꽃, 여름에는 복숭아와 수박, 가을에는 무화과와 밤, 초겨울에는 유자가 주인공이에요. 당충전의 제철 달력에서 달마다 볼 수 있어요.
+- Q. 딸기 케이크는 몇 월에 먹는 게 좋나요? A. 12월부터 3월 사이가 좋아요. 그중 1~2월 딸기가 가장 달아요.
+- Q. 여름에 파는 딸기 케이크는요? A. 여름에는 냉동 딸기나 수입 딸기, 고랭지 딸기를 쓰는 경우가 많아요. 가게에 물어보면 알려 줘요.
+
+### 크리스마스 케이크 예약, 언제 어떻게 할까 — 놓치지 않는 체크리스트
+주소: https://sweetboost.naadaa87.workers.dev/guide/christmas-cake
+크리스마스 케이크는 대부분 12월 초·중순에 사전 예약을 받고, 인기 제품은 예약 첫날 마감돼요. 받는 날짜와 시간, 수령 지점, 취소 가능 기한, 크기(cm)를 확인하고 예약하세요. 예약을 놓쳤다면 프랜차이즈 당일 판매분과 편의점 케이크가 남아 있어요.
+- 어디서 살지부터 정하기: 호텔 케이크는 가격이 높고 수량이 적어 가장 먼저 마감돼요. 동네 제과점은 인스타그램이나 네이버 예약으로 주문을 받아요. 프랜차이즈는 앱 사전 예약 할인이 있고, 편의점은 1~2인용 작은 케이크가 많아요.
+- 예약할 때 꼭 볼 것: 수령 날짜와 시간대를 바꿀 수 있는지, 취소는 언제까지 되는지, 지름과 높이가 얼마인지 확인하세요. 12월 24~25일은 수령 줄이 길어 시간대를 나눠 받는 가게가 많아요.
+- 들고 가는 길: 생크림 케이크는 흔들림과 온도에 약해요. 차에서는 바닥에 평평하게 두고, 난방을 세게 틀었다면 오래 두지 마세요.
+- Q. 크리스마스 케이크 예약은 언제 시작하나요? A. 가게마다 다르지만 11월 말에서 12월 초에 공지가 올라오는 경우가 많아요.
+- Q. 몇 호를 사야 하나요? A. 서너 명이면 1호, 대여섯 명이면 2호가 알맞아요.
+
+### 레터링 케이크 주문 전 체크리스트와 문구 아이디어
+주소: https://sweetboost.naadaa87.workers.dev/guide/lettering-cake
+레터링 케이크는 보통 수령 3~7일 전에 예약해요. 크기, 시트와 크림 맛, 바탕색, 문구(줄 수와 글자 수), 수령 시간을 정해 보내면 돼요. 문구는 두 줄, 한 줄에 열 자 안팎이 가장 예쁘게 들어가요.
+- 주문 순서: 가게의 주문 양식을 먼저 읽고, 날짜와 시간, 크기, 맛, 디자인, 문구를 한 번에 보내세요. 참고 사진을 보낼 때는 그 가게의 이전 작업 가운데서 고르면 결과가 가장 비슷하게 나와요.
+- 문구 정하기: 미니나 도시락 케이크는 글자가 들어갈 자리가 좁아요. 이름과 날짜, 짧은 한마디면 충분해요. 긴 편지는 카드로 쓰고, 케이크에는 웃음이 나는 한 줄을 넣는 편이 반응이 좋아요.
+- 색과 보관: 진한 색 크림은 입과 그릇에 물이 들 수 있어요. 받은 뒤에는 냉장 보관하고, 먹기 20~30분 전에 꺼내 두면 버터크림이 부드러워져요.
+- Q. 레터링 케이크는 며칠 전에 주문하나요? A. 가게마다 다르지만 3~7일 전이 보통이고, 기념일이 몰리는 달에는 더 일찍 마감돼요.
+- Q. 문구는 몇 글자까지 되나요? A. 1호 기준 두세 줄, 한 줄에 열 자 안팎이 읽기 좋아요.
+
+### 선물용 디저트 고르는 법 — 상황별 추천과 피해야 할 것
+주소: https://sweetboost.naadaa87.workers.dev/guide/gift-dessert
+선물용 디저트는 상온에 둘 수 있고 낱개 포장된 구움과자가 가장 무난해요. 받는 사람이 바로 먹지 못할 수도 있으니 생크림 케이크처럼 당일에 먹어야 하는 것은 미리 일정을 맞춘 자리에만 가져가세요.
+- 상황별로 고르기: 회사나 여러 사람이 나눠 먹는 자리에는 낱개 포장된 휘낭시에·쿠키 세트가 좋아요. 어른께는 너무 달지 않은 양갱, 약과, 카스텔라가 반응이 좋아요. 집들이에는 함께 잘라 먹을 수 있는 파운드케이크나 롤케이크를 권해요.
+- 살펴볼 것: 소비 기한, 보관 방법, 견과류·달걀·우유 같은 알레르기 재료를 확인하세요. 들고 이동하는 시간이 길면 크림이 든 제품은 피하는 게 좋아요.
+- Q. 어른께 드릴 디저트는 뭐가 좋나요? A. 양갱, 약과, 카스텔라, 잘 익은 과일로 만든 정과처럼 달기가 은은한 것을 권해요.
+- Q. 택배로 보낼 수 있는 디저트는요? A. 구움과자, 파운드케이크, 양갱, 초콜릿(여름 제외)이 배송에 강해요.
+
+### 지역마다 하나씩, 한국 여행에서 먹는 명물 디저트 7
+주소: https://sweetboost.naadaa87.workers.dev/guide/korea-local-dessert
+대전은 성심당의 튀김소보로와 시루 케이크, 경주는 치즈 십원빵, 춘천은 감자빵, 강릉은 흑임자 크림 커피, 제주 우도는 땅콩 라떼와 아이스크림, 전주는 수제 초코파이, 군산은 이성당 단팥빵이 대표예요.
+- 빵을 사러 가는 여행: 맛집 찾듯 빵집을 찾아다니는 걸 ‘빵지순례’라고 불러요. 대전 성심당, 군산 이성당, 대구 삼송빵집, 목포 코롬방제과점처럼 오래된 지역 빵집이 여행의 목적지가 됐어요.
+- 그 도시에서만 나는 재료: 춘천 감자빵, 우도 땅콩 라떼처럼 지역 농산물을 앞세운 메뉴가 늘고 있어요. 기념품으로 사 가기 좋게 상자 포장을 갖춘 곳이 많아요.
+- 줄 서기 전에: 인기 가게는 주말 대기가 길어요. 원격 줄서기나 예약 주문이 되는지 먼저 확인하고, 품절이 잦은 메뉴는 문 여는 시간에 맞춰 가는 게 안전해요.
+- Q. 성심당 망고시루는 언제 파나요? A. 망고가 나오는 여름철 한정으로 판매해 왔어요. 겨울에는 딸기시루가 나와요. 해마다 일정이 달라 가게 공지를 확인해야 해요.
+- Q. 십원빵은 어디서 먹나요? A. 경주 황리단길에서 시작했고 지금은 여러 관광지에서 팔아요.
+
+### 아샷추·꼬숩라떼·더티 소다 — 요즘 카페 음료 말 사전
+주소: https://sweetboost.naadaa87.workers.dev/guide/drink-words
+아샷추는 ‘아이스티에 샷 추가’, 꼬숩라떼는 농축 우유로 고소한 맛을 살린 라떼, 더티 소다는 탄산음료에 크림과 시럽을 섞은 미국 유타의 음료예요. 우베 라떼는 보라색 참마 우베로 만든 라떼예요.
+- 커피에 무언가를 더한 음료: 아샷추는 복숭아 아이스티에 에스프레소를 넣어요. 흑임자 크림 커피는 커피 위에 검은깨 크림을 올리고, 에그커피는 달걀노른자 크림을 올려요. 코코넛 커피는 코코넛 슬러시에 커피를 부어요.
+- 색으로 기억하는 음료: 우베 라떼는 보라, 쑥 라떼는 올리브색, 버터플라이피 티는 파랑에서 보라로 변해요. 치차 모라다는 보라색 옥수수, 차옌은 주황색 태국 밀크티예요.
+- 마시는 디저트: 팔루다, 망고 포멜로 사고, 프로즌 핫초콜릿은 음료와 디저트의 경계에 있어요. 숟가락이 함께 나와요.
+- Q. 아샷추가 뭐예요? A. ‘아이스티에 샷 추가’를 줄인 말이에요. 복숭아 아이스티에 에스프레소 한 샷을 넣어요.
+- Q. 우베가 뭔가요? A. 필리핀에서 디저트에 많이 쓰는 보라색 참마예요. 고구마와 비슷하지만 바닐라 같은 향이 있어요.
+
+### 헷갈리는 디저트 이름 — 뚱카롱, 카다이프, 카이막, 마리토초
+주소: https://sweetboost.naadaa87.workers.dev/guide/confusing-names
+뚱카롱은 크림을 두껍게 넣은 한국식 마카롱, 카다이프는 실처럼 가는 중동의 면 반죽, 카이막은 우유 지방을 굳힌 튀르키예의 크림, 마리토초는 브리오슈에 생크림을 채운 로마의 빵이에요.
+- 닮았지만 다른 것: 다이야키와 붕어빵은 사촌이에요. 다이야키는 도미, 붕어빵은 붕어 모양이고 반죽 배합이 달라요. 포르투갈식 에그타르트는 파이 결이 겹겹이고 윗면이 그을려 있고, 홍콩식은 쿠키 같은 타르트지에 매끈한 커스터드예요.
+- 합쳐서 만든 이름: 크로넛(크루아상+도넛), 크로플(크루아상+와플), 크루키(크루아상+쿠키), 크룽지(크루아상+누룽지)는 모두 크루아상 반죽에서 나왔어요. 이름을 보면 만드는 방법이 짐작돼요.
+- 줄임말: 두쫀쿠는 두바이 쫀득쿠키, 요아정은 요거트 아이스크림 브랜드 이름에서 온 말, 반갈샷은 반으로 갈라 찍은 사진, 약케팅은 약과와 티케팅을 합친 말이에요.
+- Q. 뚱카롱은 마카롱과 뭐가 다른가요? A. 껍질은 같고 크림이 훨씬 두꺼워요. 과일이나 과자를 통째로 끼우기도 해요.
+- Q. 카이막은 어떻게 먹나요? A. 꿀을 뿌려 빵에 발라 먹어요.
+
+### 하루에 당은 얼마나 먹어도 될까 — 디저트를 오래 즐기는 기준
+주소: https://sweetboost.naadaa87.workers.dev/guide/sugar-guide
+세계보건기구(WHO)는 첨가당 같은 ‘유리당’ 섭취를 하루 총열량의 10% 미만으로, 가능하면 5% 미만으로 줄이라고 권고해요. 하루 2,000kcal를 먹는 어른이라면 10%는 약 50g, 5%는 약 25g이에요.
+- 유리당이 뭔가요: 음식을 만들 때 넣는 설탕·시럽과, 꿀·과일 주스에 들어 있는 당을 말해요. 생과일과 우유에 원래 들어 있는 당은 여기에 포함하지 않아요.
+- 디저트를 먹는 날의 요령: 단 음료와 단 디저트를 함께 주문하면 금방 기준을 넘어요. 디저트를 먹는 날에는 음료를 덜 달게 고르고, 큰 것 하나보다 작은 것을 나눠 먹는 방법이 있어요. 당충전 도감의 당도 표시는 맛의 세기를 어림한 값이고, 당류 함량을 뜻하지 않아요. 포장 제품은 영양성분표의 당류(g)를 확인하세요.
+- 건강 상태가 있다면: 당뇨 등으로 식이 조절이 필요한 분은 이 글의 일반적인 기준이 아니라 의료진의 안내를 따라 주세요.
+- Q. 당류 50g은 어느 정도인가요? A. 각설탕 한 개가 3g쯤이니 열여섯 개가량이에요. 달콤한 음료 한 잔에 그 절반 이상이 들어 있는 경우도 있어요.
+- Q. 당도 5 메뉴는 먹으면 안 되나요? A. 아니에요. 당도는 맛의 세기 표시예요. 양을 줄이거나 나눠 먹으면 돼요.
+
+## 이름난 디저트 가게(순위가 아닌 소개)
+- 성심당 (대전): 튀김소보로, 부추빵, 딸기시루·망고시루. 1956년 대전역 앞 찐빵집에서 시작한 대전의 대표 빵집이에요. 시루 케이크가 나오는 철에는 새벽부터 줄이 생겨요.
+- 이성당 (군산): 단팥빵, 야채빵. 국내에서 가장 오래된 빵집으로 알려진 곳이에요. 쌀가루를 섞은 얇은 빵피에 소가 가득 든 단팥빵이 대표예요.
+- 태극당 (서울 중구): 모나카 아이스크림, 옛날 버터크림 케이크. 1946년에 문을 연, 서울에서 가장 오래된 빵집으로 꼽혀요. 옛 간판과 진열장을 그대로 살려 레트로 명소가 됐어요.
+- 삼송빵집 (대구): 통옥수수빵. 대구를 대표하는 오래된 빵집이에요. 옥수수알이 가득 든 통옥수수빵으로 전국에 알려졌어요.
+- 풍년제과 (전주): 수제 초코파이. 전주 한옥마을 여행의 기념품으로 자리 잡은 수제 초코파이로 유명해요.
+- 코롬방제과점 (목포): 크림치즈 바게트, 새우 바게트. 1949년부터 목포를 지켜 온 빵집이에요. 바게트에 크림치즈를 채운 메뉴를 사러 여행객이 찾아요.
+- 궁전제과 (광주): 공룡알빵, 나비파이. 광주 충장로의 오래된 빵집이에요. 바게트 속을 파내 샐러드를 채운 공룡알빵이 대표예요.
+- 옵스(OPS) (부산): 학원전, 슈크림. 부산에서 시작한 베이커리예요. 카스텔라 과자 ‘학원전’과 큼직한 슈크림으로 알려졌어요.
+- 나폴레옹과자점 (서울 성북구): 사라다빵, 단팥빵. 1968년에 문을 연 서울의 대표 제과점이에요. 많은 제과 기술자를 길러 낸 곳으로도 유명해요.
+- 리치몬드과자점 (서울 마포구): 슈크림, 밤식빵. 서울 3대 빵집으로 자주 꼽히는 곳이에요. 주문하면 크림을 채워 주는 슈크림이 대표예요.
+- 김영모과자점 (서울 서초구): 몽블랑 데니시, 바게트 샌드위치. 제과 명장 김영모의 이름을 건 빵집이에요. 동네 빵집의 기준을 높였다는 평가를 받아요.
+- 만동제과 (강릉): 마늘 바게트. 강릉 여행의 빵지순례 코스예요. 매장이 작아 입장 인원을 나누고, 늘 줄이 있어요.
+- 안스베이커리 (인천): 케이크, 구움과자. 인천에서 손꼽히는 빵집이에요. 제과 명장이 운영하는 곳으로 알려졌어요.
+- 명문제과 (남원): 생크림 슈보르. 남원의 오래된 동네 빵집이에요. 빵 나오는 시간에 맞춰 줄을 서는 곳으로 유명해요.
+- 런던 베이글 뮤지엄 (서울 종로구 외): 베이글, 크림치즈. 2021년 안국에서 문을 연 뒤 긴 대기 줄로 화제가 된 베이글 가게예요. 원격 줄서기를 쓰는 지점이 많아요.
+- 노티드 (서울 강남구 외): 크림 도넛. 크림을 가득 채운 도넛으로 2020년 전후 도넛 유행을 이끌었어요. 스마일 캐릭터 포장으로도 알려졌어요.
+- 누데이크 (서울 강남구 외): 피크 케이크. 검은 크루아상 산 안에 말차 크림을 채운 ‘피크’처럼 조형물 같은 디저트를 내는 곳이에요.
+- 어니언 (서울 성동구 외): 팡도르. 옛 공장을 고친 성수 매장으로 알려졌어요. 슈거 파우더를 산처럼 쌓은 팡도르가 대표예요.
+- 메종엠오 (서울 서초구): 마들렌 글라세, 구움과자. 프랑스 과자를 바탕으로 한 구움과자 전문점이에요. 계절마다 바뀌는 마들렌으로 유명해요.
+- 얼스어스 (서울 마포구): 제철 과일 케이크. 일회용품을 쓰지 않는 운영으로 알려진 케이크 카페예요. 포장하려면 그릇을 가져가야 해요.
+- 카페 감자밭 (춘천): 감자빵. 도감의 춘천 감자빵이 시작된 곳이에요. 밭과 정원이 있는 큰 카페로 운영해요.
+- 툇마루 (강릉): 흑임자 크림 커피. 강릉 흑임자 커피 유행의 출발점으로 꼽히는 카페예요. 대기 시간이 긴 편이에요.
+- 황리단길 십원빵 (경주): 치즈 십원빵. 경주 황리단길 곳곳에서 파는 길거리 간식이에요. 갓 구워야 치즈가 잘 늘어나요.
+- 우도 땅콩 카페들 (제주 우도): 땅콩 라떼, 땅콩 아이스크림. 우도 선착장과 해안도로 주변 카페에서 우도 땅콩으로 만든 메뉴를 팔아요.
+- 강릉빵다방 (강릉): 인절미빵. 콩가루를 듬뿍 묻힌 인절미빵으로 방송에 소개된 곳이에요.
+- Dominique Ansel Bakery (미국 뉴욕): 크로넛, 쿠키샷. 2013년 크로넛을 처음 내놓은 베이커리예요. 맛이 매달 바뀌어요.
+- Lafayette Grand Café & Bakery (미국 뉴욕): 슈프림 크루아상. 원반 모양 크림 크루아상 ‘슈프림’으로 2022년 SNS에서 화제가 됐어요.
+- Serendipity 3 (미국 뉴욕): 프로즌 핫초콜릿. 프로즌 핫초콜릿을 대표 메뉴로 팔아 온 뉴욕의 디저트 카페예요.
+- Glace (미국 뉴욕): 스모어 핫초콜릿. 컵 가장자리에 마시멜로를 두른 핫초콜릿이 틱톡에서 알려졌어요.
+- Cédric Grolet (프랑스 파리): 과일 모양 트롱프뢰유. 진짜 과일처럼 보이는 디저트로 이름난 파티시에의 가게예요.
+- Pastéis de Belém (포르투갈 리스본): 파스텔 드 나타. 1837년부터 벨렝 지구에서 에그타르트를 구워 온 가게예요.
+- La Viña (스페인 산세바스티안): 바스크 치즈케이크. 바스크 치즈케이크가 시작된 바로 알려져 있어요.
+- Le Deli Robuchon (영국 런던): 큐브 크루아상. 정육면체 크루아상으로 2023년 틱톡에서 화제가 됐어요.
+- Turnips (Borough Market) (영국 런던): 초콜릿 딸기컵. 버러 마켓의 과일 상점이에요. 딸기에 초콜릿을 부어 주는 컵이 유명해졌어요.
+- Black Star Pastry (호주 시드니): 딸기 수박 케이크. 생수박을 넣은 케이크로 인스타그램에서 알려진 시드니의 제과점이에요.
+- FIX Dessert Chocolatier (아랍에미리트 두바이): 피스타치오 카다이프 초콜릿. 두바이 초콜릿 유행이 시작된 가게로 알려져 있어요.
+- Boba Guys (미국 샌프란시스코): 딸기 말차 라떼. 층이 보이는 딸기 말차 라떼로 유명한 보바 가게예요.
+- Cà Phê Giảng (베트남 하노이): 에그커피. 에그커피가 처음 만들어진 곳으로 전해지는 하노이의 카페예요.
+- HEYTEA 喜茶 (중국): 치즈폼 티. 차 위에 치즈폼을 올리는 방식을 널리 알린 중국의 차 브랜드예요.
+- ダイワ 中目黒 (일본 도쿄): 과일산도. 단면이 화려한 과일산도로 줄이 길게 서는 나카메구로의 가게예요.

@@ -1,0 +1,36 @@
+# 당충전 — Cloudflare Workers 설정
+# 처음 배포할 때 D1 데이터베이스(sweetboost)가 자동으로 만들어집니다. database_id 는 비워 두세요.
+
+name = "sweetboost"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+# 대시보드에서 넣은 값을 배포할 때 지우지 않도록
+keep_vars = true
+
+# 화면 파일(public 폴더). 없는 주소는 서버가 404.html 을 보여 줍니다.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+html_handling = "auto-trailing-slash"
+
+# 회원, 포인트, 도장·찜, 커뮤니티, 신청, 방문 통계
+[[d1_databases]]
+binding = "DB"
+database_name = "sweetboost"
+
+# 매일 새벽 4시(한국 시간)에 보관 기간이 지난 기록 정리
+[triggers]
+crons = ["0 19 * * *"]
+
+# ── 대시보드(Settings → Variables and Secrets)에 Secret 으로 넣는 값 ── 저장소에는 절대 적지 마세요.
+#   ADMIN_KEY             관리 화면 비밀번호 (꼭 넣기)
+#   GOOGLE_CLIENT_ID      구글 로그인을 쓸 때
+#   GOOGLE_CLIENT_SECRET
+#   KAKAO_REST_KEY        카카오 로그인을 쓸 때 (REST API 키)
+#   KAKAO_CLIENT_SECRET   카카오 콘솔에서 클라이언트 시크릿이 켜져 있으면 함께
+#   RESEND_API_KEY        비밀번호 재설정 메일을 보낼 때 (선택)
+#   MAIL_FROM             보내는 주소. 예: 당충전 <no-reply@내도메인>
+#   PW_ITERATIONS         비밀번호 암호화 반복 횟수(기본 100000)
+
+[observability]
+enabled = true

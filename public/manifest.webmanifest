@@ -1,0 +1,43 @@
+{
+  "name": "당충전 SWEETBOOST — 디저트 순위와 큐레이션",
+  "short_name": "당충전",
+  "description": "당충전은 케이크·디저트·달콤한 음료를 메뉴 단위로 정리한 순위·큐레이션 플랫폼이에요. 지금 뜨는 디저트, 단면 노트, 식감 탐색, 유행 연대기, 세계 디저트와 이색 음료 117가지를 사진과 함께 보고, 먹어 본 메뉴에 도장을 찍고 순위에 참여할 수 있어요.",
+  "start_url": "/?src=app",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fbf8f3",
+  "theme_color": "#d7263d",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/img/icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "디저트 순위",
+      "url": "/rank"
+    },
+    {
+      "name": "디저트 도감",
+      "url": "/menu"
+    },
+    {
+      "name": "오늘의 한입 뽑기",
+      "url": "/play/today"
+    }
+  ]
+}
