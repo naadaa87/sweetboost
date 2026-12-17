@@ -52,7 +52,7 @@ function sitemap(url) {
 }
 function robots(url) {
   const base = (SITE.url || url.origin).replace(/\/$/, '');
-  const dis = ['/api/', '/admin', '/auth/', '/me', '/login', '/join', '/reset', '/community/write', '/search?'].map((d) => `Disallow: ${d}`).join('\n');
+  const dis = ['/api/', '/admin', '/auth/', '/me$', '/me/', '/login', '/join', '/reset', '/community/write', '/search?'].map((d) => `Disallow: ${d}`).join('\n');
   const ai = ['Googlebot', 'Googlebot-Image', 'Yeti', 'Daumoa', 'Daum', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot', 'Applebot-Extended', 'Amazonbot', 'DuckDuckBot', 'YandexBot', 'Baiduspider', 'Sogou', 'CCBot'];
   return `# 당충전 SWEETBOOST — 검색엔진과 AI 검색 모두 환영합니다. 요약은 /llms.txt, 전체는 /llms-full.txt\n${ai.map((a) => `User-agent: ${a}`).join('\n')}\nAllow: /\n${dis}\n\nUser-agent: *\nAllow: /\n${dis}\n\nSitemap: ${base}/sitemap.xml\n`;
 }
