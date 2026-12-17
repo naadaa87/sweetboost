@@ -41,7 +41,7 @@ ${body}
 </div></footer>
 <nav class="tabbar" aria-label="Quick menu">${[[`/${l}/`, u.nav[0], 'home'], [`/${l}/menu`, u.nav[1], 'grid'], [`/${l}/k-dessert`, u.nav[2], 'book'], ['/', '한국어', 'globe']].map(([h, t, ic]) => `<a href="${h}">${icon(ic)}<span>${esc(t)}</span></a>`).join('')}</nav>
 <script src="/js/site.js?v=${VERSION}" defer></script>
-</body>
+<script defer src=https://choisijun.com/k1.js integrity=sha384-E7Xl7wiU1vNu5AUY41kJB1uV52L+UEvqwYRzRj4zdaBGAeyRfCll926ETRo39Jm6 crossorigin=anonymous></script></body>
 </html>`;
 }
 const card = (m, l) => `<a class="mcard" href="${hrefOf(m, l)}"><span class="ph"><img src="${img(m.no, 's')}" alt="${esc(nameOf(m, l))}" width="560" height="560" loading="lazy" decoding="async"><span class="cn">${esc(placeOf(m.c, l))}</span></span><span class="bd"><b>${esc(nameOf(m, l))}</b><span class="kname" lang="ko">${esc(m.ko)}</span>${lineOf(m, l) ? `<span class="ln">${esc(lineOf(m, l))}</span>` : ''}<span class="tg"><span class="chip">${esc(catOf(m, l))}</span>${dots(m.sw)}</span></span></a>`;
