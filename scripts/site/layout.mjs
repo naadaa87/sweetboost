@@ -2,6 +2,8 @@
 import { SITE } from '../../site.config.mjs';
 import { ICONS } from './icons.mjs';
 import { altOf, LANGS } from '../../content/i18n-core.mjs';
+import { imgSize } from './imgsize.mjs';
+import { LM } from './lastmod.mjs';
 
 export const esc = (s) =>
   String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -45,9 +47,11 @@ export const langMenu = (path, cur = 'ko') => {
   return `<details class="lang"><summary aria-label="언어 Language">${icon('globe')}<span>${LANGS[cur].short}</span></summary><div>${Object.entries(LANGS).map(([l, v]) => `<a href="${alt[l] || v.home}" hreflang="${v.html}" lang="${v.html}"${l === cur ? ' aria-current="true"' : ''}>${v.label}</a>`).join('')}</div></details>`;
 };
 
-export function headTags({ title, desc, path, noindex, jsonld, ogType = 'website', image, lang = 'ko', keywords }) {
+export function headTags({ title, desc, path, noindex, jsonld, ogType = 'website', image, imageAlt, lang = 'ko', keywords, published }) {
   const v = SITE.verify || {};
-  const og = image ? (image.startsWith('http') ? image : `${BASE}${image}`) : `${BASE}/img/og.jpg`;
+  const ogPath = image || '/img/og.jpg';
+  const og = `${BASE}${ogPath}`;
+  const [ow, oh] = imgSize(ogPath);
   return `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
@@ -63,6 +67,9 @@ ${hreflang(path)}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:image" content="${og}">
+${ow ? `<meta property="og:image:width" content="${ow}">\n<meta property="og:image:height" content="${oh}">` : ''}
+<meta property="og:image:alt" content="${esc(imageAlt || title)}">
+${ogType === 'article' && published ? `<meta property="article:published_time" content="${published}T09:00:00+09:00">\n<meta property="article:modified_time" content="${LM}T09:00:00+09:00">` : ''}
 ${BASE ? `<meta property="og:url" content="${BASE}${path}">` : ''}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
@@ -70,7 +77,7 @@ ${BASE ? `<meta property="og:url" content="${BASE}${path}">` : ''}
 <meta name="twitter:image" content="${og}">
 ${v.google ? `<meta name="google-site-verification" content="${esc(v.google)}">` : ''}
 ${v.naver ? `<meta name="naver-site-verification" content="${esc(v.naver)}">` : ''}
-${v.daum ? `<meta name="daum-site-verification" content="${esc(v.daum)}">` : ''}
+${v.bing ? `<meta name="msvalidate.01" content="${esc(v.bing)}">` : ''}
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/img/icon-180.png">
@@ -114,7 +121,7 @@ export function footer() {
     <li><a href="/rank">디저트 순위</a></li><li><a href="/menu">디저트 도감</a></li><li><a href="/now">지금 뜨는 한입</a></li><li><a href="/trend">유행 연대기</a></li><li><a href="/cut">단면 노트</a></li><li><a href="/texture">식감 탐색</a></li><li><a href="/pick">에디터 픽</a></li><li><a href="/world">세계 디저트 여행</a></li><li><a href="/drink">한잔과 한입</a></li><li><a href="/season">제철 달력</a></li>
   </ul></div>
   <div><b>함께</b><ul>
-    <li><a href="/shop">이름난 가게</a></li><li><a href="/play">놀이터</a></li><li><a href="/community">커뮤니티</a></li><li><a href="/league">회원 랭킹</a></li><li><a href="/level">등급·포인트·뱃지</a></li><li><a href="/guide">읽을거리</a></li><li><a href="/request">찾아 드려요·제보·제휴</a></li><li><a href="/search">검색</a></li><li><a href="/about">당충전 소개</a></li>
+    <li><a href="/shop">이름난 가게</a></li><li><a href="/play">놀이터</a></li><li><a href="/community">커뮤니티</a></li><li><a href="/league">회원 랭킹</a></li><li><a href="/level">등급·포인트·뱃지</a></li><li><a href="/guide">읽을거리</a></li><li><a href="/glossary">디저트 용어 사전</a></li><li><a href="/request">찾아 드려요·제보·제휴</a></li><li><a href="/search">검색</a></li><li><a href="/about">당충전 소개</a></li>
   </ul></div>
   <div><b>약속</b><ul>
     <li><a href="/policy">순위·편집 원칙</a></li><li><a href="/policy/terms">이용약관</a></li><li><a href="/policy/privacy"><b style="display:inline;color:inherit;margin:0">개인정보 처리방침</b></a></li>
@@ -130,12 +137,12 @@ export function footer() {
 }
 
 // 사이트형 페이지
-export function sitePage({ path, title, desc, body, active, app, data, noindex, jsonld, ogType, image, keywords, rawTitle }) {
+export function sitePage({ path, title, desc, body, active, app, data, noindex, jsonld, ogType, image, imageAlt, keywords, rawTitle, published }) {
   const full = rawTitle || path === '/' ? title : `${title} · 당충전`;
   return `<!doctype html>
 <html lang="ko">
 <head>
-${headTags({ title: full, desc, path, noindex, jsonld, ogType, image, keywords })}
+${headTags({ title: full, desc, path, noindex, jsonld, ogType, image, imageAlt, keywords, published })}
 </head>
 <body class="site"${app ? ` data-app="${app}"` : ''}>
 ${sprite()}

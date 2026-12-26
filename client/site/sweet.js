@@ -3,6 +3,7 @@ import { $, $$, esc, store, pageData, toast } from './util.js';
 import { api, me, onUser, showReward, needLogin } from './api.js';
 import { mountRecent } from './community.js';
 import { BADGES } from '../../content/levels.mjs';
+import { rankRow } from '../../content/rank-row.mjs';
 
 // ───────── 방문 기록(KPI) ─────────
 const rid = () => Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
@@ -82,10 +83,9 @@ export function initFeedback() {
     toast('고마워요. 잘 읽어 볼게요.');
   });
 }
-const rankRow = (m, i, unit) => `<li><a href="/menu/${m.s}"><span class="rn${i < 3 ? ' top' : ''}">${i + 1}</span><img src="${pic(m.no)}" alt="" width="64" height="64" loading="lazy"><span class="rt"><b>${esc(m.ko)}</b><small>${esc(m.line)}</small></span><span class="rv">${m.v > 0 ? `<b>${m.v.toLocaleString()}</b><small>${unit}</small>` : '<small>집계 전</small>'}</span></a><span class="rbar"><i style="width:${m.w}%"></i></span></li>`;
 function paintRank(el, list, unit, top) {
   const max = Math.max(1, ...list.map((m) => m.v));
-  el.innerHTML = list.slice(0, top).map((m, i) => rankRow({ ...m, w: Math.round((m.v / max) * 100) }, i, unit)).join('') || '<li class="muted">아직 메뉴가 없어요.</li>';
+  el.innerHTML = list.slice(0, top).map((m, i) => rankRow({ slug: m.s, ko: m.ko, line: m.line, no: m.no, v: m.v, w: Math.round((m.v / max) * 100) }, i, unit)).join('') || '<li class="muted">아직 메뉴가 없어요.</li>';
 }
 
 // ───────── 홈 ─────────
@@ -118,8 +118,9 @@ export async function initHome() {
     const { stats: st } = await stats();
     const list = ranked(items, st);
     const has = list.some((m) => m.v > 0);
-    paintRank(el, has ? list : list.filter((m) => m.set === 'now'), '점', Number(el.dataset.top) || 5);
-    if (!has) el.insertAdjacentHTML('beforebegin', '<p class="note">아직 집계가 시작되지 않았어요. 지금은 ‘지금 뜨는 한입’ 순서로 보여 드려요. 먹어 본 메뉴에 도장을 찍으면 순위가 움직여요.</p>');
+    if (has) paintRank(el, list, '점', Number(el.dataset.top) || 5);
+    const nt = $('#home-rank-note');
+    if (nt) nt.hidden = has;
   }
   dailyBox();
   mountRecent($('#home-posts'));
@@ -225,9 +226,10 @@ export async function initRankItems() {
   const UNIT = { all: '점', ate: '도장', want: '찜', cup: '우승' };
   const { stats: st } = await stats();
   const draw = () => {
-    const list = ranked(items.filter((m) => !s.cat || m.cat === s.cat), st, s.kind);
+    let list = ranked(items.filter((m) => !s.cat || m.cat === s.cat), st, s.kind);
     const has = list.some((m) => m.v > 0);
-    $('#rk-note').textContent = has ? NOTE[s.kind] : `${NOTE[s.kind]} · 아직 표가 모이지 않아 도감 순서로 보여 드려요. 첫 도장을 찍어 주세요.`;
+    if (!has) list = [...list.filter((m) => m.set === 'now'), ...list.filter((m) => m.set !== 'now')];
+    $('#rk-note').textContent = has ? NOTE[s.kind] : `${NOTE[s.kind]} · 아직 표가 모이지 않아 ‘지금 뜨는 한입’부터 보여 드려요. 첫 도장을 찍으면 순위가 매겨져요.`;
     paintRank(el, list, UNIT[s.kind], 50);
   };
   $('#rk-kind').addEventListener('click', (e) => {
@@ -266,14 +268,15 @@ export function initSearch() {
     const im = items.filter((m) => hit(`${m.ko} ${d.aka[m.s] || ''} ${m.c} ${m.line}`));
     const sm = d.shops.filter((x) => hit(`${x[1]} ${x[2]} ${x[3]}`));
     const gm = d.guides.filter((x) => hit(`${x[1]} ${x[2]}`));
-    const total = im.length + sm.length + gm.length;
+    const wm = (d.words || []).filter((x) => hit(`${x[1]} ${x[3]}`));
+    const total = im.length + sm.length + gm.length + wm.length;
     if (log && q !== sent) {
       sent = q;
       track(total ? 'search' : 'search0', q.slice(0, 40));
     }
     history.replaceState(null, '', `/search?q=${encodeURIComponent(q)}`);
     out.innerHTML = total
-      ? `${im.length ? `<h2>디저트·음료 ${im.length}</h2><div class="mgrid">${im.slice(0, 40).map((m) => `<a class="mcard" href="/menu/${m.s}"><span class="ph"><img src="${pic(m.no)}" alt="${esc(m.ko)}" width="560" height="560" loading="lazy"></span><span class="bd"><span class="mt">${esc(m.c)}</span><b>${esc(m.ko)}</b><span class="ln">${esc(m.line)}</span></span></a>`).join('')}</div>` : ''}${sm.length ? `<h2>가게 ${sm.length}</h2><ul class="s-list">${sm.map((x) => `<li><a href="/shop#${x[0]}"><b>${esc(x[1])}</b><small>${esc(x[2])} · ${esc(x[3])}</small></a></li>`).join('')}</ul>` : ''}${gm.length ? `<h2>읽을거리 ${gm.length}</h2><ul class="s-list">${gm.map((x) => `<li><a href="/guide/${x[0]}"><b>${esc(x[1])}</b><small>${esc(x[2])}</small></a></li>`).join('')}</ul>` : ''}`
+      ? `${im.length ? `<h2>디저트·음료 ${im.length}</h2><div class="mgrid">${im.slice(0, 40).map((m) => `<a class="mcard" href="/menu/${m.s}"><span class="ph"><img src="${pic(m.no)}" alt="${esc(m.ko)}" width="560" height="560" loading="lazy"></span><span class="bd"><span class="mt">${esc(m.c)}</span><b>${esc(m.ko)}</b><span class="ln">${esc(m.line)}</span></span></a>`).join('')}</div>` : ''}${sm.length ? `<h2>가게 ${sm.length}</h2><ul class="s-list">${sm.map((x) => `<li><a href="/shop#${x[0]}"><b>${esc(x[1])}</b><small>${esc(x[2])} · ${esc(x[3])}</small></a></li>`).join('')}</ul>` : ''}${wm.length ? `<h2>용어 ${wm.length}</h2><ul class="s-list">${wm.map((x) => `<li><a href="/glossary#${x[0]}"><b>${esc(x[1])}</b><small>${esc(x[2])}</small></a></li>`).join('')}</ul>` : ''}${gm.length ? `<h2>읽을거리 ${gm.length}</h2><ul class="s-list">${gm.map((x) => `<li><a href="/guide/${x[0]}"><b>${esc(x[1])}</b><small>${esc(x[2])}</small></a></li>`).join('')}</ul>` : ''}`
       : `<p class="muted">‘${esc(q)}’에 맞는 결과가 없어요. 다른 이름으로 찾아보거나 <a href="/request?type=tip">제보해 주세요</a>.</p>`;
   };
   $('#sform').addEventListener('submit', (e) => { e.preventDefault(); run(true); });

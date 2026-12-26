@@ -20,7 +20,8 @@ Cloudflare Workers 하나로 돌아갑니다. 화면 파일은 `public`, 서버 
 | `/season` | 제철 디저트 달력 |
 | `/shop` | 이름난 가게 40곳(순위가 아닌 소개) |
 | `/play`, `/play/...` | 디저트 월드컵, 유형 테스트, 오늘의 한입 뽑기, 밸런스 게임, 사진 퀴즈, 60초 스피드 퀴즈, 짝 맞추기, 케이크 호수 계산기, 레터링 문구 |
-| `/guide`, `/guide/{slug}` | 읽을거리 13편 |
+| `/guide`, `/guide/{slug}` | 읽을거리 21편(비교·종류 글에는 표가 들어감) |
+| `/glossary` | 디저트 용어 사전 53가지 |
 | `/login` `/join` `/reset` `/me` | 로그인(이메일·카카오·구글), 가입, 비밀번호 다시 정하기, 내 것(등급·뱃지·내 도감) |
 | `/league`, `/level` | 회원 랭킹(이번 주·전체·퀴즈 기록), 등급·포인트·뱃지 안내 |
 | `/community` | 게시판 7개, 글·댓글·좋아요·신고·검색 |
@@ -39,7 +40,7 @@ Cloudflare Workers 하나로 돌아갑니다. 화면 파일은 `public`, 서버 
 
 ### 관리 화면 (`/admin`)
 
-KPI(방문자·신규·세션·페이지뷰·이탈·가입 전환, 도장·찜·놀이·월드컵·검색·신청, 앞 기간 비교, 날짜·시간대·요일 그래프, 유입 경로·기기·언어·나라, 많이 본 메뉴, 검색어, 단계별 전환, CSV 내려받기) · 신청·제보 관리 · 메뉴 통계(충전 지수) · 회원 요약·회원 관리 · 게시판·신고 · 퀴즈 기록 · 의견 · 검색 노출(IndexNow) · 설정 · 관리 기록
+KPI(방문자·신규·세션·페이지뷰·이탈·가입 전환, 도장·찜·놀이·월드컵·검색·신청, 앞 기간 비교, 날짜·시간대·요일 그래프, 유입 경로·기기·언어·나라, 많이 본 메뉴, 검색어, 단계별 전환, CSV 내려받기) · 신청·제보 관리 · 메뉴 통계(충전 지수) · 회원 요약·회원 관리 · 게시판·신고 · 퀴즈 기록 · 의견 · 검색 노출(소유 확인 값, 바뀐 주소 알림) · 설정 · 관리 기록
 
 ---
 
@@ -53,6 +54,8 @@ KPI(방문자·신규·세션·페이지뷰·이탈·가입 전환, 도장·찜�
    - Build command: **`npm run build`**
    - Deploy command: `npx wrangler deploy` (기본값)
 3. **Deploy**를 누르면 `https://sweetboost.{계정}.workers.dev` 주소가 생깁니다.
+
+정식 도메인 `sweetboost.life`와 `www`는 `wrangler.toml`의 `routes`로 연결됩니다. 배포할 때 DNS 레코드와 인증서가 함께 만들어지고, `www`와 예전 workers.dev 주소로 들어오면 서버가 `https://sweetboost.life`로 옮겨 줍니다(301).
 
 D1 데이터베이스 `sweetboost`는 첫 배포 때 자동으로 만들어지고, 표는 첫 요청 때 서버가 만듭니다.
 
@@ -79,7 +82,20 @@ Workers & Pages → `sweetboost` → **Settings** → **Variables and Secrets** 
 
 ### 3. 검색 등록
 
-`site.config.mjs`의 `verify`에 구글 서치콘솔·네이버 서치어드바이저·다음 웹마스터도구에서 받은 값을 넣고 커밋하면 소유 확인 태그가 들어갑니다. 그다음 각 도구에 `/sitemap.xml`과 `/feed.xml`을 제출하고, 관리 화면 → 검색 노출에서 IndexNow 버튼을 누르세요. 정식 도메인을 연결하면 `site.config.mjs`의 `url`도 바꿔 주세요.
+관리 화면 → **검색 노출**에서 끝낼 수 있습니다. 코드를 고칠 필요가 없습니다.
+
+| 검색엔진 | 소유 확인 방법 | 제출할 것 |
+|---|---|---|
+| 구글 | 서치 콘솔에서 **도메인** `sweetboost.life`로 등록 → Cloudflare 로그인으로 확인 | `/sitemap.xml` |
+| 빙 | 웹마스터 도구에서 **Google Search Console에서 가져오기** | 자동으로 넘어옴 |
+| 네이버 | HTML 태그를 관리 화면에 붙여 넣기 | `/sitemap.xml`, `/feed.xml` |
+| 다음 | 받은 `#DaumWebMasterTool:…` 한 줄을 관리 화면에 붙여 넣기(robots.txt에 자동으로 들어감) | `/sitemap.xml` |
+
+내용이 바뀐 주소는 배포한 뒤와 매일 새벽 4시에 네이버와 빙(IndexNow)에 자동으로 알립니다. 보낸 기록은 같은 화면에 남습니다.
+
+### 4. 고친 날짜(lastmod)
+
+사이트맵과 화면의 고친 날짜는 본문이 정말로 바뀐 페이지만 새 날짜가 됩니다. 기록은 `content/lastmod.json`과 운영 중인 `/lastmod.json`에 있고 빌드가 알아서 관리하니 손대지 않아도 됩니다.
 
 ---
 
@@ -90,7 +106,9 @@ Workers & Pages → `sweetboost` → **Settings** → **Variables and Secrets** 
 | 메뉴(이름·설명·식감·당도·유행 시기) | `content/menu.mjs` |
 | 참고 자료 링크 | `content/sources.mjs` |
 | 가게 목록 | `content/shops.mjs` |
-| 읽을거리 | `content/guides.mjs` |
+| 읽을거리 | `content/guides.mjs`, 비교·종류 글은 `content/guides-more.mjs` |
+| 메뉴의 만드는 법·먹는 법·차이·보관법 | `content/menu-more.mjs` (메뉴를 새로 더하면 여기도 한 줄 추가) |
+| 디저트 용어 사전 | `content/glossary.mjs` |
 | 포인트·등급·뱃지·게시판 | `content/levels.mjs` |
 | 밸런스 질문·유형 테스트·케이크 호수·레터링 문구 | `content/play.mjs` |
 | 외국어 문구·메뉴 이름 | `content/i18n.mjs`, `content/i18n-menu.mjs` |

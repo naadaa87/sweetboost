@@ -195,37 +195,54 @@ export async function bookPane(pane, { api }) {
 // ───────── 검색 노출(SEO·GEO·AEO) ─────────
 export async function seoPane(pane, { api }) {
   const s = await api('seo');
-  const v = s.verify || {};
-  const ok = (b) => (b ? '<span class="tag green">완료</span>' : '<span class="tag red">해야 해요</span>');
+  const v = s.verify;
+  const tag = (b, no = '아직') => (b ? '<span class="tag green">넣었어요</span>' : `<span class="tag red">${no}</span>`);
+  const when = (t) => new Date(t).toLocaleString('ko-KR', { dateStyle: 'short', timeStyle: 'short' });
+  const HOW = { daily: '매일 자동', auto: '배포 뒤 자동', admin: '직접 누름' };
+  const FIELDS = [
+    ['google', '구글 서치 콘솔', '<meta name="google-site-verification" content="…">', 'https://search.google.com/search-console'],
+    ['naver', '네이버 서치어드바이저', '<meta name="naver-site-verification" content="…">', 'https://searchadvisor.naver.com/console/board'],
+    ['bing', '빙 웹마스터 도구', '<meta name="msvalidate.01" content="…">', 'https://www.bing.com/webmasters'],
+    ['daum', '다음 웹마스터도구', '#DaumWebMasterTool:…', 'https://webmaster.daum.net'],
+  ];
   pane.innerHTML = `<div class="adm-grid">
-  <div class="panel"><h2>기본 상태</h2><table class="policy" style="width:100%;margin-top:8px">
-    <tr><td>대표 주소 고정(site.config.mjs 의 url)</td><td>${ok(s.fixed)} ${esc(s.url)}</td></tr>
-    <tr><td>구글 서치 콘솔 소유 확인</td><td>${ok(v.google)}</td></tr>
-    <tr><td>네이버 서치어드바이저 소유 확인</td><td>${ok(v.naver)}</td></tr>
-    <tr><td>다음 웹마스터도구 소유 확인</td><td>${ok(v.daum)}</td></tr>
-    <tr><td>사이트맵 주소 수</td><td>${fmt(s.pages)}개 (빌드 ${esc(s.built)})</td></tr>
-  </table><p class="hint">소유 확인 값은 GitHub의 site.config.mjs → verify 에 넣고 저장하면 자동으로 다시 배포돼요.</p></div>
-  <div class="panel"><h2>검색엔진에 알리기</h2>
-    <p>새 글이나 메뉴를 더했으면 아래 버튼으로 네이버와 빙(IndexNow)에 바뀐 주소를 바로 알려요. 하루 한두 번이면 충분해요.</p>
-    <button type="button" class="btn coral" id="inow" style="margin-top:10px">IndexNow로 알리기</button><div id="inow-out" class="hint"></div>
-    <ul class="hint" style="margin-top:10px;padding-left:18px;display:grid;gap:4px">
-      <li>사이트맵: <a href="/sitemap.xml" target="_blank">${esc(s.url)}/sitemap.xml</a> — 구글·네이버·다음·빙에 한 번씩 제출</li>
-      <li>RSS: <a href="/feed.xml" target="_blank">/feed.xml</a> — 네이버 서치어드바이저 ‘RSS 제출’</li>
-      <li>AI 검색용 요약: <a href="/llms.txt" target="_blank">/llms.txt</a>, 전체 규칙: <a href="/llms-full.txt" target="_blank">/llms-full.txt</a></li>
-      <li>IndexNow 키 파일: <a href="/${esc(s.key)}.txt" target="_blank">/${esc(s.key)}.txt</a></li>
+  <div class="panel wide"><h2>소유 확인 값 넣기</h2><p class="hint">각 사이트에서 받은 태그나 문장을 그대로 붙여 넣고 저장하면 바로 반영돼요. 저장한 다음 그 사이트로 돌아가 확인 버튼을 누르세요.</p>
+    <form id="vf" style="display:grid;gap:12px;margin-top:12px">${FIELDS.map(([k, label, ph, link]) => `<label><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b>${label}</b> ${tag(v[k])} <a href="${link}" target="_blank" rel="noopener">열기 ↗</a></span><input class="inp" name="${k}" autocomplete="off" value="${esc(v[k])}" placeholder="${esc(ph)}"${s.fixed[k] ? ' disabled title="site.config.mjs 에 적혀 있어요"' : ''}></label>`).join('')}
+    <button class="btn coral" style="justify-self:start">저장</button><p class="hint" id="vf-out"></p></form></div>
+  <div class="panel"><h2>제출할 주소</h2><ul class="hint" style="padding-left:18px;display:grid;gap:6px">
+      <li>사이트 주소: <b>${esc(s.url)}</b></li>
+      <li>사이트맵: <a href="/sitemap.xml" target="_blank">${esc(s.url)}/sitemap.xml</a> (${fmt(s.pages)}개, 빌드 ${esc(s.built)})</li>
+      <li>RSS: <a href="/feed.xml" target="_blank">${esc(s.url)}/feed.xml</a></li>
+      <li>AI 검색용: <a href="/llms.txt" target="_blank">/llms.txt</a> · <a href="/llms-full.txt" target="_blank">/llms-full.txt</a></li>
     </ul></div>
-  <div class="panel wide"><h2>등록 순서(처음 한 번)</h2><ol class="hint" style="padding-left:18px;display:grid;gap:6px">
-    <li><b>구글</b>: search.google.com/search-console → URL 접두어에 사이트 주소 → HTML 태그 방식의 content 값을 verify.google 에 넣기 → 사이트맵 제출</li>
-    <li><b>네이버</b>: searchadvisor.naver.com → 사이트 등록 → HTML 태그 값을 verify.naver 에 넣기 → 요청 → 사이트맵·RSS 제출</li>
-    <li><b>다음</b>: webmaster.daum.net → 사이트 등록 → 인증 값을 verify.daum 에 넣기</li>
-    <li><b>빙</b>: bing.com/webmasters → 구글 서치 콘솔에서 가져오기 (ChatGPT 검색이 빙 색인을 함께 씀)</li>
+  <div class="panel"><h2>바뀐 주소 알리기</h2>
+    <p class="hint">내용이 바뀐 주소는 배포한 뒤와 매일 새벽 4시에 네이버와 빙에 자동으로 알려요. 지금 기다리는 주소는 <b>${fmt(s.waiting)}개</b>예요.</p>
+    <button type="button" class="btn" id="inow" style="margin-top:10px">전체 주소 지금 알리기</button><div id="inow-out" class="hint"></div>
+    ${s.log.length ? `<table class="policy" style="width:100%;margin-top:10px"><tr><th>때</th><th>주소</th><th>결과</th></tr>${s.log.map((l) => `<tr><td>${when(l.at)}<br><small>${HOW[l.how] || ''}</small></td><td>${fmt(l.n)}개</td><td>${l.result.map(([n, c]) => `${esc(n)} ${c}`).join('<br>')}</td></tr>`).join('')}</table><p class="hint">200, 202, 204는 정상이에요.</p>` : '<p class="hint">아직 보낸 기록이 없어요.</p>'}</div>
+  <div class="panel wide"><h2>등록 순서(처음 한 번)</h2><ol class="hint" style="padding-left:18px;display:grid;gap:8px">
+    <li><b>구글</b>: 서치 콘솔 → 속성 추가 → <b>도메인</b>에 sweetboost.life → Cloudflare 로그인으로 확인. URL 접두어로 등록했다면 HTML 태그를 위 칸에 넣어요. 그다음 Sitemaps 에 사이트맵 주소를 제출해요.</li>
+    <li><b>빙</b>: 빙 웹마스터 도구 → <b>Google Search Console에서 가져오기</b>. 구글 등록을 먼저 끝내면 확인과 사이트맵이 함께 넘어와요.</li>
+    <li><b>네이버</b>: 서치어드바이저 → 사이트 등록 → HTML 태그를 위 칸에 넣기 → 소유 확인 → 요청 메뉴에서 사이트맵과 RSS 제출.</li>
+    <li><b>다음</b>: 웹마스터도구 → 사이트 주소와 PIN 등록 → 받은 #DaumWebMasterTool 로 시작하는 한 줄을 위 칸에 넣기(robots.txt 에 자동으로 들어가요) → 인증 → 수집 요청에 사이트맵 넣기.</li>
   </ol></div></div>`;
+  pane.querySelector('#vf').onsubmit = async (e) => {
+    e.preventDefault();
+    const out = pane.querySelector('#vf-out');
+    const body = Object.fromEntries([...new FormData(e.target)]);
+    try {
+      await api('seo/verify', { method: 'POST', body: JSON.stringify(body) });
+      await seoPane(pane, { api });
+      pane.querySelector('#vf-out').textContent = '저장했어요. 1분쯤 뒤에 확인 버튼을 누르세요.';
+    } catch (err) {
+      out.textContent = err.message;
+    }
+  };
   pane.querySelector('#inow').onclick = async () => {
     const out = pane.querySelector('#inow-out');
     out.textContent = '보내는 중이에요…';
     try {
       const r = await api('indexnow', { method: 'POST', body: '{}' });
-      out.textContent = `주소 ${fmt(r.count)}개를 보냈어요. ${r.out.map((x) => `${x.ep.includes('naver') ? '네이버' : 'IndexNow'} ${x.status}`).join(' · ')} (200·202면 정상)`;
+      out.textContent = `주소 ${fmt(r.count)}개를 보냈어요. ${r.out.map(([n, c]) => `${n} ${c}`).join(' · ')}`;
     } catch (e) {
       out.textContent = e.message;
     }

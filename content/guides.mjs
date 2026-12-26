@@ -1,7 +1,8 @@
 // 당충전 읽을거리 — 검색해서 들어온 사람이 첫 문단에서 답을 얻도록 씁니다.
 // short = 짧은 답(검색·AI 요약용), sections = 본문, faq = 자주 묻는 것, menu = 함께 보여 줄 도감 메뉴
 const U = '2026-12-08';
-export const GUIDES = [
+import { GUIDES_MORE } from './guides-more.mjs';
+const BASE = [
   {
     slug: 'cake-size', title: '케이크 호수별 크기와 인원 — 1호·2호·3호는 몇 명이 먹을까', desc: '도시락 케이크부터 5호까지, 케이크 호수별 지름(cm)과 알맞은 인원을 표로 정리했어요.', updated: U, img: 12,
     short: '국내 제과점에서 1호는 지름 약 15cm로 3~4명, 2호는 약 18cm로 5~6명, 3호는 약 21cm로 7~9명이 먹기 좋아요. 호수가 하나 오를 때마다 지름이 3cm쯤 커져요. 가게마다 기준이 조금씩 다르니 주문할 때 지름을 확인하세요.',
@@ -145,4 +146,5 @@ export const GUIDES = [
     menu: ['earl-grey-greek-yogurt', 'frozen-peach-ice', 'greek-momo'],
   },
 ];
+export const GUIDES = [...BASE, ...GUIDES_MORE];
 export const guideBySlug = Object.fromEntries(GUIDES.map((g) => [g.slug, g]));

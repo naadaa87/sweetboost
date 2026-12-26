@@ -20,6 +20,8 @@ workers_dev = true
 directory = "./public"
 binding = "ASSETS"
 html_handling = "auto-trailing-slash"
+# 화면(HTML)은 서버를 거쳐 대표 주소로 옮기고 헤더를 붙입니다. 사진·글꼴·스크립트는 서버를 거치지 않고 바로 나갑니다.
+run_worker_first = ["/*", "!/img/*", "!/css/*", "!/js/*", "!/favicon.ico"]
 
 # 회원, 포인트, 도장·찜, 커뮤니티, 신청, 방문 통계
 [[d1_databases]]

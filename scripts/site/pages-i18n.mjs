@@ -6,6 +6,8 @@ import { LANGS, FOREIGN } from '../../content/i18n-core.mjs';
 import { UI, K_LINE, ROMAN, placeOf } from '../../content/i18n.mjs';
 import { NAMES, EN_LINE } from '../../content/i18n-menu.mjs';
 import { dots } from './parts.mjs';
+import { photoLd, PUBLISHED, ORG_ID, SITE_ID, orgLd } from './ld.mjs';
+import { LM } from './lastmod.mjs';
 
 const isK = (m) => m.rg === 'kr';
 const nameOf = (m, l) => (l === 'en' ? m.en : (NAMES[m.slug] || {})[l] || m.en);
@@ -86,12 +88,12 @@ function guide(l) {
   <section class="grp doc"><h2>${esc(u.kdOrder)}</h2><ul class="tips">${u.orderTips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
   <section class="faq"><h2>${esc(u.faqH)}</h2>${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
   <p class="i18n-note">${esc(u.noteAi)} ${esc(u.noteKo)}</p></section></div>`;
-  return { path: `/${l}/k-dessert`, html: page(l, { path: `/${l}/k-dessert`, title: u.kdTitle, desc: u.kdDesc, body, active: 'guide', ogType: 'article', image: img(40), jsonld: [crumbLd(items), listLd(u.kdYear, trend, l), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }, { '@context': 'https://schema.org', '@type': 'Article', headline: u.kdTitle, description: u.kdDesc, inLanguage: LANGS[l].html, datePublished: '2026-12-08', image: `${BASE}${img(40)}`, author: { '@type': 'Organization', name: 'Dangchungjeon (당충전)', url: `${BASE}/${l}/about` } }] }) };
+  return { path: `/${l}/k-dessert`, html: page(l, { path: `/${l}/k-dessert`, title: u.kdTitle, desc: u.kdDesc, body, active: 'guide', ogType: 'article', image: img(40), jsonld: [crumbLd(items), listLd(u.kdYear, trend, l), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }, { '@context': 'https://schema.org', '@type': 'Article', headline: u.kdTitle, description: u.kdDesc, inLanguage: LANGS[l].html, datePublished: PUBLISHED, dateModified: LM, publisher: { '@id': ORG_ID, '@type': 'Organization', name: 'Dangchungjeon (당충전)' }, image: `${BASE}${img(40)}`, author: { '@type': 'Organization', name: 'Dangchungjeon (당충전)', url: `${BASE}/${l}/about` } }] }) };
 }
 function about(l) {
   const u = UI[l];
   const body = `<div class="wrap mid"><article class="doc"><header class="ghead"><h1>${esc(u.aboutTitle)}</h1></header>${u.about.map((p) => `<p>${esc(p)}</p>`).join('')}<p class="i18n-note">${esc(u.noteAi)}</p><p>${esc(SITE.operator.company)} (Blank Inc.) · ${esc(SITE.operator.address)} · <a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></p><p><a class="btn red" href="/${l}/k-dessert">${esc(u.guideCta)}</a> <a class="btn" href="/about">${esc(u.seeKo)}</a></p></article></div>`;
-  return { path: `/${l}/about`, html: page(l, { path: `/${l}/about`, title: u.aboutTitle, desc: u.about[0], body, active: 'about' }) };
+  return { path: `/${l}/about`, html: page(l, { path: `/${l}/about`, title: u.aboutTitle, desc: u.about[0], body, active: 'about', jsonld: [orgLd()] }) };
 }
 function item(m, l) {
   const u = UI[l];
@@ -101,7 +103,8 @@ function item(m, l) {
   const items = [[`/${l}/`, u.nav[0]], [`/${l}/menu`, u.nav[1]], [`/${l}/menu/${m.slug}`, n]];
   const faq = [[fill(u.q[0], { n }), line], [fill(u.q[1], { n }), fill(u.a2, { n, c: place })], [fill(u.q[2], { n }), fill(u.a3, { s: `${m.sw}/5`, w: u.sw[m.sw] })]];
   const rel = MENU.filter((x) => x.slug !== m.slug && (l === 'en' || isK(x)) && (x.cat === m.cat || x.set === m.set)).slice(0, 6);
-  const title = `${n} (${m.ko}) — ${line.length > 70 ? `${line.slice(0, 68)}…` : line}`;
+  const room = Math.min(70, 100 - n.length - m.ko.length);
+  const title = `${n} (${m.ko}) — ${line.length > room ? `${line.slice(0, room - 2)}…` : line}`;
   const body = `<div class="wrap"><nav class="crumbs">${items.map(([h, t], i) => (i < 2 ? `<a href="${h}">${esc(t)}</a><span>›</span>` : `<span aria-current="page">${esc(t)}</span>`)).join('')}</nav>
 <article class="item"><div class="item-top">
   <figure class="item-ph"><img src="${img(m.no)}" alt="${esc(n)}" width="1280" height="1280" fetchpriority="high">${m.no2 ? `<img src="${img(m.no2)}" alt="${esc(n)}" width="1280" height="1280" loading="lazy">` : ''}<figcaption>${esc(u.noteAi)}</figcaption></figure>
@@ -112,7 +115,7 @@ function item(m, l) {
 </div>
 <div class="item-body doc"><section class="faq"><h2>${esc(u.faqH)}</h2>${faq.map(([q, a]) => `<details open><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</section>
 ${rel.length ? `<h2>${esc(u.related)}</h2><div class="mgrid">${rel.map((x) => card(x, l)).join('')}</div>` : ''}</div></article></div>`;
-  return { path: `/${l}/menu/${m.slug}`, html: page(l, { path: `/${l}/menu/${m.slug}`, title, desc: `${n} (${m.ko}): ${line} ${u.from}: ${place}. ${u.sweet}: ${m.sw}/5.`, body, active: 'menu', ogType: 'article', image: img(m.no), jsonld: [crumbLd(items), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }, { '@context': 'https://schema.org', '@type': 'Article', headline: title, description: line, inLanguage: LANGS[l].html, datePublished: '2026-12-08', mainEntityOfPage: `${BASE}/${l}/menu/${m.slug}`, image: `${BASE}${img(m.no)}`, author: { '@type': 'Organization', name: 'Dangchungjeon (당충전)' }, about: { '@type': 'DefinedTerm', name: n, alternateName: [m.ko, m.en] } }] }) };
+  return { path: `/${l}/menu/${m.slug}`, html: page(l, { path: `/${l}/menu/${m.slug}`, title, desc: `${n} (${m.ko}): ${line} ${u.from}: ${place}. ${u.sweet}: ${m.sw}/5.`, body, active: 'menu', ogType: 'article', image: img(m.no), jsonld: [crumbLd(items), { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }, { '@context': 'https://schema.org', '@type': 'Article', headline: title, description: line, inLanguage: LANGS[l].html, datePublished: PUBLISHED, dateModified: LM, publisher: { '@id': ORG_ID, '@type': 'Organization', name: 'Dangchungjeon (당충전)' }, isPartOf: { '@id': SITE_ID }, mainEntityOfPage: `${BASE}/${l}/menu/${m.slug}`, image: photoLd(img(m.no), n), author: { '@type': 'Organization', name: 'Dangchungjeon (당충전)' }, about: { '@type': 'DefinedTerm', name: n, alternateName: [m.ko, m.en] } }] }) };
 }
 const itemsFor = (l) => (l === 'en' ? MENU : MENU.filter(isK));
 export const i18nPages = () => FOREIGN.flatMap((l) => [home(l), menu(l), guide(l), about(l), ...itemsFor(l).map((m) => item(m, l))]);

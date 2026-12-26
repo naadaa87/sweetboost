@@ -1,5 +1,5 @@
 // 놀이터 페이지: 월드컵, 유형 테스트, 오늘의 한입, 밸런스, 퀴즈 3종, 케이크 호수 계산기, 레터링 문구
-import { esc, icon, sitePage } from './layout.mjs';
+import { esc, icon, sitePage, BASE } from './layout.mjs';
 import { MENU, CATS, img } from '../../content/menu.mjs';
 import { BALANCE, TYPE_Q, TYPES, CAKE_SIZES, LETTERING } from '../../content/play.mjs';
 import { crumbs, crumbLd, faqLd, faqHtml, compact } from './parts.mjs';
@@ -43,6 +43,6 @@ function playPage(p) {
   ${rec ? `<section class="panel" style="margin-top:14px"><div class="panel-h"><h2>순위</h2><a href="/league?kind=game&game=${p.id}">전체 보기 ›</a></div><div id="solo-board"><p class="muted">불러오는 중이에요…</p></div></section>` : ''}
   <article class="doc">${faqHtml(faq)}<h2>다른 놀이</h2><div class="play-tiles">${PLAY_LIST.filter((x) => x.id !== p.id).slice(0, 4).map((x) => `<a class="ptile" href="${x.path}">${icon(x.icon)}<b>${esc(x.name)}</b><span>${esc(x.line)}</span></a>`).join('')}</div></article>
 </div>`;
-  return { path: p.path, html: sitePage({ path: p.path, title: p.title, desc: p.desc, body, active: 'play', app: `play-${p.id}`, data: DATA[p.id](), image: img(p.id === 'cake-size' ? 12 : p.id === 'lettering' ? 11 : 1), jsonld: [crumbLd(items), faqLd(faq), { '@context': 'https://schema.org', '@type': 'WebApplication', name: p.name, url: `${p.path}`, applicationCategory: 'GameApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' }, description: p.desc, inLanguage: 'ko' }] }) };
+  return { path: p.path, html: sitePage({ path: p.path, title: p.title, desc: p.desc, body, active: 'play', app: `play-${p.id}`, data: DATA[p.id](), image: img(p.id === 'cake-size' ? 12 : p.id === 'lettering' ? 11 : 1), jsonld: [crumbLd(items), faqLd(faq), { '@context': 'https://schema.org', '@type': 'WebApplication', name: p.name, url: `${BASE}${p.path}`, applicationCategory: ['cake-size', 'lettering'].includes(p.id) ? 'UtilitiesApplication' : 'GameApplication', browserRequirements: 'JavaScript', publisher: { '@id': `${BASE}/#org` }, operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' }, description: p.desc, inLanguage: 'ko' }] }) };
 }
 export const playPages = () => [playIndex(), ...PLAY_LIST.map(playPage)];

@@ -3,7 +3,7 @@ import { SITE } from '../../site.config.mjs';
 import { esc, icon, sitePage, headTags, sprite, VERSION, BASE } from './layout.mjs';
 import { MENU, CATS, TEXTURES, REGIONS, SETS, SEASON, CALENDAR, bySlug, catLabel, texLabel, inSet, img } from '../../content/menu.mjs';
 import { SHOPS, SHOP_KINDS } from '../../content/shops.mjs';
-import { GUIDES } from '../../content/guides.mjs';
+import { GUIDES, guideBySlug } from '../../content/guides.mjs';
 import { BOARDS } from '../../content/levels.mjs';
 import { REQUEST_HINT, CAKE_SIZES } from '../../content/play.mjs';
 import { BOOK_TYPES } from '../../src/sweet-labels.js';
@@ -11,11 +11,16 @@ import { mcard, mgrid, crumbs, crumbLd, faqLd, faqHtml, listLd, compact, sechead
 import { playPages, PLAY_LIST } from './pages-play.mjs';
 import { memberPages, memberIndexable } from './pages-member.mjs';
 import { i18nPages, i18nIndexable } from './pages-i18n.mjs';
+import { glossaryPage } from './pages-glossary.mjs';
+import { orgLd, siteLd, articleLd, pageLd, PUBLISHED } from './ld.mjs';
+import { LM } from './lastmod.mjs';
+import { MORE, KEEP } from '../../content/menu-more.mjs';
+import { GLOSSARY } from '../../content/glossary.mjs';
+import { rankRow } from '../../content/rank-row.mjs';
 
-export const TODAY = new Date().toISOString().slice(0, 10);
 const now = () => inSet('now');
-export const orgLd = () => ({ '@context': 'https://schema.org', '@type': 'Organization', name: '당충전 SWEETBOOST', alternateName: ['당충전', 'SWEETBOOST', 'Dangchungjeon'], legalName: SITE.operator.company, url: `${BASE}/`, logo: `${BASE}/img/icon-512.png`, email: SITE.email, description: SITE.description });
-const siteLd = () => ({ '@context': 'https://schema.org', '@type': 'WebSite', name: '당충전', alternateName: 'SWEETBOOST', url: `${BASE}/`, inLanguage: ['ko', 'en', 'zh-Hans', 'ja', 'th', 'vi', 'ru'], potentialAction: { '@type': 'SearchAction', target: { '@type': 'EntryPoint', urlTemplate: `${BASE}/search?q={search_term_string}` }, 'query-input': 'required name=search_term_string' } });
+// 도장이 모이기 전의 순위 자리: 지금 뜨는 메뉴부터 번호 없이 보여 준다(서버가 표가 생기면 진짜 순위로 바꿔 줌)
+const waiting = (n) => [...now(), ...MENU.filter((m) => !now().includes(m))].slice(0, n).map((m) => rankRow({ slug: m.slug, ko: m.ko, line: m.line, no: m.no, v: 0 })).join('');
 
 // ───────── 홈 ─────────
 function home() {
@@ -48,7 +53,8 @@ function home() {
 </section>
 
 <section class="wrap sec" id="rank-home">${sechead('실시간 디저트 순위', '도장·찜·월드컵 우승으로 정하는 충전 지수', '전체 순위', '/rank')}
-  <ol class="rank-list" id="home-rank" data-top="5"><li class="muted">순위를 불러오는 중이에요…</li></ol>
+  <p class="note" id="home-rank-note">아직 집계가 시작되지 않아 ‘지금 뜨는 한입’부터 보여 드려요. 먹어 본 메뉴에 도장을 찍으면 순위가 매겨져요.</p>
+  <ol class="rank-list" id="home-rank" data-top="5">${waiting(5)}</ol>
 </section>
 
 <section class="wrap sec">${sechead('제철 기상대', '달마다 바뀌는 재료로 디저트를 골라요', '제철 달력', '/season')}
@@ -79,7 +85,8 @@ function home() {
 </section>
 
 <section class="wrap sec">${sechead('읽을거리', '검색하다 궁금했던 것들', '모두 보기', '/guide')}
-  <div class="gd-grid">${GUIDES.slice(0, 4).map((g) => gdCard(g)).join('')}</div>
+  <div class="gd-grid">${['cake-size', 'financier-madeleine', 'dujjonku', 'croissant-variations'].map((k) => gdCard(guideBySlug[k])).join('')}</div>
+  <p class="note">메뉴판의 말이 낯설 때는 <a href="/glossary">디저트 용어 사전</a>에서 뜻을 찾아보세요.</p>
 </section>
 
 <section class="wrap sec narrowish">${faqHtml(faq)}</section>`;
@@ -98,6 +105,12 @@ const gdCard = (g) => `<a class="gd" href="/guide/${g.slug}"><img src="${img(g.i
 // ───────── 도감 ─────────
 function menuIndex() {
   const items = [['/', '홈'], ['/menu', '디저트 도감']];
+  const eg = (id) => MENU.filter((m) => m.cat === id).slice(0, 3).map((m) => m.ko).join(', ');
+  const faq = [
+    { q: '디저트에는 어떤 종류가 있나요?', a: `당충전 도감은 디저트와 음료 ${MENU.length}가지를 ${CATS.length}가지로 나눠요. ${CATS.map((c) => `${c.label} ${MENU.filter((m) => m.cat === c.id).length}가지(${eg(c.id)} 등)`).join(', ')}예요.` },
+    { q: '한국에서 시작한 디저트에는 무엇이 있나요?', a: `${MENU.filter((m) => m.rg === 'kr').slice(0, 8).map((m) => m.ko).join(', ')} 등이 있어요. 한국에서 유행한 순서는 유행 연대기에서 볼 수 있어요.` },
+    { q: '덜 단 디저트만 볼 수 있나요?', a: '당도 필터에서 ‘담백(1~2)’을 고르면 돼요. 당도는 편집부가 일반적인 레시피를 기준으로 어림한 5단계 값이에요.' },
+  ];
   const chip = (g, v, l, on) => `<button type="button" class="chip" data-f="${g}" data-v="${v}" aria-pressed="${on ? 'true' : 'false'}">${esc(l)}</button>`;
   const body = `<div class="wrap">${crumbs(items)}
   <header class="page-h"><h1>디저트 도감</h1><p class="lead">케이크, 구움과자, 빵, 떡, 초콜릿, 아이스크림, 음료까지 ${MENU.length}가지. 분류·식감·나라·당도로 걸러 보고, 먹어 본 메뉴에는 도장을 찍어요.</p></header>
@@ -111,8 +124,9 @@ function menuIndex() {
   <p class="result-count" id="mcount">${MENU.length}가지</p>
   ${mgrid(MENU)}
   <p class="muted" id="mempty" hidden>조건에 맞는 메뉴가 없어요. 조건을 하나 풀어 보세요.</p>
+  <article class="doc" style="max-width:820px">${faqHtml(faq)}<p>카페 메뉴판의 말이 궁금하다면 <a href="/glossary">디저트 용어 사전</a>을, 두 가지를 비교하고 싶다면 <a href="/guide">읽을거리</a>를 보세요.</p></article>
 </div>`;
-  return { path: '/menu', html: sitePage({ path: '/menu', title: `디저트 도감 — 케이크·빵·떡·음료 ${MENU.length}가지 종류와 식감`, desc: `두쫀쿠, 소금빵, 바스크 치즈케이크, 에그커피까지 디저트와 음료 ${MENU.length}가지를 분류·식감·나라·당도로 찾아보는 당충전 도감.`, body, active: 'menu', app: 'menu', keywords: '디저트 종류, 디저트 이름, 케이크 종류, 유행 디저트 목록, 세계 디저트', jsonld: [crumbLd(items), listLd('당충전 디저트 도감', MENU)] }) };
+  return { path: '/menu', html: sitePage({ path: '/menu', title: `디저트 도감 — 케이크·빵·떡·음료 ${MENU.length}가지 종류와 식감`, desc: `두쫀쿠, 소금빵, 바스크 치즈케이크, 에그커피까지 디저트와 음료 ${MENU.length}가지를 분류·식감·나라·당도로 찾아보는 당충전 도감.`, body, active: 'menu', app: 'menu', keywords: '디저트 종류, 디저트 이름, 케이크 종류, 유행 디저트 목록, 세계 디저트', jsonld: [crumbLd(items), pageLd('/menu', '디저트 도감', `디저트와 음료 ${MENU.length}가지를 분류·식감·나라·당도로 찾아보는 도감`), listLd('당충전 디저트 도감', MENU), faqLd(faq)] }) };
 }
 
 // ───────── 메뉴 상세 ─────────
@@ -120,19 +134,37 @@ const related = (m) => {
   const score = (x) => (x.cat === m.cat ? 2 : 0) + x.tex.filter((t) => m.tex.includes(t)).length + (x.rg === m.rg ? 1 : 0) + (x.set === m.set ? 1 : 0);
   return MENU.filter((x) => x.slug !== m.slug).map((x) => [score(x), x]).sort((a, b) => b[0] - a[0] || a[1].no - b[1].no).slice(0, 6).map((x) => x[1]);
 };
+const wa = (w) => `${w}${josa(w, '과', '와')}`;
+const eun = (w) => `${w}${josa(w, '은', '는')}`;
 export function itemFaq(m) {
   const tex = m.tex.map(texLabel).join('·');
   const f = [
-    { q: `${m.ko}${josa(m.ko, '은', '는')} 어떤 ${m.cat === 'drink' ? '음료' : '디저트'}인가요?`, a: `${m.line} ${m.story.split('. ')[0].replace(/\.$/, '')}.` },
-    { q: `${m.ko}의 식감과 당도는 어떤가요?`, a: `${tex}한 식감이고, 당충전 편집부가 어림한 당도는 5단계 가운데 ${m.sw}단계(${SW_WORD[m.sw]})예요. 가게와 레시피에 따라 달라요.` },
-    { q: `${m.ko}${josa(m.ko, '은', '는')} 어느 나라에서 왔나요?`, a: `${m.c}에서 시작했거나 그곳에서 널리 알려진 메뉴예요.` },
+    { q: `${m.ko}의 식감과 당도는 어떤가요?`, a: `식감은 ${tex}, 당도는 5단계 가운데 ${m.sw}단계(${SW_WORD[m.sw]})예요. 당도는 당충전 편집부가 일반적인 레시피를 기준으로 어림한 값이라 가게와 제품에 따라 달라요.` },
+    { q: `${eun(m.ko)} 어디에서 시작됐나요?`, a: `${m.c}에서 시작했거나 그곳에서 널리 알려진 메뉴예요.` },
   ];
-  if (m.when) f.push({ q: `${m.ko}${josa(m.ko, '은', '는')} 언제 유행했나요?`, a: `${m.when}에 화제가 됐어요. ${m.src ? `${m.src[0]} 자료를 참고했어요.` : ''}`.trim() });
+  if (m.when) f.push({ q: `${eun(m.ko)} 언제 유행했나요?`, a: `${m.when}에 화제가 됐어요. ${m.src ? `${m.src[0]} 자료를 참고했어요.` : ''}`.trim() });
   return f;
+}
+// 본문의 질문형 소제목과 답(구조화 데이터에도 같은 문장을 쓴다)
+export function itemDeep(m) {
+  const [make, eat, other, diff, keep] = MORE[m.slug];
+  const x = bySlug[other];
+  const drink = m.cat === 'drink';
+  return [
+    { q: `${eun(m.ko)} 무엇으로 어떻게 만드나요?`, a: make },
+    { q: drink ? `${m.ko}, 맛있게 마시려면?` : `${m.ko}, 맛있게 고르고 먹으려면?`, a: eat },
+    { q: `${wa(m.ko)} ${eun(x.ko)} 무엇이 다른가요?`, a: diff, vs: x },
+    { q: drink ? `${eun(m.ko)} 포장해도 되나요?` : `${m.ko}, 남으면 어떻게 보관하나요?`, a: KEEP[keep] },
+  ];
 }
 function itemPage(m) {
   const items = [['/', '홈'], ['/menu', '도감'], [`/menu/${m.slug}`, m.ko]];
   const faq = itemFaq(m);
+  const deep = itemDeep(m);
+  const shops = SHOPS.filter((x) => x.menu === m.slug);
+  const reads = GUIDES.filter((g) => g.menu.includes(m.slug)).slice(0, 3);
+  const words = GLOSSARY.filter((g) => g.menu.includes(m.slug)).slice(0, 4);
+  const near = `https://map.naver.com/p/search/${encodeURIComponent(m.ko)}`;
   const set = SETS.find((s) => s.id === (m.set === 'base' || m.set === 'sign' ? m.corner : m.set)) || SETS.find((s) => s.id === m.corner);
   const title = `${m.ko} — ${m.title}`;
   const desc = `${m.ko}(${m.en}): ${m.line} ${m.c}${m.when ? `, ${m.when} 화제` : ''}. 식감 ${m.tex.map(texLabel).join('·')}, 당도 ${m.sw}/5.`;
@@ -153,9 +185,15 @@ function itemPage(m) {
   <div class="item-body doc">
     <h2>${esc(m.ko)} 이야기</h2><p>${esc(m.story)}</p>
     ${m.src ? `<p class="src">참고 자료 · <a href="${esc(m.src[1])}" target="_blank" rel="noopener nofollow">${esc(m.src[0])}</a></p>` : ''}
+    ${deep.map((d) => `<h2>${esc(d.q)}</h2><p>${esc(d.a)}</p>${d.vs ? `<div class="vs-line"><a class="chip" href="/menu/${d.vs.slug}">${esc(d.vs.ko)} 자세히 보기 ›</a></div>` : ''}`).join('')}
+    <h2>어디서 먹을 수 있나요?</h2>
+    ${shops.length ? `<p>이 메뉴로 알려진 가게예요. 순위나 광고가 아니라 소개이고, 영업 정보는 가기 전에 확인해 주세요.</p><ul class="where">${shops.map((x) => `<li><b><a href="/shop#${x.slug}">${esc(x.name)}</a></b><small>${esc(x.city)} · ${esc(x.known)}</small></li>`).join('')}</ul>` : `<p>가게마다 파는 시기와 이름이 달라요. 지도에서 메뉴 이름으로 찾은 뒤 최근 후기에서 지금도 파는지 확인하는 게 빨라요.</p>`}
+    <div class="more-links"><a class="btn sm" href="${near}" target="_blank" rel="noopener nofollow">네이버 지도에서 ‘${esc(m.ko)}’ 찾기</a><a class="btn sm ghost" href="/request?type=tip">파는 가게 제보하기</a></div>
+    ${reads.length || words.length ? `<h2>함께 읽으면 좋은 글</h2><div class="more-links">${reads.map((g) => `<a class="chip red" href="/guide/${g.slug}">${esc(g.title.split(' — ')[0])}</a>`).join('')}${words.map((g) => `<a class="chip" href="/glossary#${g.id}">${esc(g.name)} 뜻</a>`).join('')}</div>` : ''}
     ${set ? `<p class="in-set">이 메뉴는 <a href="${set.path}">${esc(set.label)}</a> 코너에 실려 있어요.</p>` : ''}
     ${faqHtml(faq)}
-    <h2>이 메뉴 이야기</h2><div data-recent data-game="${m.slug}"><p class="muted">불러오는 중이에요…</p></div>
+    <p class="src">당충전 편집부 · ${LM} 고침 · 조리법과 보관법은 일반적인 레시피 기준이에요. 알레르기 성분은 가게나 제품 표시를 확인해 주세요.</p>
+    <h2>회원 후기</h2><div data-recent data-game="${m.slug}"><p class="muted">불러오는 중이에요…</p></div>
     <h2>비슷한 한입</h2>${mgrid(related(m))}
   </div>
 </article></div>`;
@@ -165,7 +203,8 @@ function itemPage(m) {
       path: `/menu/${m.slug}`, title, desc, body, active: 'menu', app: 'item', ogType: 'article', image: img(m.no), rawTitle: false,
       keywords: [m.ko, ...m.aka, m.en, `${m.ko} 뜻`, `${m.ko} 맛`, catLabel(m.cat)].join(', '),
       data: { slug: m.slug, name: m.ko },
-      jsonld: [crumbLd(items), faqLd(faq), { '@context': 'https://schema.org', '@type': 'Article', headline: title, description: desc, inLanguage: 'ko', datePublished: '2026-12-08', dateModified: TODAY, mainEntityOfPage: `${BASE}/menu/${m.slug}`, author: { '@type': 'Organization', name: '당충전 편집부', url: `${BASE}/about` }, publisher: { '@type': 'Organization', name: '당충전', logo: { '@type': 'ImageObject', url: `${BASE}/img/icon-512.png` } }, image: { '@type': 'ImageObject', url: `${BASE}${img(m.no)}`, caption: `${m.ko} — 당충전이 AI로 재현한 편집 이미지`, creditText: '당충전' }, about: { '@type': 'DefinedTerm', name: m.ko, alternateName: [m.en, ...m.aka], description: m.line } }],
+      published: PUBLISHED, imageAlt: `${m.ko} — ${m.line}`,
+      jsonld: [crumbLd(items), faqLd([...deep, ...faq]), articleLd({ path: `/menu/${m.slug}`, title, desc, image: img(m.no), caption: `${m.ko} — 당충전이 AI로 재현한 편집 이미지`, cite: m.src, about: { '@type': 'DefinedTerm', name: m.ko, alternateName: [m.en, ...m.aka], description: m.line } })],
     }),
   };
 }
@@ -198,7 +237,7 @@ function setPage(s) {
   ${inner}
   <nav class="set-nav"><b>다른 코너</b>${SETS.filter((x) => x.id !== s.id).map((x) => `<a class="chip" href="${x.path}">${esc(x.label)}</a>`).join('')}</nav>
 </div>`;
-  return { path: s.path, html: sitePage({ path: s.path, title: heads[s.id], desc: `${s.desc} 당충전이 사진과 함께 정리했어요.`, body, active: s.id === 'now' ? 'now' : s.id === 'ktrend' ? 'trend' : 'menu', app: 'set', image: img(list[0].no), jsonld: [crumbLd(items), listLd(s.label, list)] }) };
+  return { path: s.path, html: sitePage({ path: s.path, title: heads[s.id], desc: `${s.desc} 당충전이 사진과 함께 정리했어요.`, body, active: s.id === 'now' ? 'now' : s.id === 'ktrend' ? 'trend' : 'menu', app: 'set', image: img(list[0].no), jsonld: [crumbLd(items), pageLd(s.path, heads[s.id], s.desc), listLd(s.label, list)] }) };
 }
 
 function seasonPage() {
@@ -227,13 +266,13 @@ function rankPage() {
   <header class="page-h"><span class="eyebrow">실시간 · 회원 참여</span><h1>디저트 순위</h1><p class="lead">도장과 찜, 월드컵 우승으로 정하는 충전 지수 순위예요. 계산식은 아래에 그대로 적어 뒀어요.</p></header>
   <div class="seg" id="rk-kind"><button data-v="all" aria-pressed="true">종합</button><button data-v="ate">많이 먹어 본</button><button data-v="want">먹고 싶은</button><button data-v="cup">월드컵 우승</button></div>
   <div class="chips" id="rk-cat"><button class="chip" data-c="" aria-pressed="true">전체</button>${CATS.map((c) => `<button class="chip" data-c="${c.id}" aria-pressed="false">${esc(c.label)}</button>`).join('')}</div>
-  <p class="note" id="rk-note"></p>
-  <ol class="rank-list full" id="rank-items"><li class="muted">순위를 불러오는 중이에요…</li></ol>
+  <p class="note" id="rk-note">아직 표가 모이지 않아 ‘지금 뜨는 한입’부터 보여 드려요. 첫 도장을 찍으면 순위가 매겨져요.</p>
+  <ol class="rank-list full" id="rank-items">${waiting(30)}</ol>
   <section class="formula"><h2>순위 기준</h2><div class="fx"><span><b>먹어봤어요</b> × 2</span><i>+</i><span><b>먹고 싶어요</b> × 1</span><i>+</i><span><b>월드컵 우승</b> × 3</span><i>=</i><span class="res"><b>충전 지수</b></span></div>
   <ul class="tips"><li>도장과 찜은 로그인한 회원이 메뉴마다 한 번씩만 할 수 있어요.</li><li>월드컵 우승은 한 사람이 짧은 시간에 여러 번 보내면 세지 않아요.</li><li>순위는 메뉴에 대한 것이고, 특정 가게의 맛을 평가한 것이 아니에요.</li><li>기준을 바꾸면 이 페이지에 바꾼 날짜와 내용을 적어요. (기준 시행 ${SITE.policyDate})</li></ul></section>
   <article class="doc" style="max-width:820px">${faqHtml(faq)}</article>
 </div>`;
-  return { path: '/rank', html: sitePage({ path: '/rank', title: '디저트 순위 — 지금 가장 많이 먹고, 먹고 싶어 하는 디저트 랭킹', desc: '회원들의 먹어봤어요 도장, 먹고 싶어요 찜, 디저트 월드컵 우승으로 정하는 실시간 디저트 순위. 케이크·빵·떡·음료 분류별 랭킹과 계산 기준 공개.', body, active: 'rank', app: 'rank', keywords: '디저트 순위, 디저트 랭킹, 인기 디저트, 케이크 순위, 유행 디저트 순위', data: { items: compact() }, jsonld: [crumbLd(items), faqLd(faq)] }) };
+  return { path: '/rank', html: sitePage({ path: '/rank', title: '디저트 순위 — 지금 가장 많이 먹고, 먹고 싶어 하는 디저트 랭킹', desc: '회원들의 먹어봤어요 도장, 먹고 싶어요 찜, 디저트 월드컵 우승으로 정하는 실시간 디저트 순위. 케이크·빵·떡·음료 분류별 랭킹과 계산 기준 공개.', body, active: 'rank', app: 'rank', keywords: '디저트 순위, 디저트 랭킹, 인기 디저트, 케이크 순위, 유행 디저트 순위', data: { items: compact() }, jsonld: [crumbLd(items), pageLd('/rank', '디저트 순위', '회원의 도장과 찜, 디저트 월드컵 우승으로 정하는 충전 지수 순위', 'WebPage'), faqLd(faq)] }) };
 }
 
 // ───────── 가게 ─────────
@@ -253,29 +292,38 @@ function shopPage() {
 // ───────── 읽을거리 ─────────
 function guideIndex() {
   const items = [['/', '홈'], ['/guide', '읽을거리']];
-  const body = `<div class="wrap">${crumbs(items)}<header class="page-h"><h1>읽을거리</h1><p class="lead">케이크 호수, 보관법, 유행의 이유처럼 디저트를 고를 때 궁금했던 것들을 짧게 답해요.</p></header><div class="gd-grid">${GUIDES.map(gdCard).join('')}</div></div>`;
-  return { path: '/guide', html: sitePage({ path: '/guide', title: '읽을거리 — 케이크 호수, 디저트 보관법, 유행 디저트 이야기', desc: '케이크 호수별 크기와 인원, 디저트 보관법, 두쫀쿠란 무엇인지, 유행 디저트가 빨리 바뀌는 이유까지 당충전이 정리한 글 모음.', body, active: 'guide', app: 'guide', jsonld: [crumbLd(items), listLd('당충전 읽을거리', GUIDES, (g) => `/guide/${g.slug}`)] }) };
+  const body = `<div class="wrap">${crumbs(items)}<header class="page-h"><h1>읽을거리</h1><p class="lead">케이크 호수, 보관법, 유행의 이유처럼 디저트를 고를 때 궁금했던 것들을 짧게 답해요.</p></header><div class="more-links"><a class="btn sm" href="/glossary">디저트 용어 사전 ${GLOSSARY.length}가지 ›</a></div>
+  <section class="grp"><h2>비교와 종류 <small>${GUIDES.filter((g) => g.table || g.lowSweet).length}편</small></h2><div class="gd-grid">${GUIDES.filter((g) => g.table || g.lowSweet).map(gdCard).join('')}</div></section>
+  <section class="grp"><h2>고르기, 보관, 유행 <small>${GUIDES.filter((g) => !g.table && !g.lowSweet).length}편</small></h2><div class="gd-grid">${GUIDES.filter((g) => !g.table && !g.lowSweet).map(gdCard).join('')}</div></section></div>`;
+  return { path: '/guide', html: sitePage({ path: '/guide', title: '읽을거리 — 케이크 호수, 디저트 비교와 보관법, 유행 이야기', desc: '케이크 호수별 크기와 인원, 휘낭시에와 마들렌의 차이, 케이크·크림 종류, 디저트 보관법, 두쫀쿠란 무엇인지까지 당충전이 정리한 글 모음.', body, active: 'guide', app: 'guide', jsonld: [crumbLd(items), pageLd('/guide', '읽을거리', '디저트를 고를 때 궁금했던 것들을 정리한 글 모음'), listLd('당충전 읽을거리', GUIDES, (g) => `/guide/${g.slug}`)] }) };
 }
+const tableHtml = (t) => `<div class="tbl"><table><thead><tr>${t.head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.rows.map((r) => `<tr>${r.map((c, i) => (i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`)).join('')}</tr>`).join('')}</tbody></table></div>`;
+const photoName = Object.fromEntries(MENU.flatMap((m) => [[m.no, m.ko], ...(m.no2 ? [[m.no2, m.ko]] : [])]));
 function guidePage(g) {
+  const low = g.lowSweet ? MENU.filter((m) => m.sw <= 2).sort((a, b) => a.sw - b.sw || a.no - b.no) : [];
+  const near = [...GUIDES].filter((x) => x.slug !== g.slug).map((x) => [x.menu.filter((k) => g.menu.includes(k)).length + (!!x.table === !!g.table ? 0.5 : 0), x]).sort((a, b) => b[0] - a[0]).slice(0, 4).map((x) => x[1]);
   const items = [['/', '홈'], ['/guide', '읽을거리'], [`/guide/${g.slug}`, g.title.split(' — ')[0]]];
   const body = `<div class="wrap mid">${crumbs(items)}
 <article class="doc guide">
-  <header class="ghead"><h1>${esc(g.title)}</h1><p class="one">${esc(g.desc)}</p><p class="by">당충전 편집부 · ${g.updated} 고침</p></header>
-  <img class="g-hero" src="${img(g.img)}" alt="" width="1280" height="1280">
+  <header class="ghead"><h1>${esc(g.title)}</h1><p class="one">${esc(g.desc)}</p><p class="by">당충전 편집부 · ${LM} 고침</p></header>
+  <img class="g-hero" src="${img(g.img)}" alt="${esc(photoName[g.img] || g.title.split(' — ')[0])}" width="1280" height="1280">
+  <p class="g-cap">${photoName[g.img] ? `사진 · ${esc(photoName[g.img])}, ` : '사진 · '}당충전이 AI로 재현한 편집 이미지</p>
   <div class="answer"><b>짧게 답하면</b><p>${esc(g.short)}</p></div>
   ${g.slug === 'cake-size' ? `<div class="tbl"><table><thead><tr><th>크기</th><th>지름</th><th>알맞은 인원</th><th>참고</th></tr></thead><tbody>${CAKE_SIZES.map((c) => `<tr><td><b>${esc(c.name)}</b></td><td>약 ${c.cm}cm</td><td>${c.min}~${c.max}명</td><td>${esc(c.note)}</td></tr>`).join('')}</tbody></table></div>` : ''}
+  ${g.table ? tableHtml(g.table) : ''}
+  ${low.length ? `<h2>당도 1~2단계 메뉴 ${low.length}가지</h2>${tableHtml({ head: ['메뉴', '당도', '분류', '한 줄 설명'], rows: low.map((m) => [m.ko, `${m.sw}/5`, catLabel(m.cat), m.line]) })}` : ''}
   ${g.sections.map((s) => `<h2>${esc(s.h)}</h2>${s.p.map((p) => `<p>${esc(p)}</p>`).join('')}`).join('')}
   ${g.tool ? `<p><a class="btn red" href="${g.tool}">${g.tool.startsWith('/play') ? '바로 써 보기' : '관련 페이지 보기'} ›</a></p>` : ''}
   ${faqHtml(g.faq)}
   <h2>함께 보면 좋은 메뉴</h2>${mgrid(g.menu.map((k) => bySlug[k]))}
-  <h2>다른 글</h2><div class="gd-grid">${GUIDES.filter((x) => x.slug !== g.slug).slice(0, 4).map(gdCard).join('')}</div>
+  <h2>다른 글</h2><div class="gd-grid">${near.map(gdCard).join('')}</div>
 </article></div>`;
-  return { path: `/guide/${g.slug}`, html: sitePage({ path: `/guide/${g.slug}`, title: g.title, desc: g.short.slice(0, 150), body, active: 'guide', app: 'guide', ogType: 'article', image: img(g.img), jsonld: [crumbLd(items), faqLd(g.faq), { '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.desc, inLanguage: 'ko', datePublished: g.updated, dateModified: g.updated, mainEntityOfPage: `${BASE}/guide/${g.slug}`, image: `${BASE}${img(g.img)}`, author: { '@type': 'Organization', name: '당충전 편집부', url: `${BASE}/about` }, publisher: { '@type': 'Organization', name: '당충전', logo: { '@type': 'ImageObject', url: `${BASE}/img/icon-512.png` } } }] }) };
+  return { path: `/guide/${g.slug}`, html: sitePage({ path: `/guide/${g.slug}`, title: g.title, desc: g.short.slice(0, 150), body, active: 'guide', app: 'guide', ogType: 'article', image: img(g.img), published: g.updated, imageAlt: photoName[g.img] || g.title, jsonld: [crumbLd(items), faqLd(g.faq), articleLd({ path: `/guide/${g.slug}`, title: g.title, desc: g.desc, image: img(g.img), published: g.updated, about: { '@type': 'Thing', name: g.title.split(' — ')[0] } })] }) };
 }
 
 // ───────── 검색·신청·소개·약속 ─────────
 function searchPage() {
-  const data = { items: compact(), shops: SHOPS.map((s) => [s.slug, s.name, s.city, s.known]), guides: GUIDES.map((g) => [g.slug, g.title, g.desc]), aka: Object.fromEntries(MENU.filter((m) => m.aka.length).map((m) => [m.slug, `${m.aka.join(' ')} ${m.en}`])) };
+  const data = { items: compact(), shops: SHOPS.map((s) => [s.slug, s.name, s.city, s.known]), guides: GUIDES.map((g) => [g.slug, g.title, g.desc]), words: GLOSSARY.map((g) => [g.id, `${g.name}${g.aka.length ? `(${g.aka.join(', ')})` : ''}`, g.text, g.en]), aka: Object.fromEntries(MENU.filter((m) => m.aka.length).map((m) => [m.slug, `${m.aka.join(' ')} ${m.en}`])) };
   return { path: '/search', html: sitePage({ path: '/search', title: '검색', desc: '당충전에서 디저트, 가게, 글을 찾아요.', active: '', app: 'search', noindex: true, data, body: `<div class="wrap mid"><header class="page-h"><h1>검색</h1></header><form class="hsearch wide" id="sform" role="search">${icon('search')}<input id="sq" name="q" type="search" placeholder="디저트, 가게, 궁금한 것" autocomplete="off" aria-label="검색어"><button class="btn red">찾기</button></form><div class="chips" id="shot"></div><div id="sres"></div></div>` }) };
 }
 function requestPage() {
@@ -303,7 +351,7 @@ function aboutPage() {
   <h2>운영 정보</h2><div class="tbl"><table><tbody><tr><th>상호</th><td>${esc(SITE.operator.company)}</td></tr><tr><th>대표</th><td>${esc(SITE.operator.ceo)}</td></tr><tr><th>사업자등록번호</th><td>${esc(SITE.operator.bizNo)}</td></tr><tr><th>주소</th><td>${esc(SITE.operator.address)}</td></tr><tr><th>문의</th><td><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></td></tr></tbody></table></div>
   ${faqHtml(faq)}
 </article></div>`;
-  return { path: '/about', html: sitePage({ path: '/about', title: '당충전 소개 — 메뉴 단위로 정리하는 디저트 순위·큐레이션', desc: '당충전이 무엇을 하는지, 순위를 어떻게 정하는지, 사진과 자료를 어떻게 만들었는지 소개해요.', body, active: '', app: 'about', jsonld: [crumbLd(items), faqLd(faq), orgLd()] }) };
+  return { path: '/about', html: sitePage({ path: '/about', title: '당충전 소개 — 메뉴 단위로 정리하는 디저트 순위·큐레이션', desc: '당충전이 무엇을 하는지, 순위를 어떻게 정하는지, 사진과 자료를 어떻게 만들었는지 소개해요.', body, active: '', app: 'about', jsonld: [crumbLd(items), pageLd('/about', '당충전 소개', '당충전이 하는 일과 운영 원칙', 'AboutPage'), faqLd(faq), orgLd()] }) };
 }
 function policies() {
   const shell = (path, title, inner, desc) => ({ path, html: sitePage({ path, title, desc, active: '', app: 'policy', body: `<div class="wrap mid">${crumbs([['/', '홈'], [path, title]])}<article class="doc policy-doc"><header class="ghead"><h1>${esc(title)}</h1><p class="by">시행 ${SITE.policyDate}</p></header>${inner}</article></div>` }) });
@@ -312,7 +360,7 @@ function policies() {
     shell('/policy', '순위·편집 원칙', `
 <h2>순위</h2><ul class="tips"><li>디저트 순위는 회원의 ‘먹어봤어요’ 도장(2점), ‘먹고 싶어요’ 찜(1점), 디저트 월드컵 우승(3점)을 더한 충전 지수로 정해요.</li><li>금전이나 협찬을 받고 순위를 올리거나 내리지 않아요.</li><li>같은 사람이 반복해 점수를 올리는 행위가 확인되면 그 점수를 빼요.</li><li>기준을 바꾸면 순위 페이지에 날짜와 내용을 적어요.</li></ul>
 <h2>편집</h2><ul class="tips"><li>메뉴의 유행 시기와 배경은 언론 보도, 공공기관·관광청 자료, 원본 게시물을 확인해 적어요.</li><li>사진은 당충전이 AI로 재현한 편집 이미지이고, 페이지마다 그 사실을 밝혀요.</li><li>‘이름난 가게’는 순위가 아닌 소개예요. 사실과 다른 내용은 제보를 받아 고쳐요.</li><li>광고와 제휴 콘텐츠에는 ‘광고’ 표시를 붙여요.</li><li>운영자가 관계된 매장(예: 밍글 무인디저트카페)은 순위·추천 대상에서 빼거나 관계를 밝혀요.</li></ul>
-<h2>커뮤니티</h2><ul class="tips"><li>직접 먹어 본 경험을 적어 주세요. 대가를 받고 쓴 글은 그 사실을 밝혀야 해요.</li><li>욕설·비방·차별 표현, 연락처, 광고성 도배는 가려져요.</li><li>가게에 대한 허위 사실이나 근거 없는 비방은 지워질 수 있어요.</li></ul>`, '당충전이 순위를 정하고 글을 쓰는 기준'),
+<h2>커뮤니티</h2><ul class="tips"><li>직접 먹어 본 경험을 적어 주세요. 대가를 받고 쓴 글은 그 사실을 밝혀야 해요.</li><li>욕설·비방·차별 표현, 연락처, 광고성 도배는 가려져요.</li><li>가게에 대한 허위 사실이나 근거 없는 비방은 지워질 수 있어요.</li></ul>`, '당충전이 디저트 순위를 정하고 글과 사진을 만드는 기준, 광고와 제휴를 다루는 방법, 커뮤니티 운영 원칙을 공개해요.'),
     shell('/policy/terms', '이용약관', `
 <h2>1. 목적</h2><p>이 약관은 ${esc(o.company)}(이하 ‘회사’)가 운영하는 당충전(이하 ‘서비스’)의 이용 조건을 정해요.</p>
 <h2>2. 회원가입과 탈퇴</h2><p>만 14세 이상이면 이메일, 카카오, 구글 계정으로 가입할 수 있어요. 회원은 언제든 ‘내 것’ 화면에서 탈퇴할 수 있고, 탈퇴하면 포인트·등급·뱃지·도장 기록이 지워져요. 작성한 글과 댓글은 탈퇴 전에 직접 지워 주세요.</p>
@@ -320,7 +368,7 @@ function policies() {
 <h2>4. 게시물</h2><p>회원이 쓴 글의 권리는 회원에게 있어요. 회사는 서비스 운영과 소개를 위해 게시물을 서비스 안에서 보여 줄 수 있어요. 법령이나 ‘순위·편집 원칙’에 어긋나는 게시물은 가리거나 지울 수 있어요.</p>
 <h2>5. 정보의 성격</h2><p>서비스의 메뉴 정보, 당도 표시, 가게 소개는 참고용이에요. 영업 시간, 가격, 재고, 알레르기 성분은 가게나 제조사에 직접 확인해 주세요. 사진은 AI로 재현한 편집 이미지예요.</p>
 <h2>6. 책임의 한계</h2><p>회사는 무료로 제공하는 서비스에 대해 법령이 허용하는 범위에서 책임을 제한해요. 회원 사이, 회원과 가게 사이의 일에는 관여하지 않아요.</p>
-<h2>7. 문의</h2><p><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></p>`, '당충전 이용약관'),
+<h2>7. 문의</h2><p><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></p>`, '당충전 회원가입과 탈퇴, 포인트와 등급, 게시물, 정보의 성격과 책임 범위를 정한 이용약관이에요.'),
     shell('/policy/privacy', '개인정보 처리방침', `
 <h2>1. 수집하는 정보</h2><div class="tbl"><table><thead><tr><th>구분</th><th>항목</th><th>목적</th><th>보관</th></tr></thead><tbody>
 <tr><td>이메일 가입</td><td>이메일, 비밀번호(암호화), 닉네임</td><td>회원 식별, 로그인</td><td>탈퇴 때까지</td></tr>
@@ -328,11 +376,12 @@ function policies() {
 <tr><td>활동 기록</td><td>도장·찜, 포인트, 뱃지, 퀴즈 기록, 글·댓글</td><td>등급·순위·커뮤니티 운영</td><td>탈퇴 때까지(포인트 내역 180일)</td></tr>
 <tr><td>신청·제보</td><td>이름, 전화번호 또는 이메일, 신청 내용</td><td>상담과 답변</td><td>처리 뒤 1년</td></tr>
 <tr><td>방문 기록</td><td>임의로 만든 방문자 번호, 본 페이지, 유입 경로, 기기 종류, 나라</td><td>이용 통계</td><td>400일</td></tr></tbody></table></div>
+<p>방문 통계는 운영자가 함께 쓰는 통계 서버(choisijun.com)에도 모여요. 임의로 만든 방문자 번호, 본 페이지 주소, 들어온 사이트의 도메인, 머문 시간, 전화·예약 링크를 누른 횟수만 보내고 이름·연락처·입력한 내용은 보내지 않아요.</p>
 <p>만 14세 미만의 가입은 받지 않아요. 주민등록번호 같은 고유식별정보와 결제 정보는 수집하지 않아요.</p>
 <h2>2. 제3자 제공과 위탁</h2><p>개인정보를 외부에 팔거나 넘기지 않아요. 서비스는 Cloudflare(미국)의 서버와 데이터베이스에서 돌아가고, 비밀번호 재설정 메일을 보낼 때 메일 발송 서비스를 쓸 수 있어요.</p>
 <h2>3. 쿠키와 기기 저장</h2><p>로그인 유지를 위한 쿠키와, 방문 통계를 위한 임의의 방문자 번호를 브라우저에 저장해요. 광고 추적 쿠키는 쓰지 않아요.</p>
 <h2>4. 이용자의 권리</h2><p>‘내 것’ 화면에서 내 정보를 보고 고치고 탈퇴할 수 있어요. 그 밖의 열람·정정·삭제 요청은 아래 주소로 보내 주세요.</p>
-<h2>5. 책임자</h2><p>${esc(o.company)} · ${esc(o.ceo)} · <a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></p>`, '당충전 개인정보 처리방침'),
+<h2>5. 책임자</h2><p>${esc(o.company)} · ${esc(o.ceo)} · <a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></p>`, '당충전이 어떤 개인정보를 왜 모으고 얼마나 보관하는지, 이용자가 어떤 권리를 갖는지 적은 개인정보 처리방침이에요.'),
   ];
 }
 function misc() {
@@ -344,9 +393,9 @@ function misc() {
 }
 
 export function allPages() {
-  return [home(), menuIndex(), ...MENU.map(itemPage), ...SETS.map(setPage), seasonPage(), rankPage(), shopPage(), guideIndex(), ...GUIDES.map(guidePage), searchPage(), requestPage(), aboutPage(), ...policies(), ...playPages(), ...memberPages(), ...i18nPages(), ...misc()];
+  return [home(), menuIndex(), ...MENU.map(itemPage), ...SETS.map(setPage), seasonPage(), rankPage(), shopPage(), guideIndex(), ...GUIDES.map(guidePage), glossaryPage(), searchPage(), requestPage(), aboutPage(), ...policies(), ...playPages(), ...memberPages(), ...i18nPages(), ...misc()];
 }
 export function indexable() {
-  return ['/', '/menu', ...MENU.map((m) => `/menu/${m.slug}`), ...SETS.map((s) => s.path), '/season', '/rank', '/shop', '/guide', ...GUIDES.map((g) => `/guide/${g.slug}`), '/play', ...PLAY_LIST.map((p) => p.path), '/request', '/about', '/policy', ...memberIndexable(), ...i18nIndexable()];
+  return ['/', '/menu', ...MENU.map((m) => `/menu/${m.slug}`), ...SETS.map((s) => s.path), '/season', '/rank', '/shop', '/guide', ...GUIDES.map((g) => `/guide/${g.slug}`), '/glossary', '/play', ...PLAY_LIST.map((p) => p.path), '/request', '/about', '/policy', '/policy/terms', '/policy/privacy', ...memberIndexable(), ...i18nIndexable()];
 }
 export { BOARDS };

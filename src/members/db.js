@@ -99,7 +99,8 @@ export const all = async (env, sql, ...args) => (await env.DB.prepare(sql).bind(
 export const run = (env, sql, ...args) => env.DB.prepare(sql).bind(...args).run();
 
 // 설정값(가입 받기, 공지 띠, 추가 금칙어 등)
-const DEFAULTS = { signup: 'on', community: 'on', banner: '', words: '' };
+// v_* 는 검색엔진 소유 확인 값(관리 화면 → 검색 노출에서 넣음)
+const DEFAULTS = { signup: 'on', community: 'on', banner: '', words: '', v_google: '', v_naver: '', v_bing: '', v_daum: '' };
 let settingsCache = null;
 let settingsAt = 0;
 export async function getSettings(env, fresh = false) {

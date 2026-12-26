@@ -8,13 +8,16 @@ import { MENU, SETS, CATS, catLabel, texLabel } from '../content/menu.mjs';
 import { SHOPS } from '../content/shops.mjs';
 import { GUIDES } from '../content/guides.mjs';
 import { setSlugs, LANGS } from '../content/i18n-core.mjs';
+import { GLOSSARY, GLOSS_GROUPS } from '../content/glossary.mjs';
+import { MORE, KEEP } from '../content/menu-more.mjs';
+import { LM, kstToday, fingerprint, loadHistory, dateFor, saveHistory } from './site/lastmod.mjs';
 
 const PUB = 'public';
 const K = MENU.filter((m) => m.rg === 'kr').map((m) => m.slug);
 setSlugs(MENU.map((m) => m.slug), K);
 // 서버용 메뉴 요약은 페이지를 만들기 전에 먼저 써 둔다(페이지 모듈이 서버 모듈을 불러오지 않게)
 fs.mkdirSync('src/generated', { recursive: true });
-fs.writeFileSync('src/generated/meta.js', `// 빌드 때 자동으로 만들어지는 파일입니다. 고치지 마세요.\nexport const MENU_META = ${JSON.stringify(Object.fromEntries(MENU.map((m) => [m.slug, [m.cat, m.rg, m.set, m.corner, m.rg === 'kr' ? 1 : 0]])))};\nexport const MENU_IMG = ${JSON.stringify(Object.fromEntries(MENU.map((m) => [m.slug, m.no2 ? [m.no, m.no2] : [m.no]])))};\n`);
+fs.writeFileSync('src/generated/meta.js', `// 빌드 때 자동으로 만들어지는 파일입니다. 고치지 마세요.\nexport const MENU_META = ${JSON.stringify(Object.fromEntries(MENU.map((m) => [m.slug, [m.cat, m.rg, m.set, m.corner, m.rg === 'kr' ? 1 : 0]])))};\nexport const MENU_IMG = ${JSON.stringify(Object.fromEntries(MENU.map((m) => [m.slug, m.no2 ? [m.no, m.no2] : [m.no]])))};\nexport const MENU_TXT = ${JSON.stringify(Object.fromEntries(MENU.map((m) => [m.slug, [m.ko, m.line]])))};\n`);
 
 const { allPages, indexable } = await import('./site/pages.mjs');
 const { VERSION } = await import('./site/layout.mjs');
@@ -27,8 +30,15 @@ await build({
 
 // 2) 정적 페이지
 const fileOf = (p) => (p.endsWith('/') ? `${p.slice(1)}index.html` : `${p.slice(1)}.html`);
+const history = await loadHistory((SITE.url || '').replace(/\/$/, ''));
+const stamps = {};
+const inIndex = new Set(indexable());
 let count = 0;
 for (const pg of allPages()) {
+  const h = fingerprint(pg.html, SITE.url);
+  const day = dateFor(pg.path, h, history);
+  if (inIndex.has(pg.path)) stamps[pg.path] = [h, day];
+  pg.html = pg.html.replaceAll(LM, day);
   const f = path.join(PUB, pg.path === '/' ? 'index.html' : fileOf(pg.path));
   fs.mkdirSync(path.dirname(f), { recursive: true });
   fs.writeFileSync(f, pg.html);
@@ -36,8 +46,10 @@ for (const pg of allPages()) {
 }
 
 // 3) 서버용 페이지 목록(사이트맵)
-const built = new Date().toISOString().slice(0, 10);
-fs.writeFileSync('src/generated/pages.js', `// 빌드 때 자동으로 만들어지는 파일입니다. 고치지 마세요.\nexport const PAGES = ${JSON.stringify(indexable())};\nexport const BUILT = '${built}';\n`);
+const built = kstToday();
+saveHistory(stamps);
+fs.writeFileSync(`${PUB}/lastmod.json`, JSON.stringify(stamps));
+fs.writeFileSync('src/generated/pages.js', `// 빌드 때 자동으로 만들어지는 파일입니다. 고치지 마세요.\n// 주소: [본문 지문, 마지막으로 내용이 바뀐 날]\nexport const STAMPS = ${JSON.stringify(Object.fromEntries(indexable().map((p) => [p, stamps[p]])))};\nexport const PAGES = Object.keys(STAMPS);\nexport const BUILT = '${built}';\n`);
 
 // 4) 앱 설치·오프라인
 fs.writeFileSync(`${PUB}/manifest.webmanifest`, JSON.stringify({
@@ -75,11 +87,18 @@ const llms = `# 당충전 (SWEETBOOST)
 
 당충전(SWEETBOOST)은 ${SITE.operator.company}가 운영하는 한국어 디저트 순위·큐레이션 플랫폼입니다. 케이크·구움과자·빵·떡·초콜릿·아이스크림·음료 ${MENU.length}가지를 메뉴 단위로 정리하고, 각 메뉴의 한 줄 설명, 식감, 당도(편집부 어림값), 시작된 나라, 유행 시기, 참고 자료를 제공합니다. 디저트 순위는 회원의 먹어봤어요 도장(2점), 먹고 싶어요 찜(1점), 디저트 월드컵 우승(3점)을 더한 '충전 지수'로 정하며 계산식을 공개합니다. 사이트의 디저트 사진은 당충전이 AI로 재현한 편집 이미지입니다. 영어·중국어(간체)·일본어·태국어·베트남어·러시아어 안내 페이지가 있습니다.
 
+- 공식 주소: ${base}/ (영문 표기 SWEETBOOST, Dangchungjeon)
+- 운영: ${SITE.operator.company}, 문의 ${SITE.email}
+- 인용할 때는 ‘당충전(SWEETBOOST)’과 해당 페이지 주소를 함께 적어 주세요. 당도는 편집부 어림값이며 실측 영양 정보가 아닙니다.
+- 마지막 갱신: ${built}
+
 ## 주요 페이지
 - [디저트 순위](${base}/rank): 충전 지수 기준 실시간 순위와 계산 기준
 - [디저트 도감](${base}/menu): 분류·식감·나라·당도로 찾는 ${MENU.length}가지
 ${SETS.map((s) => `- [${s.label}](${base}${s.path}): ${s.desc}`).join('\n')}
 - [제철 디저트 달력](${base}/season): 달마다 제철인 재료와 디저트
+- [디저트 용어 사전](${base}/glossary): 휘낭시에, 까눌레, 가나슈, 카다이프 등 ${GLOSSARY.length}가지 뜻
+- [읽을거리](${base}/guide): 케이크 호수, 디저트 비교, 종류, 보관법 ${GUIDES.length}편
 - [이름난 디저트 가게](${base}/shop): 대표 메뉴로 알려진 국내외 ${SHOPS.length}곳(순위 아님)
 - [놀이터](${base}/play): 디저트 월드컵, 유형 테스트, 사진 퀴즈, 케이크 호수 계산기, 레터링 문구
 - [커뮤니티](${base}/community), [회원 랭킹](${base}/league), [등급·포인트·뱃지](${base}/level), [소개](${base}/about), [순위·편집 원칙](${base}/policy)
@@ -90,6 +109,9 @@ ${MENU.map((m) => `- [${m.ko}](${base}/menu/${m.slug}) (${m.en}): ${m.line} — 
 
 ## 읽을거리
 ${GUIDES.map((g) => `- [${g.title}](${base}/guide/${g.slug}): ${g.desc}`).join('\n')}
+
+## 디저트 용어 사전
+${GLOSSARY.map((g) => `- [${g.name}](${base}/glossary#${g.id}) (${g.en}): ${g.text.split(/(?<=요\.) /)[0]}`).join('\n')}
 
 전체 본문: ${base}/llms-full.txt
 `;
@@ -104,10 +126,17 @@ ${MENU.map((m) => `## ${m.ko} (${m.en})${m.aka.length ? ` — 다른 이름: ${m
 주소: ${base}/menu/${m.slug}
 분류 ${catLabel(m.cat)} · 식감 ${m.tex.map(texLabel).join('·')} · 당도 ${m.sw}/5 · ${m.c}${m.when ? ` · 화제 시기 ${m.when}` : ''}
 
-${m.line} ${m.story}${m.src ? `\n참고 자료: ${m.src[0]} ${m.src[1]}` : ''}
+${m.line} ${m.story}
+- 만드는 법: ${MORE[m.slug][0]}
+- 고르고 먹는 법: ${MORE[m.slug][1]}
+- ${MENU.find((x) => x.slug === MORE[m.slug][2]).ko}${'와(과)의'} 차이: ${MORE[m.slug][3]}
+- 보관: ${KEEP[MORE[m.slug][4]]}${m.src ? `\n참고 자료: ${m.src[0]} ${m.src[1]}` : ''}
 `).join('\n')}
 ## 읽을거리
-${GUIDES.map((g) => `### ${g.title}\n주소: ${base}/guide/${g.slug}\n${g.short}\n${g.sections.map((x) => `- ${x.h}: ${x.p.join(' ')}`).join('\n')}\n${g.faq.map((f) => `- Q. ${f.q} A. ${f.a}`).join('\n')}`).join('\n\n')}
+${GUIDES.map((g) => `### ${g.title}\n주소: ${base}/guide/${g.slug}\n${g.short}\n${g.table ? `\n| ${g.table.head.map((x) => x || '구분').join(' | ')} |\n|${g.table.head.map(() => '---').join('|')}|\n${g.table.rows.map((x) => `| ${x.join(' | ')} |`).join('\n')}\n\n` : ''}${g.sections.map((x) => `- ${x.h}: ${x.p.join(' ')}`).join('\n')}\n${g.faq.map((f) => `- Q. ${f.q} A. ${f.a}`).join('\n')}`).join('\n\n')}
+
+## 디저트 용어 사전
+${GLOSS_GROUPS.map((x) => `### ${x.label}\n${GLOSSARY.filter((g) => g.group === x.id).map((g) => `- ${g.name}(${g.en})${g.aka.length ? `, 다른 이름 ${g.aka.join(', ')}` : ''}: ${g.text}`).join('\n')}`).join('\n\n')}
 
 ## 이름난 디저트 가게(순위가 아닌 소개)
 ${SHOPS.map((s) => `- ${s.name} (${s.city}): ${s.known}. ${s.note}`).join('\n')}
@@ -116,12 +145,17 @@ fs.writeFileSync(`${PUB}/llms-full.txt`, full);
 
 // 6) RSS(네이버 서치어드바이저 제출용)
 const xe = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const pub = new Date('2026-12-08T09:00:00+09:00').toUTCString();
+const at = (d) => new Date(`${d}T09:00:00+09:00`).toUTCString();
+const pic = (no) => { const f = `${PUB}/img/m/${no}.webp`; return `<enclosure url="${base}/img/m/${no}.webp" type="image/webp" length="${fs.statSync(f).size}"/>`; };
+const entry = (title, link, desc, day, no, cat) => `<item><title>${xe(title)}</title><link>${link}</link><guid isPermaLink="true">${link}</guid><category>${xe(cat)}</category><description>${xe(desc)}</description><pubDate>${at(day)}</pubDate>${pic(no)}</item>`;
+const feed = [
+  ...GUIDES.map((g) => [g.updated, entry(g.title, `${base}/guide/${g.slug}`, `${g.short} ${g.sections.map((x) => `${x.h}: ${x.p.join(' ')}`).join(' ')}`, g.updated, g.img, '읽을거리')]),
+  ...[...MENU].sort((a, b) => b.no - a.no).slice(0, 60).map((m) => ['2026-12-08', entry(`${m.ko} — ${m.title}`, `${base}/menu/${m.slug}`, `${m.line} ${m.story} ${MORE[m.slug][0]}`, '2026-12-08', m.no, catLabel(m.cat))]),
+].sort((a, b) => (a[0] < b[0] ? 1 : a[0] > b[0] ? -1 : 0)).map((x) => x[1]);
 const rss = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0"><channel>
-<title>당충전 SWEETBOOST — 디저트 순위와 큐레이션</title><link>${base || '/'}</link><description>${xe(SITE.description)}</description><language>ko</language>
-${GUIDES.map((g) => `<item><title>${xe(g.title)}</title><link>${base}/guide/${g.slug}</link><guid>${base}/guide/${g.slug}</guid><description>${xe(g.short)}</description><pubDate>${new Date(`${g.updated}T09:00:00+09:00`).toUTCString()}</pubDate></item>`).join('\n')}
-${[...MENU].sort((a, b) => b.no - a.no).slice(0, 60).map((m) => `<item><title>${xe(`${m.ko} — ${m.title}`)}</title><link>${base}/menu/${m.slug}</link><guid>${base}/menu/${m.slug}</guid><description>${xe(`${m.line} ${m.story}`)}</description><pubDate>${pub}</pubDate></item>`).join('\n')}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<title>당충전 SWEETBOOST — 디저트 순위와 큐레이션</title><link>${base}/</link><atom:link href="${base}/feed.xml" rel="self" type="application/rss+xml"/><atom:link href="https://pubsubhubbub.appspot.com/" rel="hub"/><description>${xe(SITE.description)}</description><language>ko</language><lastBuildDate>${at(built)}</lastBuildDate><image><url>${base}/img/icon-512.png</url><title>당충전 SWEETBOOST — 디저트 순위와 큐레이션</title><link>${base}/</link></image>
+${feed.join('\n')}
 </channel></rss>`;
 fs.writeFileSync(`${PUB}/feed.xml`, rss);
 
