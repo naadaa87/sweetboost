@@ -7,6 +7,14 @@ compatibility_date = "2025-09-01"
 # 대시보드에서 넣은 값을 배포할 때 지우지 않도록
 keep_vars = true
 
+# 정식 도메인. 배포할 때 DNS 레코드와 인증서가 자동으로 만들어집니다(도메인이 같은 Cloudflare 계정에 있어야 해요).
+routes = [
+  { pattern = "sweetboost.life", custom_domain = true },
+  { pattern = "www.sweetboost.life", custom_domain = true },
+]
+# 예전 주소(workers.dev)도 살려 둡니다.
+workers_dev = true
+
 # 화면 파일(public 폴더). 없는 주소는 서버가 404.html 을 보여 줍니다.
 [assets]
 directory = "./public"
