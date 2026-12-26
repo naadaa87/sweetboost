@@ -1,6 +1,6 @@
 // 당충전 오프라인 지원 — 빌드 때 자동으로 만들어집니다.
-const CACHE = 'sweet-my4ispty';
-const PRE = ["/","/menu","/rank","/play","/offline","/css/base.css?v=my4ispty","/css/pan.css?v=my4ispty","/css/pan2.css?v=my4ispty","/css/sweet.css?v=my4ispty","/js/site.js?v=my4ispty"];
+const CACHE = 'sweet-my4iwazi';
+const PRE = ["/","/menu","/rank","/play","/offline","/css/base.css?v=my4iwazi","/css/pan.css?v=my4iwazi","/css/pan2.css?v=my4iwazi","/css/sweet.css?v=my4iwazi","/js/site.js?v=my4iwazi"];
 const SKIP = /^\/(api|admin|auth|me|login|join|community)(\/|$)/;
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => Promise.all(PRE.map((u) => c.add(u).catch(() => {})))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
