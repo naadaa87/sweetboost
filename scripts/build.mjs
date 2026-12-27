@@ -53,11 +53,11 @@ fs.writeFileSync('src/generated/pages.js', `// 빌드 때 자동으로 만들어
 
 // 4) 앱 설치·오프라인
 fs.writeFileSync(`${PUB}/manifest.webmanifest`, JSON.stringify({
-  name: '당충전 SWEETBOOST — 디저트 순위와 큐레이션', short_name: '당충전', description: SITE.description, start_url: '/?src=app', scope: '/', display: 'standalone', background_color: '#fbf8f3', theme_color: '#d7263d', lang: 'ko',
+  name: '당충전 SWEETBOOST — 디저트 순위와 큐레이션', short_name: '당충전', description: SITE.description, start_url: '/?src=app', scope: '/', display: 'standalone', background_color: '#ffffff', theme_color: '#ff6351', lang: 'ko',
   icons: [{ src: '/img/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/img/icon-512.png', sizes: '512x512', type: 'image/png' }, { src: '/img/icon-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }],
   shortcuts: [{ name: '디저트 순위', url: '/rank' }, { name: '디저트 도감', url: '/menu' }, { name: '오늘의 한입 뽑기', url: '/play/today' }],
 }, null, 2));
-const pre = ['/', '/menu', '/rank', '/play', '/offline', `/css/base.css?v=${VERSION}`, `/css/pan.css?v=${VERSION}`, `/css/pan2.css?v=${VERSION}`, `/css/sweet.css?v=${VERSION}`, `/js/site.js?v=${VERSION}`];
+const pre = ['/', '/menu', '/rank', '/play', '/offline', `/css/base.css?v=${VERSION}`, `/css/pan.css?v=${VERSION}`, `/css/pan2.css?v=${VERSION}`, `/css/sweet.css?v=${VERSION}`, `/js/site.js?v=${VERSION}`, ...['coral','coral-catalog','coral-interact'].map(n=>`/css/${n}.css?v=${VERSION}`), '/img/coral/mark.svg','/img/coral/cover0.webp','/img/coral/pretendard.woff2'];
 fs.writeFileSync(`${PUB}/sw.js`, `// 당충전 오프라인 지원 — 빌드 때 자동으로 만들어집니다.
 const CACHE = 'sweet-${VERSION}';
 const PRE = ${JSON.stringify(pre)};

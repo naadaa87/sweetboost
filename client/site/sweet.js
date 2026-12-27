@@ -129,42 +129,115 @@ export async function initHome() {
 
 // ───────── 도감 ─────────
 export async function initMenu() {
-  const f = { cat: '', tex: '', rg: '', sw: '', mine: '' };
-  const q = new URLSearchParams(location.search);
-  ['cat', 'tex', 'rg', 'sw'].forEach((k) => { if (q.get(k)) f[k] = q.get(k); });
-  const cards = $$('.mgrid .mcard');
   const input = $('#mq');
+  const group = $('#filters');
+  if (!input || !group || !$('[data-choice="sort"]',group)) return;
+  const choices = $$('[data-choice]',group);
+  const tabs = $$('.cc-cats [data-v]',group);
+  const container = $('#main .mgrid');
+  const cards = $$('.mcard[data-name]', container);
+  const url = new URL(location.href);
+  const query = url.searchParams;
+  const heading = $('#main h1'), note = $('#main .sbCover p'), photo = $('#main .sbArt img:nth-child(2)');
+  const initial = [heading?.textContent, note?.textContent, photo?.getAttribute('src')];
+  const category = query.get('cat') || url.hash.slice(1);
+  let active = tabs.find((tab) => tab.dataset.v === category) || tabs[0];
   let mine = null;
-  const apply = () => {
-    const kw = (input.value || '').trim().toLowerCase();
+  let lastSort = '';
+  const names = cards.map((card) => {
+    const name = card.dataset.name.replace(/\s/g,'');
+    return [name,cho(name)];
+  });
+  input.value = query.get('q') || '';
+  for (const choice of choices) {
+    const value = query.get(choice.dataset.choice);
+    if ([...choice.options].some(opt => opt.value === value)) choice.value = value;
+  }
+  function choose(tab) {
+    active = tab;
+    for (const x of tabs) x.setAttribute('aria-pressed', String(tab === x));
+    const bar = tab.parentElement;
+    const left = tab.getBoundingClientRect().left - bar.getBoundingClientRect().left;
+    if (left < 0 || left+tab.offsetWidth > bar.clientWidth) bar.scrollLeft += left-16;
+    if (heading) heading.textContent = tab.dataset.v ? tab.textContent : initial[0];
+    if (note) note.textContent = tab.dataset.note || initial[1];
+    if (photo && initial[2]) photo.src = tab.dataset.img || initial[2];
+  }
+  function apply(sync = true) {
+    const f = Object.fromEntries(choices.map(el => [el.dataset.choice,el.value]));
+    f.cat = active.dataset.v;
+    f.q = input.value.trim();
+    const kw = f.q.toLowerCase().replace(/\s/g,'');
+    const field = /^[ㄱ-ㅎ]+$/.test(kw) ? 1 : 0;
     let n = 0;
-    cards.forEach((c) => {
+    cards.forEach((c,i) => {
       const d = c.dataset;
       const sw = Number(d.sw);
-      let ok = (!f.cat || d.cat === f.cat) && (!f.tex || d.tex.split(' ').includes(f.tex)) && (!f.rg || d.rg === f.rg) && (!f.sw || (f.sw === 'low' ? sw <= 2 : f.sw === 'mid' ? sw === 3 : sw >= 4)) && (!kw || d.name.includes(kw));
+      const sweet = !f.sw || (f.sw === 'low' ? sw <= 2 : f.sw === 'mid' ? sw === 3 : f.sw === 'high' ? sw >= 4 : sw === +f.sw);
+      let ok = sweet && (!f.cat || d.cat === f.cat) && (!f.tex || d.tex.split(' ').includes(f.tex)) && (!f.rg || d.rg === f.rg) && (!kw || names[i][field].includes(kw));
       if (ok && f.mine && mine) ok = f.mine === 'ate' ? mine.ate.includes(d.slug) : f.mine === 'want' ? mine.want.includes(d.slug) : !mine.ate.includes(d.slug);
       c.hidden = !ok;
       if (ok) n++;
     });
-    $('#mcount').textContent = `${n}가지`;
+    if (lastSort !== f.sort) {
+      const ordered = [...cards];
+      if (f.sort === 'name') ordered.sort((a,b) => a.dataset.name.localeCompare(b.dataset.name,'ko'));
+      if (f.sort === 'sweet' || f.sort === 'plain') ordered.sort((a,b) => (a.dataset.sw-b.dataset.sw)*(f.sort === 'sweet' ? -1 : 1));
+      container.append(...ordered);
+      lastSort = f.sort;
+    }
+    $('#mcount').textContent = `${n}가지 메뉴`;
     $('#mempty').hidden = n > 0;
-    $$('#filters .chip').forEach((b) => b.setAttribute('aria-pressed', String((f[b.dataset.f] || '') === b.dataset.v)));
-  };
-  $('#filters').addEventListener('click', async (e) => {
-    const b = e.target.closest('.chip');
-    if (!b) return;
-    const g = b.dataset.f;
-    if (g === 'mine') {
-      if (!(await needLogin('로그인하면 먹어 본 메뉴와 찜한 메뉴만 골라 볼 수 있어요.'))) return;
-      f.mine = f.mine === b.dataset.v ? '' : b.dataset.v;
-    } else f[g] = b.dataset.v;
+    if (sync) {
+      for (const [key,value] of Object.entries(f)) if (value) query.set(key,value); else query.delete(key);
+      if (tabs.some(t => t.dataset.v === url.hash.slice(1))) url.hash = '';
+      history.replaceState(history.state,'',url.toString());
+    }
+  }
+  const record = $('[data-choice="mine"]',group);
+  group.addEventListener('click', (e) => {
+    const tab = e.target.closest('[data-v]');
+    if (tab) choose(tab);
+    else if (e.target.closest('.cc-reset')) {
+      choose(tabs[0]);
+      for (const choice of choices) choice.value = '';
+      input.value = '';
+    } else return;
     apply();
   });
-  input.addEventListener('input', apply);
-  apply();
+  group.addEventListener('change', async (e) => {
+    if (e.target === record && record.value) {
+      const result = await stats();
+      mine = result.mine;
+      if (!mine && record.value) {
+        record.value = '';
+        await needLogin('로그인하면 먹어 본 메뉴와 찜한 메뉴만 골라 볼 수 있어요.');
+      }
+    }
+    apply();
+  });
+  input.addEventListener('input', () => apply());
+  document.addEventListener('coral:refresh',e=>{
+    mine = e.detail.mine;
+    if (mine) {
+      cards.forEach(c=>c.classList.toggle('want',mine.want.includes(c.dataset.slug)));
+      if (record.value) apply(false);
+    }
+  });
+  choose(active);
+  apply(false);
   const r = await stats();
   mine = r.mine;
-  if (mine) cards.forEach((c) => { if (mine.ate.includes(c.dataset.slug)) c.classList.add('ate'); if (mine.want.includes(c.dataset.slug)) c.classList.add('want'); });
+  if (mine) {
+    cards.forEach((c) => {
+      if (mine.ate.includes(c.dataset.slug)) c.classList.add('ate');
+      if (mine.want.includes(c.dataset.slug)) c.classList.add('want');
+    });
+    if (record.value) apply(false);
+  } else if (record.value) {
+    record.value = '';
+    await needLogin('로그인하면 먹어 본 메뉴와 찜한 메뉴만 골라 볼 수 있어요.');
+  }
 }
 // 목록 카드에 내 도장 표시
 export async function markCards() {
@@ -208,6 +281,7 @@ export async function initItem() {
     if (x.reward) showReward(x.reward);
     else toast(on ? (kind === 'ate' ? '도장을 찍었어요.' : '찜했어요.') : '취소했어요.');
     r = await stats(true);
+    document.dispatchEvent(new CustomEvent("coral:refresh", { detail: r }));
     paint();
   }));
   $('[data-share]', box).onclick = () => share(`${d.name} · 당충전`, `${d.name}, 먹어 봤어요?`);
@@ -262,6 +336,7 @@ export function initSearch() {
   let sent = '';
   const run = (log) => {
     const q = input.value.trim().toLowerCase();
+    if (!q && location.search) history.replaceState(null, '', '/search');
     if (!q) return (out.innerHTML = '<p class="muted">찾고 싶은 디저트나 가게 이름을 적어 주세요. 초성(예: ㄷㅉㅋ)으로도 찾을 수 있어요.</p>');
     const isCho = /^[ㄱ-ㅎ\s]+$/.test(q);
     const hit = (t) => (isCho ? cho(t).replace(/\s/g, '').includes(q.replace(/\s/g, '')) : t.toLowerCase().includes(q));
@@ -276,7 +351,7 @@ export function initSearch() {
     }
     history.replaceState(null, '', `/search?q=${encodeURIComponent(q)}`);
     out.innerHTML = total
-      ? `${im.length ? `<h2>디저트·음료 ${im.length}</h2><div class="mgrid">${im.slice(0, 40).map((m) => `<a class="mcard" href="/menu/${m.s}"><span class="ph"><img src="${pic(m.no)}" alt="${esc(m.ko)}" width="560" height="560" loading="lazy"></span><span class="bd"><span class="mt">${esc(m.c)}</span><b>${esc(m.ko)}</b><span class="ln">${esc(m.line)}</span></span></a>`).join('')}</div>` : ''}${sm.length ? `<h2>가게 ${sm.length}</h2><ul class="s-list">${sm.map((x) => `<li><a href="/shop#${x[0]}"><b>${esc(x[1])}</b><small>${esc(x[2])} · ${esc(x[3])}</small></a></li>`).join('')}</ul>` : ''}${wm.length ? `<h2>용어 ${wm.length}</h2><ul class="s-list">${wm.map((x) => `<li><a href="/glossary#${x[0]}"><b>${esc(x[1])}</b><small>${esc(x[2])}</small></a></li>`).join('')}</ul>` : ''}${gm.length ? `<h2>읽을거리 ${gm.length}</h2><ul class="s-list">${gm.map((x) => `<li><a href="/guide/${x[0]}"><b>${esc(x[1])}</b><small>${esc(x[2])}</small></a></li>`).join('')}</ul>` : ''}`
+      ? `${im.length ? `<h2>디저트·음료 ${im.length}</h2><div class="mgrid">${im.slice(0, 40).map((m) => `<a class="mcard" href="/menu/${m.s}"><span class="ph"><img src="${pic(m.no)}" alt="${esc(m.ko)}" width="560" height="560" loading="lazy"></span><span class="bd"><span class="mt">${esc(m.c)}</span><b>${esc(m.ko)}</b><span class="ln">${esc(m.line)}</span></span></a>`).join('')}</div>` : ''}${sm.length ? `<h2>가게 ${sm.length}</h2><ul class="s-list">${sm.map((x) => `<li><a href="/shop/${x[0]}"><b>${esc(x[1])}</b><small>${esc(x[2])} · ${esc(x[3])}</small></a></li>`).join('')}</ul>` : ''}${wm.length ? `<h2>용어 ${wm.length}</h2><ul class="s-list">${wm.map((x) => `<li><a href="/glossary#${x[0]}"><b>${esc(x[1])}</b><small>${esc(x[2])}</small></a></li>`).join('')}</ul>` : ''}${gm.length ? `<h2>읽을거리 ${gm.length}</h2><ul class="s-list">${gm.map((x) => `<li><a href="/guide/${x[0]}"><b>${esc(x[1])}</b><small>${esc(x[2])}</small></a></li>`).join('')}</ul>` : ''}`
       : `<p class="muted">‘${esc(q)}’에 맞는 결과가 없어요. 다른 이름으로 찾아보거나 <a href="/request?type=tip">제보해 주세요</a>.</p>`;
   };
   $('#sform').addEventListener('submit', (e) => { e.preventDefault(); run(true); });

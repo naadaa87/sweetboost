@@ -51,7 +51,10 @@ test('내부 링크와 사진이 모두 있다', () => {
     for (const [, href] of h.matchAll(/ href="(\/[^"]*)"/g)) {
       const [path, hash] = un(href).split('#');
       const clean = path.split('?')[0];
-      if (/\.(css|js|xml|png|ico|webmanifest|txt)$/.test(clean)) continue;
+      if (/\.(css|js|xml|png|ico|webmanifest|txt|webp|woff2|svg|jpg|ttf)$/.test(clean)) {
+        if (!fs.existsSync(`public${clean}`)) bad.add(`${p} → ${href}`);
+        continue;
+      }
       if (!pages[clean]) bad.add(`${p} → ${href}`);
       else if (hash) {
         ids[clean] ||= new Set([...pages[clean].matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
@@ -101,4 +104,21 @@ test('소유 확인 값: 붙여 넣은 태그에서 값만 고른다', () => {
   assert.equal(parseVerify('daum', '#DaumWebMasterTool:f0ba7127e9b3faf7:NL+/hHI9BCi+CkEzk7qTug=='), '#DaumWebMasterTool:f0ba7127e9b3faf7:NL+/hHI9BCi+CkEzk7qTug==');
   assert.equal(parseVerify('daum', 'Disallow: /\nUser-agent: *'), null);
   assert.equal(parseVerify('google', ''), '');
+});
+
+test('코랄 에디션 페이지, 내비게이션과 이미지가 연결된다', () => {
+  for (const p of ['/','/all','/menu','/magazine','/saved','/collection/berry','/collection/latte','/collection/choco','/request','/play','/join','/admin','/community','/en/','/ja/','/ru/','/vi/','/zh/','/th/']) {
+    assert.ok(pages[p]?.includes('/css/coral.css?v='),p);
+    assert.ok(pages[p]?.includes('/img/coral/mark.svg'),p);
+  }
+  for (const h of Object.values(pages)) {
+    for (const [,src] of h.matchAll(/(?:property="og:image" content="https:\/\/sweetboost.life|src=")(\/img\/[^"]+)"/g))
+      assert.ok(fs.existsSync('public'+src), src);
+    assert.ok(!h.includes('boost2.') && !h.includes('href="#/'));
+  }
+  assert.equal((pages['/menu'].match(/class="cc-fav"/g)||[]).length,117);
+  assert.equal((pages['/shop'].match(/class="cc-store"/g)||[]).length,40);
+  assert.equal(Object.keys(pages).filter(p=>p.startsWith('/shop/')).length,40);
+  for(const id of ['home-rank','daily','home-posts','today','now','showcase','byTexture'])
+    assert.ok(pages['/'].includes('id="'+id+'"'),id);
 });

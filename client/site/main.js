@@ -1,3 +1,4 @@
+import { initEdition } from './edition.js';
 // 당충전 사이트 묶음(site.js) 시작점
 import { $, $$ } from './util.js';
 import { initMember } from './api.js';
@@ -15,6 +16,7 @@ function boot() {
   initTrack();
   initFeedback();
   initLang();
+  initEdition();
   try {
     if (app === 'rank' && $('#rank-items')) initRankItems();
     else if (app === 'rank') initRank();

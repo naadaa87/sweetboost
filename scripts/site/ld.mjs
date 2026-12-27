@@ -11,7 +11,7 @@ export const PUBLISHED = '2026-12-08';
 const o = SITE.operator;
 export const orgLd = () => ({
   ...C, '@type': 'Organization', '@id': ORG_ID, name: '당충전', alternateName: ['SWEETBOOST', '당충전 SWEETBOOST', 'Dangchungjeon'], legalName: o.company, url: `${BASE}/`,
-  logo: { '@type': 'ImageObject', url: `${BASE}/img/icon-512.png`, width: 512, height: 512 }, image: `${BASE}/img/og.jpg`, email: SITE.email, description: SITE.description,
+  logo: { '@type': 'ImageObject', url: `${BASE}/img/icon-512.png`, width: 512, height: 512 }, image: `${BASE}/img/coral/share.jpg`, email: SITE.email, description: SITE.description,
   founder: { '@type': 'Person', name: o.ceo },
   address: { '@type': 'PostalAddress', streetAddress: '영동대로 602, 6층 제트71(삼성동)', addressLocality: '강남구', addressRegion: '서울특별시', addressCountry: 'KR' },
   contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: SITE.email, availableLanguage: ['ko', 'en'] },

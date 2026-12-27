@@ -8,7 +8,9 @@ import { crumbs, crumbLd, faqLd, faqHtml, compact } from './parts.mjs';
 const menuOptions = () => MENU.map((m) => [m.slug, m.ko]);
 const authShell = (path, title, app) => ({
   path,
-  html: sitePage({ path, title, desc: title, active: 'me', app, noindex: true, body: `<div class="wrap narrow"><div class="auth-box" id="auth" data-email="${esc(SITE.email)}"><p class="muted">불러오는 중이에요…</p></div></div>` }),
+  html: sitePage({ path, title, desc: title, active: 'me', app, noindex: true, body: `<div class="wrap"><div class="sign-shell">
+    <div class="sign-art" aria-hidden="true"><img src="/img/coral/cover0.webp" alt=""><strong>Sweetboost!</strong><svg viewBox="0 0 48 48" fill="currentColor"><path d="M24 0C26 19 29 22 48 24C29 26 26 29 24 48C22 29 19 26 0 24C19 22 22 19 24 0Z"/></svg></div>
+    <div class="auth-box" id="auth" data-email="${esc(SITE.email)}"><p class="muted">불러오는 중이에요…</p></div></div></div>` }),
 });
 
 function levelPage() {

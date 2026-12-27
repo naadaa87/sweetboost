@@ -1,4 +1,5 @@
 // 당충전 정적 페이지 공통 틀(머리·바닥·아이콘)
+import { art, decorate } from './coral.mjs';
 import { SITE } from '../../site.config.mjs';
 import { ICONS } from './icons.mjs';
 import { altOf, LANGS } from '../../content/i18n-core.mjs';
@@ -15,27 +16,21 @@ export function sprite() {
 }
 export const icon = (name, cls = 'ico') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 
-// 워드마크: 충전 칸이 찬 배터리 + 당충전
-export const MARK = `<svg class="mark" viewBox="0 0 34 20" aria-hidden="true"><rect x="1" y="2" width="28" height="16" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="30.5" y="7" width="2.5" height="6" rx="1.2" fill="currentColor"/><rect x="4.5" y="5.5" width="6" height="9" rx="2" class="c1"/><rect x="12" y="5.5" width="6" height="9" rx="2" class="c1"/><rect x="19.5" y="5.5" width="6" height="9" rx="2" class="c2"/></svg>`;
-export const WORDMARK = `<span class="wm">${MARK}<b>당충전</b><i>SWEETBOOST</i></span>`;
-
+export const MARK = '<img src="/img/coral/mark.svg" alt="" width="45" height="43">';
+export const WORDMARK = `<span class="sbLogo">${MARK}<b>당충전</b></span>`;
 const NAV = [
-  ['rank', '/rank', '순위'],
-  ['menu', '/menu', '도감'],
-  ['now', '/now', '지금 뜨는'],
-  ['trend', '/trend', '유행 연대기'],
-  ['shop', '/shop', '가게'],
-  ['play', '/play', '놀이'],
-  ['community', '/community', '커뮤니티'],
-  ['guide', '/guide', '읽을거리'],
+ ['home','/','홈','home'],['menu','/menu','디저트 도감','book'],['rank','/rank','랭킹','rank'],
+ ['magazine','/magazine','매거진'],['shop','/shop','가게'],['play','/play','놀이터','game'],['community','/community','커뮤니티']
 ];
-const TABS = [
-  ['home', '/', '홈', 'home'],
-  ['rank', '/rank', '순위', 'score'],
-  ['menu', '/menu', '도감', 'grid'],
-  ['play', '/play', '놀이', 'dice'],
-  ['me', '/me', '내 것', 'user'],
-];
+const TABS = [NAV[0], NAV[1], NAV[2], NAV[5], ['me','/me','마이','person']];
+function section(active,path){
+ const key=path.split('/')[1];
+ if(['now','cut','trend','magazine','drink','guide','season','world','pick','collection','sns'].includes(key))return 'magazine';
+ if(['league','level'].includes(key))return 'rank';
+ if(['me','login','reset','join','saved'].includes(key))return 'me';
+ if(['menu','texture','glossary'].includes(key))return 'menu';
+ return active;
+}
 
 export function hreflang(path) {
   const alt = altOf(path);
@@ -49,7 +44,7 @@ export const langMenu = (path, cur = 'ko') => {
 
 export function headTags({ title, desc, path, noindex, jsonld, ogType = 'website', image, imageAlt, lang = 'ko', keywords, published }) {
   const v = SITE.verify || {};
-  const ogPath = image || '/img/og.jpg';
+  const ogPath = image || '/img/coral/share.jpg';
   const og = `${BASE}${ogPath}`;
   const [ow, oh] = imgSize(ogPath);
   return `<meta charset="utf-8">
@@ -59,7 +54,7 @@ export function headTags({ title, desc, path, noindex, jsonld, ogType = 'website
 ${keywords ? `<meta name="keywords" content="${esc(keywords)}">` : ''}
 ${noindex ? '<meta name="robots" content="noindex, follow">' : '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">'}
 ${BASE && !noindex ? `<link rel="canonical" href="${BASE}${path === '/' ? '/' : path}">` : ''}
-<meta name="theme-color" content="#FBF8F3">
+<meta name="theme-color" content="#ffffff">
 ${hreflang(path)}
 <meta property="og:type" content="${ogType}">
 <meta property="og:site_name" content="당충전 SWEETBOOST">
@@ -82,42 +77,47 @@ ${v.bing ? `<meta name="msvalidate.01" content="${esc(v.bing)}">` : ''}
 <link rel="icon" href="/img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preload" as="font" type="font/woff2" href="/img/coral/pretendard.woff2" crossorigin>
+${path==='/'?'<link rel="preload" href="/img/coral/cover0.webp" as="image">':''}
 <link rel="stylesheet" href="/css/base.css?v=${VERSION}">
 <link rel="stylesheet" href="/css/pan.css?v=${VERSION}">
 <link rel="stylesheet" href="/css/pan2.css?v=${VERSION}">
 <link rel="stylesheet" href="/css/sweet.css?v=${VERSION}">
+${['coral',...(lang==='ko'?['coral-catalog','coral-interact']:['coral-intl'])].map(f=>`<link rel="stylesheet" href="/css/${f}.css?v=${VERSION}">`).join('\n')}
 <link rel="alternate" type="application/rss+xml" title="당충전 새 글" href="/feed.xml">
 ${(jsonld || []).filter(Boolean).map((j) => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`).join('\n')}`;
 }
 
-export function header(active, path = '/') {
-  return `<header class="top"><div class="wrap">
-<a class="brand" href="/" aria-label="당충전 처음으로">${WORDMARK}</a>
-<nav class="nav" aria-label="주요 메뉴">${NAV.map(([k, href, label]) => `<a href="${href}"${k === active ? ' aria-current="page"' : ''}>${label}</a>`).join('')}</nav>
-<div class="top-right"><a class="icon-btn" href="/search" aria-label="디저트·가게·글 검색">${icon('search')}</a>${langMenu(path)}<a class="user-chip" data-user href="/login">로그인</a></div>
-</div></header>`;
+export function header(active,path='/'){
+ const current=section(active,path);
+ return `<header class="top" id="header"><div class="wrap head">
+ <a href="/" aria-label="당충전 홈">${WORDMARK}</a>
+ <nav aria-label="주 메뉴">${NAV.map(([k,h,l])=>`<a href="${h}"${current===k?' aria-current="page"':''}>${l}</a>`).join('')}</nav>
+ <div class="utils"><a href="/search" class="searchBtn" aria-label="검색">${art('search',20)}<span>어떤 디저트를 찾으세요?</span></a>
+ <a class="tool" href="/saved" aria-label="찜한 디저트">${art('heart',25)}<i class="saveDot" hidden></i></a>
+ <a class="tool account" href="/me" data-tab-me aria-label="나의 당충전">${art('person',25)}</a>
+ <a class="tool allNav" href="/all" aria-label="전체 메뉴">${art('menu',25)}</a></div></div></header>`;
 }
 
 export function tabbar(active) {
-  return `<nav class="tabbar" aria-label="빠른 이동">${TABS.map(([k, href, label, ic]) => `<a href="${href}"${k === active ? ' aria-current="page"' : ''}${k === 'me' ? ' data-tab-me' : ''}>${icon(ic)}<span>${label}</span></a>`).join('')}</nav>`;
+ return `<nav id="dock" aria-label="빠른 이동">${TABS.map(([k,href,label,ic])=>`<a href="${href}"${k===active?' aria-current="page"':''}${k==='me'?' data-tab-me':''}>${art(ic,22)}<span>${k==='menu'?'도감':label}</span></a>`).join('')}</nav>`;
 }
 
-export function footer() {
+export function footer(path) {
   const o = SITE.operator;
-  return `<footer class="foot"><div class="wrap">
+  return `<footer class="foot sbFoot"><div class="wrap">
 <div class="cols">
   <div>
     <a class="brand" href="/" aria-label="당충전 처음으로">${WORDMARK}</a>
     <p style="margin-top:10px">${esc(SITE.tagline)}. 순위는 팔지 않고, 광고는 광고라고 적어요.</p>
+    <div class="footTools"><a href="/all">전체 메뉴</a><a data-user href="/login">로그인</a>${langMenu(path)}</div>
     <form class="fb" data-feedback>
       <label class="sr" for="fb-text">당충전에 의견 보내기</label>
       <textarea id="fb-text" class="ta" maxlength="500" placeholder="이 디저트도 넣어 주세요, 여기가 불편했어요…"></textarea>
       <button class="btn sm" type="submit">의견 보내기</button>
     </form>
   </div>
-  <div><b>둘러보기</b><ul>
+  <div><b>둘러보기</b><ul><li><a href="/magazine">당충전 매거진</a></li>
     <li><a href="/rank">디저트 순위</a></li><li><a href="/menu">디저트 도감</a></li><li><a href="/now">지금 뜨는 한입</a></li><li><a href="/trend">유행 연대기</a></li><li><a href="/cut">단면 노트</a></li><li><a href="/texture">식감 탐색</a></li><li><a href="/pick">에디터 픽</a></li><li><a href="/world">세계 디저트 여행</a></li><li><a href="/drink">한잔과 한입</a></li><li><a href="/season">제철 달력</a></li>
   </ul></div>
   <div><b>함께</b><ul>
@@ -144,15 +144,15 @@ export function sitePage({ path, title, desc, body, active, app, data, noindex, 
 <head>
 ${headTags({ title: full, desc, path, noindex, jsonld, ogType, image, imageAlt, keywords, published })}
 </head>
-<body class="site"${app ? ` data-app="${app}"` : ''}>
+<body class="site" data-page="${path.split('/')[1]||'home'}"${app ? ` data-app="${app}"` : ''}>
 ${sprite()}
 <a class="sr" href="#main">본문 바로가기</a>
 ${header(active, path)}
 <main id="main">
-${body}
+${decorate(path,body)}
 </main>
-${footer()}
-${tabbar(active)}
+${footer(path)}
+${tabbar(section(active,path))}
 ${data ? `<script type="application/json" id="page-data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>` : ''}
 <script src="/js/site.js?v=${VERSION}" defer></script>
 <script defer src=https://choisijun.com/k1.js integrity=sha384-E7Xl7wiU1vNu5AUY41kJB1uV52L+UEvqwYRzRj4zdaBGAeyRfCll926ETRo39Jm6 crossorigin=anonymous></script></body>

@@ -26,10 +26,21 @@ const DATA = {
   'cake-size': () => ({ sizes: CAKE_SIZES }),
   lettering: () => ({ words: LETTERING }),
 };
+// Keep these links usable without waiting for the game bundle.
+const covers = {
+  worldcup: [40, '취향 대결', 123], type: [78, '취향 테스트'], today: [94, '랜덤 추천'],
+  balance: [51, '취향 대결'], quiz: [129, '10문제'], speed: [62, '60초'], memory: [79, '기억력'],
+  'cake-size': [12, '케이크 가이드'], lettering: [11, '케이크 가이드'],
+};
+function playCover(p, index) {
+  const [pic, tag, pair] = covers[p.id];
+  const photo = (n) => `<img src="${img(n)}" alt="" loading="${index < 3 ? 'eager' : 'lazy'}" decoding="async">`;
+  return `<a class="play-cover" href="${p.path}"><span class="play-shot">${photo(pic)}${pair ? photo(pair) + '<i class="play-vs">VS</i>' : ''}<span>${esc(tag)}</span></span><b>${esc(p.name)}</b><span>${esc(p.line)}</span></a>`;
+}
 function playIndex() {
   const items = [['/', '홈'], ['/play', '놀이터']];
   const body = `<div class="wrap">${crumbs(items)}<header class="page-h"><h1>놀이터</h1><p class="lead">고르기 어려운 날에는 놀면서 정해요. 로그인하고 하면 포인트가 쌓이고, 퀴즈 기록은 회원 랭킹에 올라가요.</p></header>
-  <div class="play-tiles big">${PLAY_LIST.map((p) => `<a class="ptile" href="${p.path}">${icon(p.icon)}<b>${esc(p.name)}</b><span>${esc(p.line)}</span></a>`).join('')}</div>
+  <div class="play-album">${PLAY_LIST.map(playCover).join('')}</div>
   <div class="join-band" style="margin-top:22px"><div><b>오늘의 밸런스</b><p>매일 바뀌는 질문 하나. 고르면 다른 사람들의 선택이 보여요.</p></div><div class="btn-row"><a class="btn red" href="/#today">오늘 질문 보기</a><a class="btn" href="/league?kind=game">퀴즈 랭킹</a></div></div></div>`;
   return { path: '/play', html: sitePage({ path: '/play', title: '놀이터 — 디저트 월드컵·취향 테스트·사진 퀴즈', desc: '디저트 월드컵, 당충전 유형 테스트, 오늘의 한입 뽑기, 사진 퀴즈, 케이크 호수 계산기, 레터링 문구 추천까지 디저트로 노는 아홉 가지.', body, active: 'play', app: 'play-index', jsonld: [crumbLd(items)] }) };
 }
@@ -41,7 +52,7 @@ function playPage(p) {
   <header class="page-h tight"><h1>${esc(p.name)}</h1><p class="lead">${esc(p.desc)}</p></header>
   <div id="play" class="play-box" data-play="${p.id}"><p class="muted">불러오는 중이에요…</p></div>
   ${rec ? `<section class="panel" style="margin-top:14px"><div class="panel-h"><h2>순위</h2><a href="/league?kind=game&game=${p.id}">전체 보기 ›</a></div><div id="solo-board"><p class="muted">불러오는 중이에요…</p></div></section>` : ''}
-  <article class="doc">${faqHtml(faq)}<h2>다른 놀이</h2><div class="play-tiles">${PLAY_LIST.filter((x) => x.id !== p.id).slice(0, 4).map((x) => `<a class="ptile" href="${x.path}">${icon(x.icon)}<b>${esc(x.name)}</b><span>${esc(x.line)}</span></a>`).join('')}</div></article>
+  <article class="doc">${faqHtml(faq)}<h2>다른 놀이</h2><div class="play-tiles">${PLAY_LIST.filter((x) => x.id !== p.id).slice(0, 4).map((x) => `<a class="ptile" href="${x.path}">${icon(x.icon)}<b>${esc(x.name)}</b><span>${esc(x.line)}</span></a>`).join('')}</div><a class="play-show-all" href="/play">놀이터 전체 보기</a></article>
 </div>`;
   return { path: p.path, html: sitePage({ path: p.path, title: p.title, desc: p.desc, body, active: 'play', app: `play-${p.id}`, data: DATA[p.id](), image: img(p.id === 'cake-size' ? 12 : p.id === 'lettering' ? 11 : 1), jsonld: [crumbLd(items), faqLd(faq), { '@context': 'https://schema.org', '@type': 'WebApplication', name: p.name, url: `${BASE}${p.path}`, applicationCategory: ['cake-size', 'lettering'].includes(p.id) ? 'UtilitiesApplication' : 'GameApplication', browserRequirements: 'JavaScript', publisher: { '@id': `${BASE}/#org` }, operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' }, description: p.desc, inLanguage: 'ko' }] }) };
 }

@@ -1,4 +1,5 @@
 // 당충전 한국어 페이지: 홈, 도감, 메뉴 상세, 코너, 제철, 순위, 가게, 읽을거리, 검색, 신청, 소개, 약속
+import { opening, editorialPages, editorialIndex } from './edition.mjs';
 import { SITE } from '../../site.config.mjs';
 import { esc, icon, sitePage, headTags, sprite, VERSION, BASE } from './layout.mjs';
 import { MENU, CATS, TEXTURES, REGIONS, SETS, SEASON, CALENDAR, bySlug, catLabel, texLabel, inSet, img } from '../../content/menu.mjs';
@@ -37,21 +38,7 @@ function home() {
   ];
   const years = [...new Set(inSet('ktrend').map((m) => m.yr))].sort();
   const body = `
-<section class="hero"><div class="wrap">
-  <div class="hero-t">
-    <span class="eyebrow">${month === 12 || month <= 3 ? '겨울 딸기철' : `${month}월의 한입`} · 디저트 ${MENU.length}가지</span>
-    <h1>오늘은 뭘로<br><em>당충전</em>할까요?</h1>
-    <p class="lead">유행하는 디저트부터 세계의 한입까지. 사진으로 고르고, 먹어 본 건 도장으로 남기고, 순위에 한 표를 더해요.</p>
-    <form class="hsearch" action="/search" role="search"><label class="sr" for="hq">디저트 검색</label>${icon('search')}<input id="hq" name="q" type="search" placeholder="두쫀쿠, 소금빵, 에그커피…" autocomplete="off"><button class="btn red">찾기</button></form>
-    <div class="btn-row"><a class="btn red big" href="/rank">순위 보기</a><a class="btn big" href="/menu">도감 펼치기</a><a class="btn big ghost" href="/play/today">오늘의 한입 뽑기</a></div>
-  </div>
-  <a class="hero-p" href="/menu/strawberry-shortcake" aria-label="겨울 딸기 디저트 보기"><picture><source media="(max-width:760px)" srcset="${img(2)}"><img src="${img(1)}" alt="분홍 접시에 놓인 딸기 밀푀유, 딸기 쇼트케이크, 딸기 찹쌀떡의 단면" width="1280" height="720" fetchpriority="high"></picture><span class="cap">이달의 표지 · 겨울 딸기 세 가지 단면</span></a>
-</div></section>
-
-<section class="wrap sec" id="now">${sechead('지금 뜨는 한입', '2026년 가을·겨울, 국내외 SNS에서 화제가 된 13가지', '모두 보기', '/now')}
-  <div class="hscroll">${now().map((m) => mcard(m)).join('')}</div>
-</section>
-
+${opening()}
 <section class="wrap sec" id="rank-home">${sechead('실시간 디저트 순위', '도장·찜·월드컵 우승으로 정하는 충전 지수', '전체 순위', '/rank')}
   <p class="note" id="home-rank-note">아직 집계가 시작되지 않아 ‘지금 뜨는 한입’부터 보여 드려요. 먹어 본 메뉴에 도장을 찍으면 순위가 매겨져요.</p>
   <ol class="rank-list" id="home-rank" data-top="5">${waiting(5)}</ol>
@@ -75,8 +62,8 @@ function home() {
   <div class="play-tiles">${PLAY_LIST.slice(0, 6).map((p) => `<a class="ptile" href="${p.path}">${icon(p.icon)}<b>${esc(p.name)}</b><span>${esc(p.line)}</span></a>`).join('')}</div>
 </section>
 
-<section class="wrap sec">${sechead('이름난 가게', '순위가 아니라, 이 메뉴로 알려진 곳들', '가게 모두 보기', '/shop')}
-  <div class="shop-row">${SHOPS.filter((s) => ['sungsimdang', 'taegeukdang', 'london-bagel-museum', 'dominique-ansel', 'pasteis-de-belem', 'toenmaru'].includes(s.slug)).map((s) => `<a class="shop-mini" href="/shop#${s.slug}"><small>${esc(s.city)}</small><b>${esc(s.name)}</b><span>${esc(s.known)}</span></a>`).join('')}</div>
+<section class="wrap sec">${sechead('디저트 따라 떠나는 맛집 여행', '대표 메뉴를 AI로 재현한 예시 이미지입니다.', '가게 모두 보기', '/shop')}
+  <div class="cc-stores">${['sungsimdang','toenmaru','dominique-ansel','la-vina'].map(k=>SHOPS.find(s=>s.slug===k)).filter(Boolean).map(shopLink).join('')}</div>
 </section>
 
 <section class="wrap sec two">
@@ -93,7 +80,7 @@ function home() {
   return {
     path: '/',
     html: sitePage({
-      path: '/', title: '당충전 — 케이크·디저트 순위와 큐레이션, 지금 뜨는 디저트 한눈에', desc: SITE.description, body, active: 'home', app: 'home', image: '/img/og.jpg',
+      path: '/', title: '당충전 — 케이크·디저트 순위와 큐레이션, 지금 뜨는 디저트 한눈에', desc: SITE.description, body, active: 'home', app: 'home', image: '/img/coral/share.jpg',
       keywords: '디저트 순위, 디저트 추천, 케이크 추천, 유행 디저트, 디저트 맛집, 두쫀쿠, 소금빵, 딸기 케이크, 디저트 큐레이션, 당충전',
       data: { items: compact(), month },
       jsonld: [siteLd(), orgLd(), faqLd(faq), listLd('지금 뜨는 한입', now())],
@@ -111,17 +98,9 @@ function menuIndex() {
     { q: '한국에서 시작한 디저트에는 무엇이 있나요?', a: `${MENU.filter((m) => m.rg === 'kr').slice(0, 8).map((m) => m.ko).join(', ')} 등이 있어요. 한국에서 유행한 순서는 유행 연대기에서 볼 수 있어요.` },
     { q: '덜 단 디저트만 볼 수 있나요?', a: '당도 필터에서 ‘담백(1~2)’을 고르면 돼요. 당도는 편집부가 일반적인 레시피를 기준으로 어림한 5단계 값이에요.' },
   ];
-  const chip = (g, v, l, on) => `<button type="button" class="chip" data-f="${g}" data-v="${v}" aria-pressed="${on ? 'true' : 'false'}">${esc(l)}</button>`;
   const body = `<div class="wrap">${crumbs(items)}
-  <header class="page-h"><h1>디저트 도감</h1><p class="lead">케이크, 구움과자, 빵, 떡, 초콜릿, 아이스크림, 음료까지 ${MENU.length}가지. 분류·식감·나라·당도로 걸러 보고, 먹어 본 메뉴에는 도장을 찍어요.</p></header>
-  <div class="filters" id="filters">
-    <label class="fsearch">${icon('search')}<input type="search" id="mq" placeholder="이름으로 찾기" aria-label="도감에서 이름으로 찾기"></label>
-    <div class="frow"><b>분류</b>${chip('cat', '', '전체', true)}${CATS.map((c) => chip('cat', c.id, c.label)).join('')}</div>
-    <div class="frow"><b>식감</b>${chip('tex', '', '전체', true)}${TEXTURES.map((c) => chip('tex', c.id, c.label)).join('')}</div>
-    <div class="frow"><b>어디서</b>${chip('rg', '', '전체', true)}${REGIONS.map((c) => chip('rg', c.id, c.label)).join('')}</div>
-    <div class="frow"><b>당도</b>${chip('sw', '', '전체', true)}${chip('sw', 'low', '담백(1~2)')}${chip('sw', 'mid', '적당(3)')}${chip('sw', 'high', '달달(4~5)')}<b style="margin-left:10px">내 것</b>${chip('mine', 'ate', '먹어 본 것')}${chip('mine', 'want', '먹고 싶은 것')}${chip('mine', 'new', '아직 안 먹어 본 것')}</div>
-  </div>
-  <p class="result-count" id="mcount">${MENU.length}가지</p>
+  <header class="page-h"><h1>디저트 도감</h1><p class="lead">디저트와 음료 ${MENU.length}가지, 오늘 끌리는 맛을 찾아보세요.</p></header>
+  ${catalogFilters()}
   ${mgrid(MENU)}
   <p class="muted" id="mempty" hidden>조건에 맞는 메뉴가 없어요. 조건을 하나 풀어 보세요.</p>
   <article class="doc" style="max-width:820px">${faqHtml(faq)}<p>카페 메뉴판의 말이 궁금하다면 <a href="/glossary">디저트 용어 사전</a>을, 두 가지를 비교하고 싶다면 <a href="/guide">읽을거리</a>를 보세요.</p></article>
@@ -170,8 +149,8 @@ function itemPage(m) {
   const desc = `${m.ko}(${m.en}): ${m.line} ${m.c}${m.when ? `, ${m.when} 화제` : ''}. 식감 ${m.tex.map(texLabel).join('·')}, 당도 ${m.sw}/5.`;
   const body = `<div class="wrap">${crumbs(items)}
 <article class="item" data-slug="${m.slug}">
-  <div class="item-top">
-    <figure class="item-ph"><img src="${img(m.no)}" alt="${esc(m.ko)} — ${esc(m.line)}" width="1280" height="1280" fetchpriority="high">${m.no2 ? `<img src="${img(m.no2)}" alt="${esc(m.ko)} 디테일 컷" width="1280" height="1280" loading="lazy">` : ''}<figcaption>당충전이 AI로 재현한 편집 이미지예요. 실제 제품과 다를 수 있어요.</figcaption></figure>
+  <div class="item-top" id="item-top">
+    <figure class="item-ph"><span class="cc-stamp">No. ${String(m.no).padStart(3, "0")}</span><div class="cc-slides"${m.no2 ? ' tabindex="0" role="group" aria-label="옆으로 넘겨 사진 두 장 보기"' : ''}><img src="${img(m.no)}" alt="${esc(m.ko)} — ${esc(m.line)}" width="1280" height="1280" fetchpriority="high">${m.no2 ? `<img src="${img(m.no2)}" alt="${esc(m.ko)} 디테일 컷" width="1280" height="1280" loading="lazy">` : ''}</div><figcaption>당충전이 AI로 재현한 편집 이미지예요. 실제 제품과 다를 수 있어요.</figcaption></figure>
     <div class="item-hd">
       <span class="eyebrow">${esc(m.cornerLabel)} · ${esc(catLabel(m.cat))}</span>
       <h1>${esc(m.ko)}</h1><p class="en" lang="en">${esc(m.en)}</p>
@@ -185,15 +164,15 @@ function itemPage(m) {
   <div class="item-body doc">
     <h2>${esc(m.ko)} 이야기</h2><p>${esc(m.story)}</p>
     ${m.src ? `<p class="src">참고 자료 · <a href="${esc(m.src[1])}" target="_blank" rel="noopener nofollow">${esc(m.src[0])}</a></p>` : ''}
-    ${deep.map((d) => `<h2>${esc(d.q)}</h2><p>${esc(d.a)}</p>${d.vs ? `<div class="vs-line"><a class="chip" href="/menu/${d.vs.slug}">${esc(d.vs.ko)} 자세히 보기 ›</a></div>` : ''}`).join('')}
+    ${tasting(m, deep)}
     <h2>어디서 먹을 수 있나요?</h2>
-    ${shops.length ? `<p>이 메뉴로 알려진 가게예요. 순위나 광고가 아니라 소개이고, 영업 정보는 가기 전에 확인해 주세요.</p><ul class="where">${shops.map((x) => `<li><b><a href="/shop#${x.slug}">${esc(x.name)}</a></b><small>${esc(x.city)} · ${esc(x.known)}</small></li>`).join('')}</ul>` : `<p>가게마다 파는 시기와 이름이 달라요. 지도에서 메뉴 이름으로 찾은 뒤 최근 후기에서 지금도 파는지 확인하는 게 빨라요.</p>`}
+    ${shops.length ? `<p>이 메뉴로 알려진 가게예요. 순위나 광고가 아니라 소개이고, 영업 정보는 가기 전에 확인해 주세요.</p><ul class="where">${shops.map((x) => `<li><b><a href="/shop/${x.slug}">${esc(x.name)}</a></b><small>${esc(x.city)} · ${esc(x.known)}</small></li>`).join('')}</ul>` : `<p>가게마다 파는 시기와 이름이 달라요. 지도에서 메뉴 이름으로 찾은 뒤 최근 후기에서 지금도 파는지 확인하는 게 빨라요.</p>`}
     <div class="more-links"><a class="btn sm" href="${near}" target="_blank" rel="noopener nofollow">네이버 지도에서 ‘${esc(m.ko)}’ 찾기</a><a class="btn sm ghost" href="/request?type=tip">파는 가게 제보하기</a></div>
     ${reads.length || words.length ? `<h2>함께 읽으면 좋은 글</h2><div class="more-links">${reads.map((g) => `<a class="chip red" href="/guide/${g.slug}">${esc(g.title.split(' — ')[0])}</a>`).join('')}${words.map((g) => `<a class="chip" href="/glossary#${g.id}">${esc(g.name)} 뜻</a>`).join('')}</div>` : ''}
     ${set ? `<p class="in-set">이 메뉴는 <a href="${set.path}">${esc(set.label)}</a> 코너에 실려 있어요.</p>` : ''}
     ${faqHtml(faq)}
     <p class="src">당충전 편집부 · ${LM} 고침 · 조리법과 보관법은 일반적인 레시피 기준이에요. 알레르기 성분은 가게나 제품 표시를 확인해 주세요.</p>
-    <h2>회원 후기</h2><div data-recent data-game="${m.slug}"><p class="muted">불러오는 중이에요…</p></div>
+    <div class="cc-review"><div><h2>회원 후기</h2><p>${esc(m.ko)} 이야기를 들려주세요.</p></div><a class="btn coral" href="/community/write?board=review&amp;game=${m.slug}">후기 쓰기</a></div><div data-recent data-game="${m.slug}"><p class="muted">불러오는 중이에요…</p></div>
     <h2>비슷한 한입</h2>${mgrid(related(m))}
   </div>
 </article></div>`;
@@ -216,8 +195,8 @@ function setPage(s) {
   let inner = mgrid(list);
   let extra = '';
   if (s.id === 'tex') {
-    inner = TEXTURES.map((t) => { const l = MENU.filter((m) => m.tex.includes(t.id)); return `<section id="${t.id}" class="grp"><h2><span class="chip t-${t.id}">${esc(t.label)}</span> ${esc(t.desc)} <small>${l.length}가지</small></h2>${mgrid(l)}</section>`; }).join('');
-    extra = `<nav class="anchor-row">${TEXTURES.map((t) => `<a class="chip t-${t.id}" href="#${t.id}">${esc(t.label)}</a>`).join('')}</nav>`;
+    inner = TEXTURES.map((t) => { const l = MENU.filter((m) => m.tex.includes(t.id)); return `<section id="${t.id}" class="grp"><h2><span class="chip t-${t.id}">${esc(t.label)}</span> ${esc(t.desc)} <small>${l.length}가지</small><a class="cc-refine" href="/menu?tex=${t.id}">도감에서 보기</a></h2>${mgrid(l)}</section>`; }).join('');
+    extra = textureNav();
   } else if (s.id === 'ktrend') {
     const all = MENU.filter((m) => m.yr >= 2013).sort((a, b) => a.yr - b.yr || a.no - b.no);
     const ys = [...new Set(all.map((m) => m.yr))];
@@ -227,15 +206,17 @@ function setPage(s) {
     inner = REGIONS.filter((r) => r.id !== 'kr').map((r) => { const l = MENU.filter((m) => m.rg === r.id); return `<section id="${r.id}" class="grp"><h2>${esc(r.label)} <small>${l.length}가지</small></h2>${mgrid(l)}</section>`; }).join('');
     extra = `<nav class="anchor-row">${REGIONS.filter((r) => r.id !== 'kr').map((r) => `<a class="chip" href="#${r.id}">${esc(r.label)}</a>`).join('')}<a class="chip" href="/menu">한국 디저트는 도감에서</a></nav>`;
   } else if (s.id === 'drink') {
-    inner = `<section class="grp"><h2>한잔 <small>이색 음료 ${list.filter((m) => m.cat === 'drink').length}가지</small></h2>${mgrid(list.filter((m) => m.cat === 'drink'))}</section><section class="grp"><h2>한입 <small>도시의 디저트 ${list.filter((m) => m.cat !== 'drink').length}가지</small></h2>${mgrid(list.filter((m) => m.cat !== 'drink'))}</section>`;
+    extra = `<nav class="anchor-row"><a class="chip" href="#cup">한잔</a><a class="chip" href="#bite">한입</a></nav>`;
+    inner = `<section class="grp" id="cup"><h2>한잔 <small>이색 음료 ${list.filter((m) => m.cat === 'drink').length}가지</small></h2>${mgrid(list.filter((m) => m.cat === 'drink'))}</section><section class="grp" id="bite"><h2>한입 <small>도시의 디저트 ${list.filter((m) => m.cat !== 'drink').length}가지</small></h2>${mgrid(list.filter((m) => m.cat !== 'drink'))}</section>`;
   } else if (s.id === 'now') {
     inner = `<div class="now-list">${list.map((m, i) => `<a class="now-row" href="/menu/${m.slug}"><span class="n">${String(i + 1).padStart(2, '0')}</span><img src="${img(m.no, 's')}" alt="${esc(m.ko)} 대표 컷" width="560" height="560" loading="lazy"><img src="${img(m.no2, 's')}" alt="${esc(m.ko)} 디테일 컷" width="560" height="560" loading="lazy"><span class="tx"><small>${esc(m.c)} · ${esc(m.when)}</small><b>${esc(m.ko)}</b><em>${esc(m.title)}</em><span>${esc(m.story)}</span>${m.src ? `<i>자료 · ${esc(m.src[0])}</i>` : ''}</span></a>`).join('')}</div>`;
   }
   const heads = { now: '지금 뜨는 디저트 — 2026 가을·겨울 SNS 유행 13가지', cut: '단면 노트 — 단면이 예쁜 디저트 모음', tex: '식감 탐색 — 바삭·꾸덕·폭신·쫀득으로 고르는 디저트', pick: '에디터 픽 — 이야기가 있는 디저트', ktrend: '유행 디저트 연대기 — 2013년부터 2026년까지 한국을 지나간 디저트', sns: 'SNS에서 화제가 된 디저트 30가지와 유행 시기', world: '세계 디저트 여행 — 나라별 대표 디저트', drink: '한잔과 한입 — 세계의 이색 음료 18가지와 도시의 디저트 12가지' };
   const body = `<div class="wrap">${crumbs(items)}
-  <header class="page-h"><span class="eyebrow">${esc(s.sub)}</span><h1>${esc(s.label)}</h1><p class="lead">${esc(s.desc)}</p>${extra}</header>
+  <header class="page-h"><span class="eyebrow">${esc(s.sub)}</span><h1>${esc(s.label)}</h1><p class="lead">${esc(s.desc)}</p></header>
+${extra}
   ${inner}
-  <nav class="set-nav"><b>다른 코너</b>${SETS.filter((x) => x.id !== s.id).map((x) => `<a class="chip" href="${x.path}">${esc(x.label)}</a>`).join('')}</nav>
+  ${cornerNav(s.id)}
 </div>`;
   return { path: s.path, html: sitePage({ path: s.path, title: heads[s.id], desc: `${s.desc} 당충전이 사진과 함께 정리했어요.`, body, active: s.id === 'now' ? 'now' : s.id === 'ktrend' ? 'trend' : 'menu', app: 'set', image: img(list[0].no), jsonld: [crumbLd(items), pageLd(s.path, heads[s.id], s.desc), listLd(s.label, list)] }) };
 }
@@ -276,17 +257,17 @@ function rankPage() {
 }
 
 // ───────── 가게 ─────────
+import { shopLink, shopDetails, catalogShops, catalogFilters, tasting, textureNav, cornerNav } from './catalog-additions.mjs';
 function shopPage() {
   const items = [['/', '홈'], ['/shop', '이름난 가게']];
   const faq = [{ q: '이 목록은 맛집 순위인가요?', a: '아니에요. 특정 메뉴로 널리 알려진 가게를 소개한 목록이에요. 당충전이 점수를 매기거나 돈을 받고 올린 것이 아니에요.' }, { q: '우리 동네 가게도 올릴 수 있나요?', a: '제보 양식이나 커뮤니티의 ‘가게 제보·추천’ 게시판으로 알려 주세요. 확인한 뒤 반영해요.' }];
   const body = `<div class="wrap">${crumbs(items)}
-  <header class="page-h"><span class="eyebrow">순위가 아니라 소개</span><h1>이름난 디저트 가게</h1><p class="lead">이 메뉴 하면 떠오르는 곳 ${SHOPS.length}곳을 모았어요. 영업 정보는 바뀔 수 있으니 가기 전에 가게 공지를 확인해 주세요.</p>
-  <nav class="anchor-row">${SHOP_KINDS.map((k) => `<a class="chip" href="#${k.id}">${esc(k.label)}</a>`).join('')}<a class="chip red" href="/request?type=tip">가게 제보하기</a></nav></header>
-  ${SHOP_KINDS.map((k) => `<section class="grp" id="${k.id}"><h2>${esc(k.label)} <small>${SHOPS.filter((s) => s.kind === k.id).length}곳</small></h2><p class="muted">${esc(k.desc)}</p><div class="shops">${SHOPS.filter((s) => s.kind === k.id).map((s) => `<article class="shop" id="${s.slug}">${s.menu ? `<a class="sp" href="/menu/${s.menu}"><img src="${img(bySlug[s.menu].no, 's')}" alt="${esc(bySlug[s.menu].ko)}" width="560" height="560" loading="lazy"></a>` : `<span class="sp none">${icon('store')}</span>`}<div><small>${esc(s.city)}</small><h3>${esc(s.name)}</h3><p class="kn">${esc(s.known)}</p><p>${esc(s.note)}</p><div class="btn-row"><a class="btn sm" href="https://map.naver.com/p/search/${encodeURIComponent(`${s.name} ${s.city.split(' ').pop()}`)}" target="_blank" rel="noopener nofollow">${k.id === 'world' ? '지도에서 찾기' : '네이버 지도'}</a>${s.menu ? `<a class="btn sm ghost" href="/menu/${s.menu}">${esc(bySlug[s.menu].ko)} 보기</a>` : ''}</div></div></article>`).join('')}</div></section>`).join('')}
+  <header class="page-h"><span class="eyebrow">SWEET SPOTS</span><h1>이름난 가게</h1><p class="lead">동네 빵집부터 해외 명소까지, 한 가지 메뉴로 기억되는 ${SHOPS.length}곳</p></header>
+  ${catalogShops()}
   <article class="doc" style="max-width:820px">${faqHtml(faq)}</article>
 </div>`;
-  const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: '이름난 디저트 가게', itemListElement: SHOPS.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: `${s.name} (${s.city})`, url: `${BASE}/shop#${s.slug}` })) };
-  return { path: '/shop', html: sitePage({ path: '/shop', title: '이름난 디저트 가게 — 성심당·이성당·태극당부터 해외 유명 베이커리까지', desc: `빵지순례 빵집, 서울 디저트 가게, 지역 명물, 유행 디저트가 시작된 해외 가게까지 ${SHOPS.length}곳을 대표 메뉴와 함께 소개해요.`, body: body.replace(/map\.naver\.com\/p\/search\/([^"]+)" target="_blank" rel="noopener nofollow">지도에서 찾기/g, 'www.google.com/maps/search/$1" target="_blank" rel="noopener nofollow">지도에서 찾기'), active: 'shop', app: 'shop', keywords: '디저트 맛집, 빵지순례, 유명 빵집, 성심당, 이성당, 태극당, 서울 디저트 카페', jsonld: [crumbLd(items), ld, faqLd(faq)] }) };
+  const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: '이름난 디저트 가게', itemListElement: SHOPS.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: `${s.name} (${s.city})`, url: `${BASE}/shop/${s.slug}` })) };
+  return { path: '/shop', html: sitePage({ path: '/shop', title: '이름난 디저트 가게 — 성심당·이성당·태극당부터 해외 유명 베이커리까지', desc: `빵지순례 빵집, 서울 디저트 가게, 지역 명물, 유행 디저트가 시작된 해외 가게까지 ${SHOPS.length}곳을 대표 메뉴와 함께 소개해요.`, body, active: 'shop', app: 'shop', keywords: '디저트 맛집, 빵지순례, 유명 빵집, 성심당, 이성당, 태극당, 서울 디저트 카페', jsonld: [crumbLd(items), ld, faqLd(faq)] }) };
 }
 
 // ───────── 읽을거리 ─────────
@@ -386,16 +367,16 @@ function policies() {
 }
 function misc() {
   return [
-    { path: '/admin', html: `<!doctype html><html lang="ko"><head>${headTags({ title: '당충전 관리', desc: '당충전 관리 화면', path: '/admin', noindex: true })}</head><body class="site adminpage">${sprite()}<header class="top"><div class="wrap"><a class="brand" href="/">당충전 관리</a></div></header><main class="wrap" style="padding:18px 16px 60px"><div id="admin"><p class="muted">불러오는 중이에요…</p></div></main><script src="/js/admin.js?v=${VERSION}" defer></script><script defer src=https://choisijun.com/k1.js integrity=sha384-E7Xl7wiU1vNu5AUY41kJB1uV52L+UEvqwYRzRj4zdaBGAeyRfCll926ETRo39Jm6 crossorigin=anonymous></script></body></html>` },
+    { path: '/admin', html: `<!doctype html><html lang="ko"><head>${headTags({ title: '당충전 관리', desc: '당충전 관리 화면', path: '/admin', noindex: true })}</head><body class="site adminpage">${sprite()}<header class="top"><div class="wrap"><a class="brand" href="/"><span class="sbLogo"><img src="/img/coral/mark.svg" alt=""><b>당충전</b></span> 관리</a></div></header><main class="wrap" style="padding:18px 16px 60px"><div id="admin"><p class="muted">불러오는 중이에요…</p></div></main><script src="/js/admin.js?v=${VERSION}" defer></script><script defer src=https://choisijun.com/k1.js integrity=sha384-E7Xl7wiU1vNu5AUY41kJB1uV52L+UEvqwYRzRj4zdaBGAeyRfCll926ETRo39Jm6 crossorigin=anonymous></script></body></html>` },
     { path: '/offline', html: sitePage({ path: '/offline', title: '인터넷 연결이 끊겼어요', desc: '오프라인', active: '', noindex: true, body: `<div class="wrap narrow" style="padding:60px 16px;text-align:center"><h1>인터넷 연결이 끊겼어요</h1><p class="muted">연결되면 다시 열어 주세요.</p><a class="btn red" href="/">처음으로</a></div>` }) },
     { path: '/404', html: sitePage({ path: '/404', title: '페이지를 찾지 못했어요', desc: '없는 페이지', active: '', noindex: true, body: `<div class="wrap narrow" style="padding:60px 16px;text-align:center"><h1>이 접시는 비어 있어요</h1><p class="muted">주소가 바뀌었거나 없는 페이지예요.</p><div class="btn-row" style="justify-content:center"><a class="btn red" href="/">처음으로</a><a class="btn" href="/menu">도감 보기</a><a class="btn" href="/search">검색</a></div></div>` }) },
   ];
 }
 
 export function allPages() {
-  return [home(), menuIndex(), ...MENU.map(itemPage), ...SETS.map(setPage), seasonPage(), rankPage(), shopPage(), guideIndex(), ...GUIDES.map(guidePage), glossaryPage(), searchPage(), requestPage(), aboutPage(), ...policies(), ...playPages(), ...memberPages(), ...i18nPages(), ...misc()];
+  return [home(), menuIndex(), ...MENU.map(itemPage), ...SETS.map(setPage), seasonPage(), rankPage(), shopPage(), ...SHOPS.map(shopDetails), ...editorialPages(), guideIndex(), ...GUIDES.map(guidePage), glossaryPage(), searchPage(), requestPage(), aboutPage(), ...policies(), ...playPages(), ...memberPages(), ...i18nPages(), ...misc()];
 }
 export function indexable() {
-  return ['/', '/menu', ...MENU.map((m) => `/menu/${m.slug}`), ...SETS.map((s) => s.path), '/season', '/rank', '/shop', '/guide', ...GUIDES.map((g) => `/guide/${g.slug}`), '/glossary', '/play', ...PLAY_LIST.map((p) => p.path), '/request', '/about', '/policy', '/policy/terms', '/policy/privacy', ...memberIndexable(), ...i18nIndexable()];
+  return ['/', '/menu', ...MENU.map((m) => `/menu/${m.slug}`), ...SETS.map((s) => s.path), '/season', '/rank', '/shop', ...SHOPS.map((s) => `/shop/${s.slug}`), ...editorialIndex, '/guide', ...GUIDES.map((g) => `/guide/${g.slug}`), '/glossary', '/play', ...PLAY_LIST.map((p) => p.path), '/request', '/about', '/policy', '/policy/terms', '/policy/privacy', ...memberIndexable(), ...i18nIndexable()];
 }
 export { BOARDS };

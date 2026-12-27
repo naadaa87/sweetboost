@@ -1,4 +1,5 @@
 // 여러 페이지가 같이 쓰는 조각
+import { art } from './coral.mjs';
 import { esc, icon, BASE } from './layout.mjs';
 import { MENU, catLabel, texLabel, img } from '../../content/menu.mjs';
 
@@ -12,11 +13,11 @@ export const SW_WORD = ['', '담백해요', '은은해요', '적당히 달아요
 
 // 메뉴 카드
 export function mcard(m, { rank = 0, lazy = true, big = false } = {}) {
-  return `<a class="mcard${big ? ' big' : ''}" href="/menu/${m.slug}" data-slug="${m.slug}" data-cat="${m.cat}" data-tex="${m.tex.join(' ')}" data-rg="${m.rg}" data-sw="${m.sw}" data-yr="${m.yr}" data-set="${m.set}" data-corner="${m.corner}" data-name="${esc(`${m.ko} ${m.en} ${m.aka.join(' ')} ${m.c}`.toLowerCase())}">
-  <span class="ph"><img src="${img(m.no, 's')}" alt="${esc(m.ko)} — ${esc(m.line)}" width="560" height="560" ${lazy ? 'loading="lazy" ' : ''}decoding="async">${rank ? `<em class="rk">${rank}</em>` : ''}<span class="cn">${esc(m.cornerLabel)}</span></span>
+  return `<article class="mcard${big ? ' big' : ''}" data-slug="${m.slug}" data-cat="${m.cat}" data-tex="${m.tex.join(' ')}" data-rg="${m.rg}" data-sw="${m.sw}" data-yr="${m.yr}" data-set="${m.set}" data-corner="${m.corner}" data-name="${esc(`${m.ko} ${m.en} ${m.aka.join(' ')} ${m.c}`.toLowerCase())}">
+  <a href="/menu/${m.slug}"><span class="ph"><img src="${img(m.no, 's')}" alt="${esc(m.ko)} — ${esc(m.line)}" width="560" height="560" ${lazy ? 'loading="lazy" ' : ''}decoding="async">${rank ? `<em class="rk">${rank}</em>` : ''}<span class="cn">${esc(m.cornerLabel)}</span></span>
   <span class="bd"><span class="mt">${esc(m.c)}${m.when ? ` · ${esc(m.when)}` : ''}</span><b>${esc(m.ko)}</b><span class="ln">${esc(m.line)}</span>
   <span class="tg"><span class="chip">${esc(catLabel(m.cat))}</span>${m.tex.slice(0, 2).map((t) => `<span class="chip t-${t}">${esc(texLabel(t))}</span>`).join('')}${dots(m.sw)}</span></span>
-</a>`;
+</a><button type="button" class="cc-fav" data-fav="${m.slug}" aria-pressed="false" aria-label="${esc(m.ko)} 찜하기">${art('heart',23)}</button></article>`;
 }
 export const mgrid = (list, opt) => `<div class="mgrid">${list.map((m) => mcard(m, opt)).join('')}</div>`;
 
