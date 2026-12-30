@@ -1,6 +1,6 @@
 // 당충전 오프라인 지원 — 빌드 때 자동으로 만들어집니다.
-const CACHE = 'sweet-my6i8u20';
-const PRE = ["/","/menu","/rank","/play","/offline","/css/base.css?v=my6i8u20","/css/pan.css?v=my6i8u20","/css/pan2.css?v=my6i8u20","/css/sweet.css?v=my6i8u20","/js/site.js?v=my6i8u20","/css/coral.css?v=my6i8u20","/css/coral-catalog.css?v=my6i8u20","/css/coral-interact.css?v=my6i8u20","/img/coral/mark.svg","/img/coral/cover0.webp","/img/coral/pretendard.woff2"];
+const CACHE = 'sweet-myaawnq3';
+const PRE = ["/","/menu","/rank","/play","/offline","/css/base.css?v=myaawnq3","/css/pan.css?v=myaawnq3","/css/pan2.css?v=myaawnq3","/css/sweet.css?v=myaawnq3","/js/site.js?v=myaawnq3","/css/coral.css?v=myaawnq3","/css/coral-catalog.css?v=myaawnq3","/css/coral-interact.css?v=myaawnq3","/img/coral/mark.svg","/img/coral/cover0.webp","/img/coral/pretendard.woff2"];
 const SKIP = /^\/(api|admin|auth|me|login|join|community)(\/|$)/;
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => Promise.all(PRE.map((u) => c.add(u).catch(() => {})))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())); });
