@@ -19,7 +19,7 @@ export const SITE = {
   },
   // 검색 엔진 소유 확인 값. 보통은 관리 화면 → 검색 노출에 붙여 넣으면 되고, 여기에 적어 두면 그 값이 먼저 쓰입니다.
   // google·naver·bing 은 태그의 content 값, daum 은 robots.txt 에 넣으라고 받은 '#DaumWebMasterTool:…' 한 줄
-  verify: { google: '', naver: '', bing: '', daum: '' },
+  verify: { google: 'cmet2JBXhBRMLhVZuoZsMgR4hzYbei-ZKuOokAj2pwA', naver: '', bing: 'BB1935EA7E3DF89AE563A8741F8649C0', daum: '' },
   // IndexNow(네이버·빙 새 주소 알림) 확인 키 — 공개돼도 되는 값
   indexNowKey: '5372f94aac5e08cad47cca857e5f45ab',
   // 정책 시행일
